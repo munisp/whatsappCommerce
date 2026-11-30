@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+Disallow: /portal
+Disallow: /tenant-portal
+Disallow: /platform-admin
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /driver
+Disallow: /deliver/
+Disallow: /track/
+Disallow: /evidence/
+Disallow: /sla-extension/
+Disallow: /store-preview/
+Disallow: /api/
+Disallow: /onboarding
+Disallow: /setup
+
+Sitemap: https://wa-app.newfire.app/sitemap.xml
