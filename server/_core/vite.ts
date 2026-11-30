@@ -69,7 +69,7 @@ function serveStaticApp(app: Express, urlPrefix: string, distPath: string) {
 }
 
 /** Public marketing pages built into client/public/<slug>/index.html (scripts/public-pages/build.mjs). */
-export const PUBLIC_PAGES = ["merchants", "whatsapp", "storefronts", "shopping", "faq", "about"] as const;
+export const PUBLIC_PAGES = ["social-commerce", "merchants", "whatsapp", "storefronts", "shopping", "faq", "about"] as const;
 
 export function serveStatic(app: Express) {
   const isDev = process.env.NODE_ENV === "development";
