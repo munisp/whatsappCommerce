@@ -826,6 +826,14 @@ export async function loadJourneys(): Promise<Journey[]> {
     import("./journeys/j636-goal-basket-e2e"),
     import("./journeys/j637-goal-basket-chat"),
     import("./journeys/j638-goal-basket-web"),
+    // === W69 event-restock-voice ===
+    import("./journeys/j639-event-in-a-box-e2e"),
+    import("./journeys/j640-event-in-a-box-chat"),
+    import("./journeys/j641-restock-my-shop-e2e"),
+    import("./journeys/j642-restock-my-shop-chat"),
+    import("./journeys/j643-voice-note-ordering-e2e"),
+    import("./journeys/j644-voice-note-ordering-chat"),
+    // === END W69 event-restock-voice ===
     // === END W67 opendal ===
     // === END W55 parity ===
     // === END W54 CAPABILITIES ===

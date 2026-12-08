@@ -26,6 +26,9 @@ export interface ParsedGoal {
   headcount?: number;
   timing?: string;
   missing?: string[]; // which fields need clarification
+  eventType?: string;
+  location?: string;
+  budgetCap?: number;
 }
 
 export interface NeedItem {
@@ -59,14 +62,14 @@ export interface GoalBasketState {
   id: string;
   tenantId: string;
   waPhoneNumber: string;
-  state: "draft" | "clarifying" | "composed" | "confirmed" | "cancelled";
+  state: "draft" | "clarifying" | "composed" | "confirmed" | "cancelled" | "restock_draft" | "restock_composed" | "restock_confirmed";
   goalText: string;
   parsedGoal: ParsedGoal;
   needs: NeedItem[];
   matchedItems: MatchedItem[];
   unmatchedItems: string[];
   addons: AddonItem[];
-  services: { chef: boolean; shopper: boolean; delivery: boolean };
+  services: { chef: boolean; shopper: boolean; delivery: boolean; setup: boolean; cleanup: boolean };
   confirmToken?: string | null;
   tokenExpiresAt?: Date | null;
 }
@@ -135,12 +138,14 @@ Given a free-text goal, extract:
 - goal: the core cooking/buying goal (1 sentence)
 - headcount: number of people (number or null)
 - timing: when needed (string or null)
+- eventType: type of event if mentioned (naming ceremony, wedding, birthday, funeral, party) or null
+- location: city/area if mentioned (string or null)
+- budgetCap: budget in NGN if mentioned (number or null)
 - missing: array of field names that are unclear and need ONE clarifying question
 
-Respond ONLY as valid JSON with keys: goal, headcount, timing, missing.
-Example: {"goal":"Jollof rice for a family dinner","headcount":6,"timing":"tomorrow evening","missing":[]}
-If headcount is missing: {"goal":"Jollof rice","headcount":null,"timing":null,"missing":["headcount"]}
-If both missing: {"goal":"Jollof rice","headcount":null,"timing":null,"missing":["headcount","timing"]}`;
+Respond ONLY as valid JSON with keys: goal, headcount, timing, eventType, location, budgetCap, missing.
+Example: {"goal":"Jollof rice for a family dinner","headcount":6,"timing":"tomorrow evening","eventType":null,"location":null,"budgetCap":null,"missing":[]}
+If headcount is missing: {"goal":"Jollof rice","headcount":null,"timing":null,"eventType":null,"location":null,"budgetCap":null,"missing":["headcount"]}`;
 
 export async function parseGoal(text: string): Promise<ParsedGoal> {
   try {
@@ -158,6 +163,9 @@ export async function parseGoal(text: string): Promise<ParsedGoal> {
       goal: String(json.goal ?? text),
       headcount: typeof json.headcount === "number" ? json.headcount : undefined,
       timing: typeof json.timing === "string" ? json.timing : undefined,
+      eventType: typeof json.eventType === "string" ? json.eventType : undefined,
+      location: typeof json.location === "string" ? json.location : undefined,
+      budgetCap: typeof json.budgetCap === "number" ? json.budgetCap : undefined,
       missing: Array.isArray(json.missing) ? json.missing.map(String) : [],
     };
   } catch (e: any) {
@@ -175,18 +183,28 @@ Categories: grain, protein, veg, sauce, oil, spice, beverage, utensil, other.
 Scale quantities realistically for the headcount.
 Respond ONLY as valid JSON array.`;
 
+const EVENT_DECOMPOSE_PROMPT = `You are a Nigerian event-planning assistant.
+Decompose this event into need items with categories: venue_package, catering, drinks, rentals, entertainment, logistics, photography.
+Each item: {name, quantity, unit, category}
+Scale quantities realistically for the guest count.
+Respond ONLY as valid JSON array.`;
+
 export async function decomposeNeeds(parsed: ParsedGoal): Promise<NeedItem[]> {
   const fallbackKey = normalizeGoal(parsed.goal);
   const fallback = fallbackKey ? FALLBACK_RECIPES[fallbackKey] : null;
 
+  // Event-specific decompose
+  const isEvent = !!parsed.eventType;
+  const systemPrompt = isEvent ? EVENT_DECOMPOSE_PROMPT : DECOMPOSE_SYSTEM_PROMPT;
+  const userContent = isEvent
+    ? `Event: ${parsed.eventType}\nGuests: ${parsed.headcount ?? "unknown"}\nLocation: ${parsed.location ?? "unknown"}\nTiming: ${parsed.timing ?? "unknown"}`
+    : `Goal: ${parsed.goal}\nHeadcount: ${parsed.headcount ?? "unknown"}\nTiming: ${parsed.timing ?? "unknown"}`;
+
   try {
     const res = await invokeLLM({
       messages: [
-        { role: "system", content: DECOMPOSE_SYSTEM_PROMPT },
-        {
-          role: "user",
-          content: `Goal: ${parsed.goal}\nHeadcount: ${parsed.headcount ?? "unknown"}\nTiming: ${parsed.timing ?? "unknown"}`,
-        },
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userContent },
       ],
     });
     const raw = typeof res.choices[0].message.content === "string"
@@ -207,6 +225,13 @@ export async function decomposeNeeds(parsed: ParsedGoal): Promise<NeedItem[]> {
   } catch (e: any) {
     console.warn("[goalBasket] LLM decompose failed, using fallback recipe:", e?.message);
     if (fallback) return scaleNeeds(fallback, parsed.headcount);
+    if (isEvent) {
+      return scaleNeeds([
+        { name: "Rice", quantity: 1, unit: "kg", category: "catering" },
+        { name: "Drinks", quantity: 12, unit: "bottle", category: "drinks" },
+        { name: "Chairs", quantity: 10, unit: "pcs", category: "rentals" },
+      ], parsed.headcount);
+    }
     return scaleNeeds([{ name: parsed.goal, quantity: 1, unit: "set", category: "other" }], parsed.headcount);
   }
 }
@@ -361,12 +386,13 @@ function fmtMoney(cents: number, currency = "NGN"): string {
 }
 
 function buildClarifyQuestion(missing: string[], locale: string): string {
-  if (missing.includes("headcount") && missing.includes("timing")) {
-    return tr(locale, "goalBasketNeedHeadcount") + " " + tr(locale, "goalBasketNeedTiming");
-  }
-  if (missing.includes("headcount")) return tr(locale, "goalBasketNeedHeadcount");
-  if (missing.includes("timing")) return tr(locale, "goalBasketNeedTiming");
-  return "Could you tell me a bit more?";
+  const parts: string[] = [];
+  if (missing.includes("headcount")) parts.push(tr(locale, "goalBasketNeedHeadcount"));
+  if (missing.includes("timing")) parts.push(tr(locale, "goalBasketNeedTiming"));
+  if (missing.includes("location")) parts.push(tr(locale, "eventBoxClarifyLocation"));
+  if (missing.includes("guestCount")) parts.push(tr(locale, "eventBoxClarifyGuestCount"));
+  if (missing.includes("eventDate")) parts.push(tr(locale, "eventBoxClarifyDate"));
+  return parts.length > 0 ? parts.join(" ") : "Could you tell me a bit more?";
 }
 
 // ── Main engine: start / answer / compose / confirm / cancel ─────────────────
@@ -388,6 +414,15 @@ export async function startGoalBasket(
 ): Promise<StartResult> {
   const parsed = await parseGoal(opts.goalText);
 
+  // Event-in-a-Box: infer missing fields for events
+  if (parsed.eventType) {
+    const missing: string[] = [];
+    if (!parsed.headcount) missing.push("guestCount");
+    if (!parsed.location) missing.push("location");
+    if (!parsed.timing) missing.push("eventDate");
+    parsed.missing = missing;
+  }
+
   const session = await db
     .insert(goalBasketSessions)
     .values({
@@ -400,7 +435,7 @@ export async function startGoalBasket(
       matchedItems: [],
       unmatchedItems: [],
       addons: [],
-      services: { chef: false, shopper: false, delivery: false },
+      services: { chef: false, shopper: false, delivery: false, setup: false, cleanup: false },
     })
     .returning();
   const row = session[0];
@@ -408,7 +443,7 @@ export async function startGoalBasket(
   if ((parsed.missing?.length ?? 0) > 0) {
     return {
       sessionId: row.id,
-      reply: tr(opts.locale, "goalBasketClarify").replace("{question}", buildClarifyQuestion(parsed.missing ?? [], opts.locale ?? "en")),
+      reply: tr(opts.locale, parsed.eventType ? "eventBoxWelcome" : "goalBasketClarify").replace("{question}", buildClarifyQuestion(parsed.missing ?? [], opts.locale ?? "en")),
       needsClarification: true,
     };
   }
@@ -453,10 +488,16 @@ export async function answerClarification(
   if (timingMatch && !parsed.timing) {
     parsed.timing = timingMatch[0];
   }
+  // Location extraction (simple city heuristic)
+  if (!parsed.location) {
+    const cityMatch = opts.answerText.match(/\b(in\s+)?([A-Z][a-z]+(?:\s[A-Z][a-z]+)?)\b/);
+    if (cityMatch) parsed.location = cityMatch[2];
+  }
 
   parsed.missing = [];
-  if (parsed.headcount == null) parsed.missing.push("headcount");
-  if (!parsed.timing) parsed.missing.push("timing");
+  if (parsed.headcount == null) parsed.missing.push(parsed.eventType ? "guestCount" : "headcount");
+  if (!parsed.timing) parsed.missing.push(parsed.eventType ? "eventDate" : "timing");
+  if (parsed.eventType && !parsed.location) parsed.missing.push("location");
 
   await db
     .update(goalBasketSessions)
@@ -502,6 +543,21 @@ export async function composeBasket(
   const { matched, unmatched } = await matchProducts(db, row.tenantId, needs);
   const addons = await recommendAddons(db, row.tenantId, matched, row.goalText);
 
+  // Event-in-a-Box: match event services
+  let eventServices: any[] = [];
+  if (parsed.eventType && parsed.location && parsed.headcount) {
+    try {
+      const { findEventServices } = await import("./eventInABox");
+      eventServices = await findEventServices(db, row.tenantId, {
+        eventType: parsed.eventType,
+        location: parsed.location,
+        guestCount: parsed.headcount,
+      });
+    } catch (e: any) {
+      console.warn("[goalBasket] event service match failed (fail-open):", e?.message);
+    }
+  }
+
   await db
     .update(goalBasketSessions)
     .set({
@@ -514,7 +570,9 @@ export async function composeBasket(
     })
     .where(eq(goalBasketSessions.id, sessionId));
 
-  const totalCents = matched.reduce((s, m) => s + m.unitPriceCents * m.quantity, 0);
+  const productTotalCents = matched.reduce((s, m) => s + m.unitPriceCents * m.quantity, 0);
+  const eventTotalCents = eventServices.reduce((s: number, svc: any) => s + (svc.totalPriceCents ?? 0), 0);
+  const totalCents = productTotalCents + eventTotalCents;
   const lines: string[] = [];
 
   lines.push(tr(locale, "goalBasketDecomposed").replace("{needs}", needs.map((n) => `• ${n.quantity} ${n.unit} ${n.name}`).join("\n")));
@@ -522,7 +580,14 @@ export async function composeBasket(
   if (matched.length > 0) {
     lines.push(
       "",
-      tr(locale, "goalBasketMatched").replace("{items}", matched.map((m) => `• ${m.quantity}x ${m.productName} @ ${fmtMoney(m.unitPriceCents, m.currency)}`).join("\n")).replace("{total}", fmtMoney(totalCents)),
+      tr(locale, "goalBasketMatched").replace("{items}", matched.map((m) => `• ${m.quantity}x ${m.productName} @ ${fmtMoney(m.unitPriceCents, m.currency)}`).join("\n")).replace("{total}", fmtMoney(productTotalCents)),
+    );
+  }
+
+  if (eventServices.length > 0) {
+    lines.push(
+      "",
+      tr(locale, "eventBoxServicesMatched").replace("{services}", eventServices.map((s: any) => `• ${s.title} (${s.serviceType}) @ ${fmtMoney(s.totalPriceCents, s.currency)}`).join("\n")),
     );
   }
 
@@ -544,13 +609,13 @@ export async function composeBasket(
 
 export interface ToggleServiceResult {
   reply: string;
-  services: { chef: boolean; shopper: boolean; delivery: boolean };
+  services: { chef: boolean; shopper: boolean; delivery: boolean; setup: boolean; cleanup: boolean };
 }
 
 export async function toggleService(
   db: Db,
   sessionId: string,
-  service: "chef" | "shopper" | "delivery",
+  service: "chef" | "shopper" | "delivery" | "setup" | "cleanup",
   locale?: string,
 ): Promise<ToggleServiceResult> {
   const [row] = await db
@@ -558,7 +623,7 @@ export async function toggleService(
     .from(goalBasketSessions)
     .where(eq(goalBasketSessions.id, sessionId))
     .limit(1);
-  if (!row) return { reply: "Session not found.", services: { chef: false, shopper: false, delivery: false } };
+  if (!row) return { reply: "Session not found.", services: { chef: false, shopper: false, delivery: false, setup: false, cleanup: false } };
 
   const svc = { ...(row.services as Record<string, boolean>) };
   svc[service] = !svc[service];
@@ -570,7 +635,7 @@ export async function toggleService(
 
   return {
     reply: tr(locale, "goalBasketServices").replace("{chef}", svc.chef ? "ON" : "OFF").replace("{shopper}", svc.shopper ? "ON" : "OFF").replace("{delivery}", svc.delivery ? "ON" : "OFF"),
-    services: svc as { chef: boolean; shopper: boolean; delivery: boolean },
+    services: svc as { chef: boolean; shopper: boolean; delivery: boolean; setup: boolean; cleanup: boolean },
   };
 }
 
@@ -674,12 +739,42 @@ export async function confirmBasket(
     }
   }
 
+  // Event-in-a-Box: create service bookings
+  let eventBookings: { bookingId: string; listingId: string }[] = [];
+  const parsed = row.parsedGoal as ParsedGoal;
+  if (parsed.eventType && parsed.location && parsed.headcount) {
+    try {
+      const { findEventServices, createEventServiceBookings } = await import("./eventInABox");
+      const matchedServices = await findEventServices(db, row.tenantId, {
+        eventType: parsed.eventType,
+        location: parsed.location,
+        guestCount: parsed.headcount,
+      });
+      if (matchedServices.length > 0) {
+        const eventDate = parsed.timing ? new Date(Date.now() + 2 * 24 * 3600 * 1000) : new Date();
+        eventBookings = await createEventServiceBookings(db, {
+          sessionId: row.id,
+          tenantId: row.tenantId,
+          matchedServices,
+          eventDate,
+          location: parsed.location,
+          guestCount: parsed.headcount,
+        });
+      }
+    } catch (e: any) {
+      console.warn("[goalBasket] event booking creation failed (fail-open):", e?.message);
+    }
+  }
+
   await db
     .update(goalBasketSessions)
-    .set({ state: orders.length > 0 ? "confirmed" : "draft", updatedAt: new Date() })
+    .set({ state: orders.length > 0 || eventBookings.length > 0 ? "confirmed" : "draft", updatedAt: new Date() })
     .where(eq(goalBasketSessions.id, row.id));
 
-  const reply = tr(opts.locale, "goalBasketConfirmed").replace("{orders}", orders.map((o) => `• Order ${o.orderNumber ?? o.orderId.slice(0, 8)}`).join("\n"));
+  let reply = tr(opts.locale, "goalBasketConfirmed").replace("{orders}", orders.map((o) => `• Order ${o.orderNumber ?? o.orderId.slice(0, 8)}`).join("\n"));
+  if (eventBookings.length > 0) {
+    reply += "\n" + tr(opts.locale, "eventBoxConfirmed").replace("{count}", String(eventBookings.length));
+  }
   return { reply, orders };
 }
 
@@ -702,6 +797,7 @@ export async function getBasketState(db: Db, sessionId: string): Promise<GoalBas
     .where(eq(goalBasketSessions.id, sessionId))
     .limit(1);
   if (!row) return null;
+  const svc = row.services as Record<string, boolean>;
   return {
     id: row.id,
     tenantId: row.tenantId,
@@ -713,7 +809,13 @@ export async function getBasketState(db: Db, sessionId: string): Promise<GoalBas
     matchedItems: row.matchedItems as MatchedItem[],
     unmatchedItems: row.unmatchedItems as string[],
     addons: row.addons as AddonItem[],
-    services: row.services as { chef: boolean; shopper: boolean; delivery: boolean },
+    services: {
+      chef: svc.chef ?? false,
+      shopper: svc.shopper ?? false,
+      delivery: svc.delivery ?? false,
+      setup: svc.setup ?? false,
+      cleanup: svc.cleanup ?? false,
+    },
     confirmToken: row.confirmToken,
     tokenExpiresAt: row.tokenExpiresAt,
   };

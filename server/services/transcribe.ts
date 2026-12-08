@@ -167,9 +167,33 @@ export async function handleInboundVoiceNote(opts: {
     return failSoft("transcribe_failed");
   }
 
-  // Feed the SAME text pipeline as typed messages.
+  // === W69 event-restock-voice ===
+  // Feed transcript into goalBasket first (voice ordering), then NLP fallback.
   const { appRouter } = await import("../routers");
   const caller = appRouter.createCaller({ user: null } as any);
+
+  const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock|event|wedding|birthday|funeral|naming ceremony)\b/i.test(result.text);
+  const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(result.text);
+
+  if (hasGoalIntent && !hasDisputeOrCart) {
+    try {
+      const gbResult = await caller.goalBasket.start({
+        tenantId,
+        waPhoneNumber,
+        goalText: result.text,
+        locale: locale ?? undefined,
+      });
+      const reply = tr(locale, "voiceOrderTranscribed").replace("{transcript}", result.text) +
+        "\n" + (gbResult?.reply ?? "");
+      await sendWhatsAppText(tenantId, waPhoneNumber, reply)
+        .catch((e: any) => console.warn("[transcribe] goal-basket reply send failed:", e?.message));
+      return { handled: true, outcome: "transcribed", transcript: result.text };
+    } catch (e: any) {
+      console.warn("[transcribe] goal-basket voice fallback:", e?.message);
+    }
+  }
+
+  // Fallback to NLP text pipeline
   const nlpResult = await caller.nlp.processMessage({
     tenantId,
     waPhoneNumber,
@@ -181,4 +205,5 @@ export async function handleInboundVoiceNote(opts: {
       .catch((e: any) => console.warn("[transcribe] reply send failed:", e?.message));
   }
   return { handled: true, outcome: "transcribed", transcript: result.text };
+  // === END W69 event-restock-voice ===
 }

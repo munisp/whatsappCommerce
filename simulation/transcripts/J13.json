@@ -7,90 +7,90 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348019557764",
-      "profileName": "Sim User 7764",
-      "inboundId": "wamid.sim.in.text.00062",
-      "at": 1796753612258,
+      "phone": "2348018567581",
+      "profileName": "Sim User 7581",
+      "inboundId": "wamid.sim.in.text.00001",
+      "at": 1796759883474,
       "kind": "text",
       "text": "add 1 jollof to my cart"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
-      "wamid": "wamid.sim.in.text.00062",
-      "at": 1796753612262
+      "wamid": "wamid.sim.in.text.00001",
+      "at": 1796759883485
     },
     {
       "dir": "out",
-      "phone": "2348019557764",
-      "wamid": "wamid.sim.000092",
+      "phone": "2348018567581",
+      "wamid": "wamid.sim.000001",
       "statuses": [
         "sent"
       ],
-      "at": 1796753612281,
+      "at": 1796759883569,
       "kind": "text",
       "body": "✅ 1 × Jollof Rice\nAdded to your cart!"
     },
     {
       "dir": "in",
-      "phone": "2348016429788",
-      "profileName": "Sim User 9788",
-      "inboundId": "wamid.sim.in.text.00063",
-      "at": 1796753612801,
+      "phone": "2348016637417",
+      "profileName": "Sim User 7417",
+      "inboundId": "wamid.sim.in.text.00002",
+      "at": 1796759884023,
       "kind": "text",
       "text": "add 1 chicken to my cart"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
-      "wamid": "wamid.sim.in.text.00063",
-      "at": 1796753612808
+      "wamid": "wamid.sim.in.text.00002",
+      "at": 1796759884030
     },
     {
       "dir": "out",
-      "phone": "2348016429788",
-      "wamid": "wamid.sim.000093",
+      "phone": "2348016637417",
+      "wamid": "wamid.sim.000002",
       "statuses": [
         "sent"
       ],
-      "at": 1796753612812,
+      "at": 1796759884042,
       "kind": "text",
       "body": "Before we continue: we'd like to send you order updates and offers on WhatsApp. Under NDPR this needs your consent. Reply YES to receive order updates, or NO to opt out. You can change this anytime by messaging us."
     },
     {
       "dir": "out",
-      "phone": "2348019557764",
-      "wamid": "wamid.sim.000094",
+      "phone": "2348018567581",
+      "wamid": "wamid.sim.000003",
       "statuses": [
         "sent"
       ],
-      "at": 1796753613389,
+      "at": 1796759884621,
       "kind": "text",
       "body": "You left items in your cart — reply CHECKOUT to complete your order. 🛒"
     },
     {
       "dir": "in",
-      "phone": "2348019557764",
-      "profileName": "Sim User 7764",
-      "inboundId": "wamid.sim.in.text.00064",
-      "at": 1796753614806,
+      "phone": "2348018567581",
+      "profileName": "Sim User 7581",
+      "inboundId": "wamid.sim.in.text.00003",
+      "at": 1796759886025,
       "kind": "text",
       "text": "yes i want to finish my order"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
-      "wamid": "wamid.sim.in.text.00064",
-      "at": 1796753614810
+      "wamid": "wamid.sim.in.text.00003",
+      "at": 1796759886031
     },
     {
       "dir": "out",
-      "phone": "2348019557764",
-      "wamid": "wamid.sim.000095",
+      "phone": "2348018567581",
+      "wamid": "wamid.sim.000004",
       "statuses": [
         "sent"
       ],
-      "at": 1796753614827,
+      "at": 1796759886072,
       "kind": "text",
       "body": "Great! Your cart has 1 × Jollof Rice. Say 'confirm' to check out."
     }

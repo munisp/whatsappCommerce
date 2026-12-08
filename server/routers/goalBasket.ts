@@ -18,7 +18,9 @@ import {
   updateItemQuantity,
   toggleAddon,
 } from "../services/goalBasket";
-import { goalBasketSessions } from "../../drizzle/schema";
+import { startRestockBasket, composeRestockBasket, confirmRestockBasket } from "../services/restockGoalBasket";
+import { findEventServices } from "../services/eventInABox";
+import { goalBasketSessions, eventServiceListings } from "../../drizzle/schema";
 import { eq, and, desc } from "drizzle-orm";
 
 async function assertGoalBasketAccess(
@@ -113,7 +115,7 @@ export const goalBasketRouter = router({
     .input(
       z.object({
         sessionId: z.string().uuid(),
-        service: z.enum(["chef", "shopper", "delivery"]),
+        service: z.enum(["chef", "shopper", "delivery", "setup", "cleanup"]),
         locale: z.string().optional(),
       }),
     )
@@ -131,9 +133,15 @@ export const goalBasketRouter = router({
         locale: z.string().optional(),
       }),
     )
-    .mutation(async ({ input, ctx }): Promise<{ reply: string; orders: Array<{ orderId: string; orderNumber?: string; merchantId: string }>; alreadyConfirmed?: boolean }> => {
+    .mutation(async ({ input, ctx }): Promise<{ reply: string; orders: Array<{ orderId: string; orderNumber?: string; merchantId: string }>; alreadyConfirmed?: boolean; poIds?: string[] }> => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+      // Check if this is a restock session
+      const [row] = await db.select({ state: goalBasketSessions.state }).from(goalBasketSessions).where(eq(goalBasketSessions.id, input.sessionId)).limit(1);
+      if (row?.state?.startsWith("restock_")) {
+        const result = await confirmRestockBasket(db, { sessionId: input.sessionId, locale: input.locale });
+        return { reply: result.reply, orders: [], poIds: result.poIds, alreadyConfirmed: result.alreadyConfirmed };
+      }
       const mod: any = await import("../routers");
       const caller = mod.appRouter.createCaller(ctx);
       return confirmBasket(db, {
@@ -156,6 +164,62 @@ export const goalBasketRouter = router({
       const reply = await cancelBasket(db, input.sessionId, input.locale);
       return { reply };
     }),
+
+  // === W69 event-restock-voice ===
+  listEventServices: protectedProcedure
+    .input(
+      z.object({
+        tenantId: z.string().min(1),
+        serviceType: z.string().optional(),
+        location: z.string().optional(),
+        guestCount: z.number().int().min(1).optional(),
+        limit: z.number().int().min(1).max(100).default(20),
+      }),
+    )
+    .query(async ({ input, ctx }) => {
+      assertTenantAccess(ctx.user, input.tenantId);
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+      const where = [eq(eventServiceListings.tenantId, input.tenantId), eq(eventServiceListings.status, "active")];
+      if (input.serviceType) where.push(eq(eventServiceListings.serviceType, input.serviceType));
+      const rows = await db.select().from(eventServiceListings).where(and(...where)).limit(input.limit);
+      // Filter by location/guests in memory (JSONB @> is complex in drizzle)
+      return rows.filter((r) => {
+        if (input.guestCount != null) {
+          if (r.minGuests != null && input.guestCount < r.minGuests) return false;
+          if (r.maxGuests != null && input.guestCount > r.maxGuests) return false;
+        }
+        if (input.location) {
+          const coverage = (r.locationCoverage ?? []) as string[];
+          if (coverage.length > 0 && !coverage.some((c: string) => c.toLowerCase() === input.location!.toLowerCase())) return false;
+        }
+        return true;
+      });
+    }),
+
+  startRestock: internalProcedure
+    .input(
+      z.object({
+        tenantId: z.string().min(1),
+        waPhoneNumber: z.string().min(1),
+        timing: z.string().optional(),
+        useCredit: z.boolean().optional(),
+        locale: z.string().optional(),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+      const result = await startRestockBasket(db, input);
+      // Auto-compose
+      try {
+        const composed = await composeRestockBasket(db, result.sessionId, input.locale);
+        return { sessionId: result.sessionId, reply: composed.reply, items: composed.items, totalCents: composed.totalCents };
+      } catch (e: any) {
+        return { sessionId: result.sessionId, reply: result.reply, items: [], totalCents: 0 };
+      }
+    }),
+  // === END W69 event-restock-voice ===
 
   list: protectedProcedure
     .input(

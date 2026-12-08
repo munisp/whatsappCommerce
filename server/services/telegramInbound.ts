@@ -582,19 +582,32 @@ async function dispatchToNlp(
     console.warn("[telegram-inbound] W55 parity pre-NLP handlers failed (fail-open to NLP):", e?.message ?? e);
   }
   // === END W55 parity ===
-  // === W68 goal-basket === TG parity: free-text goal intent
+  // === W68/W69 goal-basket === TG parity: free-text goal intent
   // Exclude dispute/support/cart language to avoid intercepting other flows.
-  const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket)\b/i.test(message);
+  const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony)\b/i.test(message);
   const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(message);
   if (hasGoalIntent && !hasDisputeOrCart) {
     try {
       const { appRouter } = await import("../routers");
       const caller = appRouter.createCaller({ user: null } as any);
-      const gbResult = await caller.goalBasket.start({
-        tenantId: cfg.tenantId,
-        waPhoneNumber: sessionKey,
-        goalText: message,
-      });
+      // W69: restock keyword shortcut
+      const isRestock = /\b(restock my shop|stock my shop)\b/i.test(message);
+      let gbResult;
+      if (isRestock) {
+        const timingMatch = message.match(/\b(week|month|tomorrow|today)\b/i);
+        gbResult = await caller.goalBasket.startRestock({
+          tenantId: cfg.tenantId,
+          waPhoneNumber: sessionKey,
+          timing: timingMatch?.[0],
+          locale: undefined,
+        });
+      } else {
+        gbResult = await caller.goalBasket.start({
+          tenantId: cfg.tenantId,
+          waPhoneNumber: sessionKey,
+          goalText: message,
+        });
+      }
       if (gbResult?.reply) {
         await sendTelegramTextReply(cfg.tenantId, ev.chatId, gbResult.reply)
           .catch((e: any) => console.warn("[telegram-inbound] goal-basket reply failed:", e?.message));
@@ -604,7 +617,7 @@ async function dispatchToNlp(
       console.warn("[telegram-inbound] goal-basket intent error:", e?.message);
     }
   }
-  // === END W68 goal-basket ===
+  // === END W68/W69 goal-basket ===
   const { appRouter } = await import("../routers");
   const caller = appRouter.createCaller({ user: null } as any);
   const result: any = await caller.nlp.processMessage({

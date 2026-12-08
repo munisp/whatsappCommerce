@@ -78,6 +78,29 @@ export interface LocalePack {
   goalBasketNeedHeadcount: string;
   goalBasketNeedTiming: string;
   goalBasketLLMDown: string;
+
+  // === W69 event-restock-voice ===
+  eventBoxWelcome: string;
+  eventBoxClarifyLocation: string;
+  eventBoxClarifyGuestCount: string;
+  eventBoxClarifyDate: string;
+  eventBoxServicesMatched: string;
+  eventBoxServiceUnmatched: string;
+  eventBoxConfirm: string;
+  eventBoxConfirmed: string;
+  eventBoxSetupService: string;
+  eventBoxCleanupService: string;
+  restockWelcome: string;
+  restockComposed: string;
+  restockLowCover: string;
+  restockDemandSignal: string;
+  restockCreditCap: string;
+  restockConfirm: string;
+  restockConfirmed: string;
+  restockNoSignals: string;
+  voiceOrderFailed: string;
+  voiceOrderTranscribed: string;
+
 }
 
 /**
@@ -181,6 +204,28 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     goalBasketNeedHeadcount: "How many people is this for?",
     goalBasketNeedTiming: "When do you need this? (e.g., tomorrow evening, Saturday morning)",
     goalBasketLLMDown: "🤖 Our smart assistant is resting. Here's a standard basket for {goal}:\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Event-in-a-Box — tell me your event type, location, and guest count, and I'll build the package.",
+    eventBoxClarifyLocation: "Where is the event? (city or area)",
+    eventBoxClarifyGuestCount: "How many guests?",
+    eventBoxClarifyDate: "When is the event?",
+    eventBoxServicesMatched: "🎪 Matched services:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ No service found for: {items}",
+    eventBoxConfirm: "🛒 Ready to book? Reply CONFIRM to place orders and book services.",
+    eventBoxConfirmed: "✅ Event services booked: {count} provider(s) notified.",
+    eventBoxSetupService: "Setup service",
+    eventBoxCleanupService: "Cleanup service",
+    restockWelcome: "📦 Restock-my-Shop — I'll check your stock levels and demand signals.",
+    restockComposed: "📋 Restock suggestions:",
+    restockLowCover: "Low stock",
+    restockDemandSignal: "High demand",
+    restockCreditCap: "💳 Credit limit: NGN {limit} | Available: NGN {available}",
+    restockConfirm: "Reply CONFIRM to draft purchase orders.",
+    restockConfirmed: "✅ Restock POs drafted. Review in Procurement Hub.",
+    restockNoSignals: "No restock signals right now — your stock looks good!",
+    voiceOrderFailed: "Sorry, I couldn't understand that voice note. Please type your order instead.",
+    voiceOrderTranscribed: "🎤 I heard: \"{transcript}\" — building your basket now.",
   },
   fr: {
     cmdUnknown: "🤔 Je n'ai pas compris — essayez « créer facture », « solde », « statut commande ».",
@@ -233,6 +278,28 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     goalBasketNeedHeadcount: "Pour combien de personnes est-ce ?",
     goalBasketNeedTiming: "Quand en avez-vous besoin ? (ex. demain soir, samedi matin)",
     goalBasketLLMDown: "🤖 Notre assistant intelligent repose. Voici un panier standard pour {goal} :\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Événement clé-en-main — dites-moi le type, le lieu et le nombre d'invités.",
+    eventBoxClarifyLocation: "Où se déroule l'événement ? (ville ou zone)",
+    eventBoxClarifyGuestCount: "Combien d'invités ?",
+    eventBoxClarifyDate: "Quand est l'événement ?",
+    eventBoxServicesMatched: "🎪 Services trouvés :\n{services}",
+    eventBoxServiceUnmatched: "⚠️ Aucun service trouvé pour : {items}",
+    eventBoxConfirm: "🛒 Prêt à réserver ? Répondez CONFIRMER.",
+    eventBoxConfirmed: "✅ Services réservés : {count} prestataire(s) notifié(s).",
+    eventBoxSetupService: "Service d'installation",
+    eventBoxCleanupService: "Service de nettoyage",
+    restockWelcome: "📦 Réapprovisionnement — je vérifie vos stocks et la demande.",
+    restockComposed: "📋 Suggestions de réappro :",
+    restockLowCover: "Stock faible",
+    restockDemandSignal: "Forte demande",
+    restockCreditCap: "💳 Limite crédit : {limit} NGN | Dispo : {available} NGN",
+    restockConfirm: "Répondez CONFIRMER pour créer les bons de commande.",
+    restockConfirmed: "✅ Bons de commande créés. Vérifiez dans Procurement Hub.",
+    restockNoSignals: "Pas de signaux de réappro pour l'instant — vos stocks vont bien !",
+    voiceOrderFailed: "Désolé, je n'ai pas compris cette note vocale — veuillez taper votre commande.",
+    voiceOrderTranscribed: "🎤 J'ai entendu : \"{transcript}\" — je construis votre panier.",
   },
   ha: {
     cmdUnknown: "🤔 Ban fahimci umarnin ba — gwada 'create invoice', 'wallet balance', 'order status'.",
@@ -283,6 +350,28 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     goalBasketNeedHeadcount: "Ga mutane nawa wannan ya shafi?",
     goalBasketNeedTiming: "Yaushe kuke buƙatar wannan? (misali, gobe da maraice, Asabar da safe)",
     goalBasketLLMDown: "🤖 Mai taimakonmu yana hutu. Ga kwando na yau da kullum don {goal}:\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Bukukuwan-bangare — faɗa mini irin bikin, wurin, da yawan baƙi.",
+    eventBoxClarifyLocation: "A ina bikin yake? (birni ko yanki)",
+    eventBoxClarifyGuestCount: "Baƙi nawa?",
+    eventBoxClarifyDate: "Yaushe bikin yake?",
+    eventBoxServicesMatched: "🎪 Ayyukan da aka samu:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ Ba a samu aiki ba don: {items}",
+    eventBoxConfirm: "🛒 Shirin yin oda? Amsa CONFIRM.",
+    eventBoxConfirmed: "✅ An yi ajiyar aiki: {count} mai sabis ya samu sanarwa.",
+    eventBoxSetupService: "Aikin shirya",
+    eventBoxCleanupService: "Aikin tsaftace",
+    restockWelcome: "📦 Sabunta kaya — ina duba yawan kaya da buƙatu.",
+    restockComposed: "📋 Shawarwarin sabunta kaya:",
+    restockLowCover: "Kaya ya ƙare",
+    restockDemandSignal: "Bukata mai yawa",
+    restockCreditCap: "💳 Iyakar bashi: NGN {limit} | Yana: NGN {available}",
+    restockConfirm: "Amsa CONFIRM don rubuta odar saye.",
+    restockConfirmed: "✅ An rubuta odar saye. Duba a Procurement Hub.",
+    restockNoSignals: "Babu alamar sabunta kaya yanzu — kuyanku ya yi kyau!",
+    voiceOrderFailed: "Yi hakuri, ban fahimci saƙon murya ba — don Allah rubuta odarku.",
+    voiceOrderTranscribed: "🎤 Na ji: \"{transcript}\" — ina gina kwandonku.",
   },
   yo: {
     cmdUnknown: "🤔 N kò lòye àṣẹ náà — gbìyànjú 'create invoice', 'wallet balance', 'order status'.",
@@ -333,6 +422,28 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     goalBasketNeedHeadcount: "Fún àwọn ènìyàn mélòó ni ìyí?",
     goalBasketNeedTiming: "Nígbà wo ni o nílò èyí? (àpẹẹrẹ, òla alẹ́, ọjọ́ Sátọ̀dé ọ̀sán)",
     goalBasketLLMDown: "🤒 Olùrànlọ́wọ́ ọgbọ́n wa ń sinmi. Èyí ni apo àkókò fún {goal}:\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Àyẹyẹ-pàpò — sọ fún mi irú àyẹyẹ, ibi, àti iye àlejò.",
+    eventBoxClarifyLocation: "Ibo ni àyẹyẹ wà? (ilú tàbí agbègbè)",
+    eventBoxClarifyGuestCount: "Àlejò mélòó?",
+    eventBoxClarifyDate: "Nígbà wo ni àyẹyẹ?",
+    eventBoxServicesMatched: "🎪 Àwọn iṣẹ́ tó yẹ:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ A kò rí iṣẹ́ fún: {items}",
+    eventBoxConfirm: "🛒 Ṣé ó yára láti fi ẹ̀bú sílẹ̀? Dáhùn CONFIRM.",
+    eventBoxConfirmed: "✅ A ti book iṣẹ́: {count} olùpèsè ti gba ìròyìn.",
+    eventBoxSetupService: "Iṣẹ́ ìṣètò",
+    eventBoxCleanupService: "Iṣẹ́ ìwẹ̀nù",
+    restockWelcome: "📦 Ṣe àtòpò ọjà — mo ń ṣàyẹ̀wò iye ọjà àti ìbéèrè.",
+    restockComposed: "📋 Àwọn ìmọràn àtòpò ọjà:",
+    restockLowCover: "Ọjà kù",
+    restockDemandSignal: "Ìbéèrè púpọ̀",
+    restockCreditCap: "💳 Òpin gbèsè: NGN {limit} | Tó wà: NGN {available}",
+    restockConfirm: "Dáhùn CONFIRM láti kọ àwọn odar rà.",
+    restockConfirmed: "✅ A ti kọ àwọn odar rà. Ṣàyẹ̀wò nínú Procurement Hub.",
+    restockNoSignals: "Kò sí àmì àtòpò ọjà láti ìgbà yìí — ọjà rẹ dára!",
+    voiceOrderFailed: "Ẹ pèlẹ́, mi ò lóye ohùn yẹn — jọ̀wọ́ kọ ìfiranṣẹ́ rẹ.",
+    voiceOrderTranscribed: "🎤 Mo gbọ́: \"{transcript}\" — èmi ń kọ apo rẹ.",
   },
   ig: {
     cmdUnknown: "🤔 Aghọtaghị m iwu ahụ — nwalee 'create invoice', 'wallet balance', 'order status'.",
@@ -383,6 +494,27 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     goalBasketNeedHeadcount: "Maka ụmụ mmadụ ole ka nke a bụ?",
     goalBasketNeedTiming: "Gịnị mere ị chọrọ nke a? (dị ka, echi abalị, Satọde ụtụtụ)",
     goalBasketLLMDown: "🤖 Onye nkwado anyị na-arahu. Nke a bụ akpa akwa maka {goal}:\n{needs}",
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Ihe-na-akwàkọ — gwam ụdị ihe-eme, ebe, na ọnụọgụ ọbịa.",
+    eventBoxClarifyLocation: "Ebee ka ihe-eme a? (obodo ma ọ bụ mpaghara)",
+    eventBoxClarifyGuestCount: "Ọbịa ole?",
+    eventBoxClarifyDate: "Mgbe ka ihe-eme a?",
+    eventBoxServicesMatched: "🎪 Ọrụ ndị dabara:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ Anyị ahụghị ọrụ maka: {items}",
+    eventBoxConfirm: "🛒 Ị dị njikere ịkwanye ihe? Zaa CONFIRM.",
+    eventBoxConfirmed: "✅ E kwenyela ọrụ: {count} onye na-enye ọrụ nwetara ozi.",
+    eventBoxSetupService: "Ọrụ nhazi",
+    eventBoxCleanupService: "Ọrụ nchịkwa",
+    restockWelcome: "📦 Mgbakwunye ngwaahịa — enyocha m ọnụego ngwaahịa na ịrịrị.",
+    restockComposed: "📋 Ntụle mgbakwunye ngwaahịa:",
+    restockLowCover: "Ngwaahịa dị obere",
+    restockDemandSignal: "Ịrịrị dị elu",
+    restockCreditCap: "💳 Oke ùgwù: NGN {limit} | Dị: NGN {available}",
+    restockConfirm: "Zaa CONFIRM ka m dee ihe ịtụ.",
+    restockConfirmed: "✅ E dere ihe ịtụ. Lelee ya n'ime Procurement Hub.",
+    restockNoSignals: "Enweghị akara mgbakwunye ugbu a — ngwaahịa gị dị mma!",
+    voiceOrderFailed: "Ndo, enweghị m ike ịghọta ozi olu ahụ — biko dee ihe ị chọrọ.",
+    voiceOrderTranscribed: "🎤 Anụ m: \"{transcript}\" — eji m arụ akpa gị.",
   },
   // W27: Swahili + Amharic packs (locales extended from 5 → 7).
   sw: {
@@ -436,6 +568,27 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     goalBasketNeedHeadcount: "Ni kwa watu wangapi hili?",
     goalBasketNeedTiming: "Unahitaji lini hili? (mfano, kesho jioni, Jumamosi asubuhi)",
     goalBasketLLMDown: "🤒 Msaidizi wetu wa akili anapumzika. Hiki ni kikapu cha kawaida cha {goal}:\n{needs}",
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Tukio-katika-Sanduku — niambie aina ya tukio, mahali, na idadi ya wageni.",
+    eventBoxClarifyLocation: "Tukio liko wapi? (mji au eneo)",
+    eventBoxClarifyGuestCount: "Wageni wangapi?",
+    eventBoxClarifyDate: "Tukio linapotokea lini?",
+    eventBoxServicesMatched: "🎪 Huduma zinazolingana:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ Hatukuweza kupata huduma ya: {items}",
+    eventBoxConfirm: "🛒 Tayari kuweka? Jibu CONFIRM.",
+    eventBoxConfirmed: "✅ Huduma zimewekwa: {count} mtoa huduma amepokea taarifa.",
+    eventBoxSetupService: "Huduma ya usanidi",
+    eventBoxCleanupService: "Huduma ya usafi",
+    restockWelcome: "📦 Jaza Stoo — ninakagua hisa na ishara za mahitaji.",
+    restockComposed: "📋 Mapendekezo ya kujaza stoo:",
+    restockLowCover: "Hisa chini",
+    restockDemandSignal: "Mahitaji makubwa",
+    restockCreditCap: "💳 Kikomo cha mkopo: NGN {limit} | Ipo: NGN {available}",
+    restockConfirm: "Jibu CONFIRM niandike maagizo ya ununuzi.",
+    restockConfirmed: "✅ Maagizo ya kujaza stoo yameandikwa. Yacheki Procurement Hub.",
+    restockNoSignals: "Hakuna ishara za kujaza stoo kwa sasa — hisa zako ni nzuri!",
+    voiceOrderFailed: "Samahani, sikuweza kuelewa ujumbe wa sauti — tafadhali andika maagizo yako.",
+    voiceOrderTranscribed: "🎤 Nimesikia: \"{transcript}\" — ninajenga kikapu chako.",
   },
   am: {
     cmdUnknown: "🤔 ያን ትእዛዝ አልገባኝም — 'create invoice'፣ 'wallet balance'፣ 'order status' ይሞክሩ።",
@@ -488,6 +641,27 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     goalBasketNeedHeadcount: "ለስንት ሰዎች ነው ይህ?",
     goalBasketNeedTiming: "ይህን የት ጊዜ ያስፈልግዎታል? (ምሳሌ፣ ነገ ማታ፣ ቅዳሜ ጠዋት)",
     goalBasketLLMDown: "🤖 ብልህ ረዳታችን እያረፈ ነው። ለ {goal} መደበኛ ባስኬት:\n{needs}",
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 ክስተት-በ-ሳጥን — የክስተቱን ዓይነት፣ ቦታ፣ እና የእንግዶች ብዛት ንገረኝ።",
+    eventBoxClarifyLocation: "ክስተቱ የት ነው? (ከተማ ወይም አካባቢ)",
+    eventBoxClarifyGuestCount: "ስንት እንግዶች?",
+    eventBoxClarifyDate: "ክስተቱ መቼ ነው?",
+    eventBoxServicesMatched: "🎪 የሚስማሙ አገልግሎቶች:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ አገልግሎት አላገኘንም: {items}",
+    eventBoxConfirm: "🛒 ለማስተዋወቅ ዝግጁ ነዎት? CONFIRM በማለት ይመልሱ።",
+    eventBoxConfirmed: "✅ አገልግሎቶች ተይዘዋል: {count} አቅራቢዎች ዜናውን ሰምተዋል።",
+    eventBoxSetupService: "የማዋቀር አገልግሎት",
+    eventBoxCleanupService: "የጽዳት አገልግሎት",
+    restockWelcome: "📦 ሱቅ ሙላ — ምርቶችን እና ፍላጎቶችን እየተመረመርሁ ነው።",
+    restockComposed: "📋 የሱቅ ሙላ አስተያየቶች:",
+    restockLowCover: "ዝቅተኛ ምርት",
+    restockDemandSignal: "ከፍተኛ ፍላጎት",
+    restockCreditCap: "💳 የብድር ወሰን: NGN {limit} | ያለ: NGN {available}",
+    restockConfirm: "CONFIRM በማለት ግዢ ትዕዛዞችን ለማዘጋጀት ይመልሱ።",
+    restockConfirmed: "✅ ግዢ ትዕዛዞች ተዘጋጅተዋል። በProcurement Hub ይመልከቱ።",
+    restockNoSignals: "አሁን የሱቅ ሙላ ምልክቶች የሉም — ምርቶችዎ በቂ ናቸው!",
+    voiceOrderFailed: "ይቅርታ፣ ያንን የድምጽ ማስታወሻ ማስተናገድ አልቻልኩም — እባክዎ ትዕዛዝዎን ይጻፉ።",
+    voiceOrderTranscribed: "🎤 ሰምቻለሁ: \"{transcript}\" — ባስኬትዎን እያዘጋጀሁ ነው።",
   },
   // === W49 I18N-PCM === Nigerian Pidgin pack. Tone follows the onboarding
   // copilot pcm pack (onboardingCopilot/language.ts). consentPrompt MUST keep
@@ -545,6 +719,28 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     goalBasketNeedHeadcount: "How many people dis wan dey for?",
     goalBasketNeedTiming: "When you need dis one? (e.g., tomorrow evening, Saturday morning)",
     goalBasketLLMDown: "🤖 Our smart assistant dey rest. Here na standard basket for {goal}:\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Event-in-a-Box — tell me wetin you dey celebrate, where, and how many people.",
+    eventBoxClarifyLocation: "Where the event dey? (city or area)",
+    eventBoxClarifyGuestCount: "How many guests?",
+    eventBoxClarifyDate: "When the event dey?",
+    eventBoxServicesMatched: "🎪 Services wey match:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ We no find service for: {items}",
+    eventBoxConfirm: "🛒 Ready to book? Reply CONFIRM.",
+    eventBoxConfirmed: "✅ Event services don book: {count} provider(s) don hear.",
+    eventBoxSetupService: "Setup service",
+    eventBoxCleanupService: "Cleanup service",
+    restockWelcome: "📦 Restock-my-Shop — I dey check your stock and demand signals.",
+    restockComposed: "📋 Restock suggestions:",
+    restockLowCover: "Low stock",
+    restockDemandSignal: "High demand",
+    restockCreditCap: "💳 Credit limit: NGN {limit} | Available: NGN {available}",
+    restockConfirm: "Reply CONFIRM make I draft purchase orders.",
+    restockConfirmed: "✅ Restock POs don draft. Check am for Procurement Hub.",
+    restockNoSignals: "No restock signals right now — your stock dey okay!",
+    voiceOrderFailed: "Sorry, I no fit understand that voice note — abeg type your order.",
+    voiceOrderTranscribed: "🎤 I hear: \"{transcript}\" — I dey build your basket now.",
   },
 };
 

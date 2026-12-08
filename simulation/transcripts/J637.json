@@ -9,27 +9,27 @@
       "dir": "in",
       "phone": "2348000000637",
       "profileName": "Sim User 0637",
-      "inboundId": "wamid.sim.in.text.00632",
-      "at": 1796754461562,
+      "inboundId": "wamid.sim.in.text.00004",
+      "at": 1796759891394,
       "kind": "text",
       "text": "I want to cook rice for 5 people today"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
-      "wamid": "wamid.sim.in.text.00632",
-      "at": 1796754461565
+      "wamid": "wamid.sim.in.text.00004",
+      "at": 1796759891399
     },
     {
       "dir": "out",
       "phone": "2348000000637",
-      "wamid": "wamid.sim.001417",
+      "wamid": "wamid.sim.000006",
       "statuses": [
         "sent"
       ],
-      "at": 1796754461587,
+      "at": 1796759891421,
       "kind": "text",
-      "body": "📋 Here's what you'll need:\n• 1 kg Rice\n\n✅ Matched items:\n• 1x J624 Cadence Rice @ NGN 100.00\n\nTotal: NGN 100.00\n\n💡 Suggested add-ons:\n• Bottled Water @ NGN 150.00 — Suggested for rice\n\n👨‍🍳 Services: Chef OFF | Shopper OFF | Delivery OFF\n\n🛒 Ready to order? Reply CONFIRM to place orders with 1 merchant(s)."
+      "body": "📋 Here's what you'll need:\n• 1 kg Rice\n\n✅ Matched items:\n• 1x Rice @ NGN 1000.00\n\nTotal: NGN 1000.00\n\n💡 Suggested add-ons:\n• Bottled Water @ NGN 150.00 — Suggested for rice\n\n👨‍🍳 Services: Chef OFF | Shopper OFF | Delivery OFF\n\n🛒 Ready to order? Reply CONFIRM to place orders with 1 merchant(s)."
     },
     {
       "dir": "ussd",
@@ -37,7 +37,7 @@
       "phone": "2348000000637",
       "sessionId": "ussd-j637",
       "text": "1",
-      "at": 1796754462444
+      "at": 1796759892283
     },
     {
       "dir": "ussd",
@@ -45,7 +45,7 @@
       "phone": "2348000000637",
       "sessionId": "ussd-j637",
       "text": "END ✅ Orders placed!\n",
-      "at": 1796754462445
+      "at": 1796759892284
     },
     {
       "dir": "ussd",
@@ -53,7 +53,7 @@
       "phone": "2348000000637",
       "sessionId": "ussd-j637b",
       "text": "2",
-      "at": 1796754462771
+      "at": 1796759892611
     },
     {
       "dir": "ussd",
@@ -61,7 +61,7 @@
       "phone": "2348000000637",
       "sessionId": "ussd-j637b",
       "text": "END Cancelled.",
-      "at": 1796754462772
+      "at": 1796759892612
     }
   ]
 }

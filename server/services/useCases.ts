@@ -1697,11 +1697,61 @@ export async function handleUssdRequest(opts: {
       return ussdWrap(lines.join("\n"), false);
     }
 
+    // W69: restock composed session
+    const [restockSession] = await db
+      .select()
+      .from((await import("../../drizzle/schema")).goalBasketSessions)
+      .where(
+        (await import("drizzle-orm")).and(
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.tenantId, tenantId),
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.waPhoneNumber, phone),
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.state, "restock_composed"),
+        ),
+      )
+      .orderBy((await import("drizzle-orm")).desc((await import("../../drizzle/schema")).goalBasketSessions.updatedAt))
+      .limit(1)
+      .catch(() => [] as any[]);
+    if (restockSession) {
+      if (/^\s*1\s*$/i.test(lastInput)) {
+        try {
+          const { appRouter } = await import("../routers");
+          const caller = appRouter.createCaller({ user: null } as any);
+          const result = await caller.goalBasket.confirm({ sessionId: restockSession.id, locale: ussdLocale });
+          return ussdWrap(result?.reply ?? "Restock confirmed.", true);
+        } catch (e: any) {
+          return ussdWrap("Confirm failed. Try again.", true);
+        }
+      }
+      if (/^\s*2\s*$/i.test(lastInput)) {
+        try {
+          const { appRouter } = await import("../routers");
+          const caller = appRouter.createCaller({ user: null } as any);
+          await caller.goalBasket.cancel({ sessionId: restockSession.id, locale: ussdLocale });
+          return ussdWrap("Cancelled.", true);
+        } catch (e: any) {
+          return ussdWrap("Cancel failed.", true);
+        }
+      }
+      const matched = (restockSession.matchedItems ?? []) as any[];
+      const totalCents = matched.reduce((s: number, m: any) => s + (m.unitPriceCents ?? 0) * (m.quantity ?? 1), 0);
+      const lines = [
+        "Restock Basket",
+        ...matched.map((m: any) => `${m.quantity}x ${m.productName}`),
+        `Total: NGN ${(totalCents / 100).toFixed(2)}`,
+        "1. Confirm",
+        "2. Cancel",
+      ];
+      return ussdWrap(lines.join("\n"), false);
+    }
+
     if (/^(goal basket|goal|basket)$/i.test(lastInput)) {
       return ussdWrap("Start via WhatsApp or web for full setup.\nDial back to confirm.", true);
     }
+    if (/^(restock|restock my shop)$/i.test(lastInput)) {
+      return ussdWrap("Start via WhatsApp or web for full setup.\nDial back to confirm.", true);
+    }
   }
-  // === END W68 goal-basket ===
+  // === END W68/W69 goal-basket ===
 
   // Numeric menu selection.
   if (!session || session.mode === "menu") {

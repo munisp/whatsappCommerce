@@ -1254,6 +1254,20 @@
    "when": 1791600000000,
    "tag": "0185_w68_goal_basket",
    "breakpoints": true
+  },
+  {
+   "idx": 186,
+   "version": "7",
+   "when": 1791700000000,
+   "tag": "0186_w69_event_in_a_box",
+   "breakpoints": true
+  },
+  {
+   "idx": 187,
+   "version": "7",
+   "when": 1791800000000,
+   "tag": "0187_w69_restock_my_shop",
+   "breakpoints": true
   }
  ]
 }
