@@ -12,17 +12,17 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939838121,
+      "at": 1796754299091,
       "kind": "interactive",
-      "body": "📦 PO-20261117-MERD from Sim Store — ₦2,000.00 — pay now",
+      "body": "📦 PO-20261208-SMU2 from Sim Store — ₦2,000.00 — pay now",
       "footer": "Approve to accept this purchase order.",
       "buttons": [
         {
-          "id": "po_approve:cc1b3028-1b6e-45ac-87c6-0a79fd7d8190",
+          "id": "po_approve:f4f978b7-a243-4f3b-b847-0892fda57550",
           "title": "Approve"
         },
         {
-          "id": "po_reject:cc1b3028-1b6e-45ac-87c6-0a79fd7d8190",
+          "id": "po_reject:f4f978b7-a243-4f3b-b847-0892fda57550",
           "title": "Reject"
         }
       ]
@@ -34,9 +34,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939838128,
+      "at": 1796754299102,
       "kind": "text",
-      "body": "🚨 A payment dispute on your wholesale order ord-w45-j394-mwl0u2zv was routed to the supplier for response (dispute 8fb60b99-e9ec-44cc-ab93-78751d0eebeb)."
+      "body": "🚨 A payment dispute on your wholesale order ord-w45-j394-mxf14a1k was routed to the supplier for response (dispute b69e93b1-c3b2-4d24-8be3-0320ddfe951d)."
     }
   ]
 }

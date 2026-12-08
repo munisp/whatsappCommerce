@@ -8,24 +8,13 @@
     {
       "dir": "out",
       "phone": "2348000000289",
-      "wamid": "wamid.sim.001468",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794940018585,
-      "kind": "text",
-      "body": "⚠️ We couldn't collect installment 1 of 2 for your order (₦200.00): no saved card is linked to your plan. Reply \"my cards\" to manage saved cards or pay the balance in the shop chat."
-    },
-    {
-      "dir": "out",
-      "phone": "2348000000289",
       "wamid": "wamid.sim.001469",
       "statuses": [
         "sent"
       ],
-      "at": 1794940018588,
+      "at": 1796754482945,
       "kind": "text",
-      "body": "⚠️ We couldn't collect installment 2 of 2 for your order (₦200.00): no saved card is linked to your plan. Reply \"my cards\" to manage saved cards or pay the balance in the shop chat."
+      "body": "⚠️ We couldn't collect installment 1 of 2 for your order (₦200.00): no saved card is linked to your plan. Reply \"my cards\" to manage saved cards or pay the balance in the shop chat."
     },
     {
       "dir": "out",
@@ -34,9 +23,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794940019022,
+      "at": 1796754482948,
       "kind": "text",
-      "body": "⚠️ We couldn't collect installment 1 of 2 for your order (₦200.00): no saved card is linked to your plan. Reply \"my cards\" to manage saved cards or pay the balance in the shop chat."
+      "body": "⚠️ We couldn't collect installment 2 of 2 for your order (₦200.00): no saved card is linked to your plan. Reply \"my cards\" to manage saved cards or pay the balance in the shop chat."
     },
     {
       "dir": "out",
@@ -45,7 +34,18 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794940019025,
+      "at": 1796754483384,
+      "kind": "text",
+      "body": "⚠️ We couldn't collect installment 1 of 2 for your order (₦200.00): no saved card is linked to your plan. Reply \"my cards\" to manage saved cards or pay the balance in the shop chat."
+    },
+    {
+      "dir": "out",
+      "phone": "2348000000289",
+      "wamid": "wamid.sim.001472",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754483388,
       "kind": "text",
       "body": "⚠️ We couldn't collect installment 2 of 2 for your order (₦200.00): no saved card is linked to your plan. Reply \"my cards\" to manage saved cards or pay the balance in the shop chat."
     }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-17T18:27:01.736Z",
+  "generatedAt": "2026-12-08T18:28:06.174Z",
   "businessName": "Simply Green (simulated tenant)",
   "allPass": true,
   "journeys": [
@@ -4785,6 +4785,30 @@
       "feature": "W67 OpenDAL storage layer",
       "pass": true,
       "file": "J635.json",
+      "messageCount": 0
+    },
+    {
+      "id": "J636",
+      "title": "Goal-to-basket full jollof e2e with LLM-down fallback",
+      "feature": "W68 goal-basket engine",
+      "pass": true,
+      "file": "J636.json",
+      "messageCount": 0
+    },
+    {
+      "id": "J637",
+      "title": "Goal-basket WA intent + TG parity + USSD numbered confirm",
+      "feature": "W68 goal-basket chat channels",
+      "pass": true,
+      "file": "J637.json",
+      "messageCount": 7
+    },
+    {
+      "id": "J638",
+      "title": "Goal-basket web UI tRPC flow + i18n catalog completeness",
+      "feature": "W68 goal-basket web + i18n",
+      "pass": true,
+      "file": "J638.json",
       "messageCount": 0
     },
     {

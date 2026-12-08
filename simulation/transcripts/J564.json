@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348017444397",
-      "profileName": "Sim User 4397",
+      "phone": "2348012261760",
+      "profileName": "Sim User 1760",
       "inboundId": "wamid.sim.in.text.00628",
-      "at": 1794939959464,
+      "at": 1796754420935,
       "kind": "text",
       "text": "wallet balance"
     },
@@ -18,25 +18,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00628",
-      "at": 1794939959468
+      "at": 1796754420938
     },
     {
       "dir": "out",
-      "phone": "2348017444397",
+      "phone": "2348012261760",
       "wamid": "wamid.sim.001300",
       "statuses": [
         "sent"
       ],
-      "at": 1794939959485,
+      "at": 1796754420965,
       "kind": "text",
-      "body": "👛 Wallet balance: NGN 2,500.00.\nRecent wallet activity:\n+NGN 2,500.00 — merchant_goodwill (2026-11-17)"
+      "body": "👛 Wallet balance: NGN 2,500.00.\nRecent wallet activity:\n+NGN 2,500.00 — merchant_goodwill (2026-12-08)"
     },
     {
       "dir": "in",
-      "phone": "2348016795404",
-      "profileName": "Sim User 5404",
+      "phone": "2348016170213",
+      "profileName": "Sim User 0213",
       "inboundId": "wamid.sim.in.text.00629",
-      "at": 1794939960015,
+      "at": 1796754421481,
       "kind": "text",
       "text": "wallet"
     },
@@ -44,50 +44,50 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00629",
-      "at": 1794939960020
+      "at": 1796754421486
     },
     {
       "dir": "out",
-      "phone": "2348016795404",
+      "phone": "2348016170213",
       "wamid": "wamid.sim.001301",
       "statuses": [
         "sent"
       ],
-      "at": 1794939960036,
+      "at": 1796754421502,
       "kind": "text",
       "body": "👛 You don't have a wallet with this store yet — refunds and store credit land here."
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348019780727",
-      "sessionId": "w55-j564-1794939960644",
+      "phone": "2348014197255",
+      "sessionId": "w55-j564-1796754422114",
       "text": "(dial)",
-      "at": 1794939960950
+      "at": 1796754422419
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348019780727",
-      "sessionId": "w55-j564-1794939960644",
+      "phone": "2348014197255",
+      "sessionId": "w55-j564-1796754422114",
       "text": "CON Big menu — pick one:\n\n1. Shop products\n2. Track my order\n3. Talk to a human\n4. Extra Service 1\n5. Extra Service 2\n6. Extra Service 3\n7. Extra Service 4\n8. Extra Service 5\n9. Extra Service 6\n10. Extra Service 7\n11. Extra Service 8",
-      "at": 1794939960951
+      "at": 1796754422420
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348019780727",
-      "sessionId": "w55-j564-1794939960644",
+      "phone": "2348014197255",
+      "sessionId": "w55-j564-1796754422114",
       "text": "wallet",
-      "at": 1794939961258
+      "at": 1796754422733
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348019780727",
-      "sessionId": "w55-j564-1794939960644",
+      "phone": "2348014197255",
+      "sessionId": "w55-j564-1796754422114",
       "text": "END 👛 Wallet balance: NGN 100.00.",
-      "at": 1794939961259
+      "at": 1796754422734
     }
   ]
 }

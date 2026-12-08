@@ -12,11 +12,11 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939236060,
+      "at": 1796753693954,
       "kind": "template",
       "templateName": "credit_due_reminder",
       "templateLanguage": "en",
-      "body": "₦200k · 2026-11-19"
+      "body": "₦200k · 2026-12-10"
     },
     {
       "dir": "out",
@@ -25,11 +25,11 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939236739,
+      "at": 1796753694568,
       "kind": "template",
       "templateName": "credit_due_reminder",
       "templateLanguage": "en",
-      "body": "₦200k · 2026-11-19"
+      "body": "₦200k · 2026-12-10"
     }
   ]
 }

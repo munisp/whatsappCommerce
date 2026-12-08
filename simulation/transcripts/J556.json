@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348011558044",
-      "profileName": "Sim User 8044",
+      "phone": "2348016029936",
+      "profileName": "Sim User 9936",
       "inboundId": "wamid.sim.in.text.00625",
-      "at": 1794939949509,
+      "at": 1796754410891,
       "kind": "text",
       "text": "membership"
     },
@@ -18,25 +18,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00625",
-      "at": 1794939949512
+      "at": 1796754410895
     },
     {
       "dir": "out",
-      "phone": "2348011558044",
+      "phone": "2348016029936",
       "wamid": "wamid.sim.001289",
       "statuses": [
         "sent"
       ],
-      "at": 1794939949526,
+      "at": 1796754410911,
       "kind": "text",
       "body": "💎 Shirye-shiryen zama memba:\n1. J556 Gold — NGN 1,000.00/month (rangwamen 10% akan odoci)\nAmsa JOIN MEMBERSHIP <lamba> don shiga, ko MY MEMBERSHIP don duba matsayinka."
     },
     {
       "dir": "in",
-      "phone": "2348011558044",
-      "profileName": "Sim User 8044",
+      "phone": "2348016029936",
+      "profileName": "Sim User 9936",
       "inboundId": "wamid.sim.in.text.00626",
-      "at": 1794939950054,
+      "at": 1796754411435,
       "kind": "text",
       "text": "join membership 1"
     },
@@ -44,60 +44,60 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00626",
-      "at": 1794939950058
+      "at": 1796754411440
     },
     {
       "dir": "out",
-      "phone": "2348011558044",
+      "phone": "2348016029936",
       "wamid": "wamid.sim.001290",
       "statuses": [
         "sent"
       ],
-      "at": 1794939950081,
+      "at": 1796754411463,
       "kind": "text",
-      "body": "💎 Membarki J556 Gold — jimla NGN 1,000.00 (oda MBR-MWL0WHDO).\nPay: https://checkout.paystack.com/sim/MBR-1794939950076-29F34E35"
+      "body": "💎 Membarki J556 Gold — jimla NGN 1,000.00 (oda MBR-MXF16OQQ).\nPay: https://checkout.paystack.com/sim/MBR-1796754411458-20B00AAD"
     },
     {
       "dir": "out",
-      "phone": "2348011558044",
+      "phone": "2348016029936",
       "wamid": "wamid.sim.001291",
       "statuses": [
         "sent"
       ],
-      "at": 1794939950623,
+      "at": 1796754411996,
       "kind": "text",
-      "body": "🧾 *Sim Store (j471) — Payment Receipt*\nOrder: MBR-MWL0WHDO\n\n1 × J556 Gold membership (month) — ₦1,000.00\n\n*Total paid: ₦1,000.00*\nPayment ref: MBR-1794939950076-29F34E35\n\n🔎 Track your order: http://localhost:4173/track/f1a058cf-dced-40a4-a55d-0caffcb9c819.MjUcEf3VVatH8PpHzoWvN__W"
+      "body": "🧾 *Sim Store (j471) — Payment Receipt*\nOrder: MBR-MXF16OQQ\n\n1 × J556 Gold membership (month) — ₦1,000.00\n\n*Total paid: ₦1,000.00*\nPayment ref: MBR-1796754411458-20B00AAD\n\n🔎 Track your order: http://localhost:4173/track/6b5de778-a11b-4efe-a438-ea8e4f7bf544.B7I3zucQL-zDM8PJDPicBMCf"
     },
     {
       "dir": "out",
-      "phone": "2348011558044",
+      "phone": "2348016029936",
       "wamid": "wamid.sim.001292",
       "statuses": [
         "sent"
       ],
-      "at": 1794939950626,
+      "at": 1796754411999,
       "kind": "text",
       "body": "🎉 Your membership is now ACTIVE — member discounts and bonus points apply from your next order. Reply \"my membership\" anytime to check it."
     },
     {
       "dir": "out",
-      "phone": "2348011558044",
+      "phone": "2348016029936",
       "wamid": "wamid.sim.001293",
       "statuses": [
         "sent"
       ],
-      "at": 1794939950629,
+      "at": 1796754412009,
       "kind": "document",
       "mediaKind": "document",
-      "caption": "🧾 Receipt for order MBR-MWL0WHDO",
-      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-MBR-MWL0WHDO.pdf"
+      "caption": "🧾 Receipt for order MBR-MXF16OQQ",
+      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-MBR-MXF16OQQ.pdf"
     },
     {
       "dir": "in",
-      "phone": "2348011558044",
-      "profileName": "Sim User 8044",
+      "phone": "2348016029936",
+      "profileName": "Sim User 9936",
       "inboundId": "wamid.sim.in.text.00627",
-      "at": 1794939951028,
+      "at": 1796754412409,
       "kind": "text",
       "text": "my membership"
     },
@@ -105,18 +105,18 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00627",
-      "at": 1794939951032
+      "at": 1796754412413
     },
     {
       "dir": "out",
-      "phone": "2348011558044",
+      "phone": "2348016029936",
       "wamid": "wamid.sim.001294",
       "statuses": [
         "sent"
       ],
-      "at": 1794939951050,
+      "at": 1796754412430,
       "kind": "text",
-      "body": "💎 Membarki: J556 Gold — rangwamen 10% akan odoci. Tana aiki har 2026-12-17."
+      "body": "💎 Membarki: J556 Gold — rangwamen 10% akan odoci. Tana aiki har 2027-01-08."
     }
   ]
 }

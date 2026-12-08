@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348015898101",
-      "profileName": "Sim User 8101",
+      "phone": "2348016228263",
+      "profileName": "Sim User 8263",
       "inboundId": "wamid.sim.in.text.00007",
-      "at": 1794939118918,
+      "at": 1796753576794,
       "kind": "text",
       "text": "menu"
     },
@@ -18,16 +18,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00007",
-      "at": 1794939118923
+      "at": 1796753576799
     },
     {
       "dir": "out",
-      "phone": "2348015898101",
+      "phone": "2348016228263",
       "wamid": "wamid.sim.000007",
       "statuses": [
         "sent"
       ],
-      "at": 1794939118956,
+      "at": 1796753576833,
       "kind": "interactive",
       "body": "Welcome to Sim Store! How can we help you today?",
       "footer": "Tap an option, or reply with its number.",
@@ -48,10 +48,10 @@
     },
     {
       "dir": "in",
-      "phone": "2348015898101",
-      "profileName": "Sim User 8101",
+      "phone": "2348016228263",
+      "profileName": "Sim User 8263",
       "inboundId": "wamid.sim.in.btn.00008",
-      "at": 1794939119462,
+      "at": 1796753577338,
       "kind": "button_reply",
       "text": "Shop products",
       "payloadId": "menu_1"
@@ -60,16 +60,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.btn.00008",
-      "at": 1794939119469
+      "at": 1796753577344
     },
     {
       "dir": "out",
-      "phone": "2348015898101",
+      "phone": "2348016228263",
       "wamid": "wamid.sim.000008",
       "statuses": [
         "sent"
       ],
-      "at": 1794939119529,
+      "at": 1796753577411,
       "kind": "text",
       "body": "Sure — what would you like? We have Jollof Rice and more."
     }

@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348011559264",
-      "profileName": "Sim User 9264",
+      "phone": "2348017266835",
+      "profileName": "Sim User 6835",
       "inboundId": "wamid.sim.in.img.00310",
-      "at": 1794939440208,
+      "at": 1796753898530,
       "kind": "image",
       "mediaKind": "image",
       "mediaId": "m-j106-shelf"
@@ -19,25 +19,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.img.00310",
-      "at": 1794939440211
+      "at": 1796753898534
     },
     {
       "dir": "out",
-      "phone": "2348011559264",
+      "phone": "2348017266835",
       "wamid": "wamid.sim.000525",
       "statuses": [
         "sent"
       ],
-      "at": 1794939440232,
+      "at": 1796753898558,
       "kind": "text",
       "body": "📷 I counted: 50× J106 Rice 5kg, 18× J106 Beans 2kg, 12× J106 Garri 1kg. Reply APPLY to update stock or REVIEW to check first."
     },
     {
       "dir": "in",
-      "phone": "2348011559264",
-      "profileName": "Sim User 9264",
+      "phone": "2348017266835",
+      "profileName": "Sim User 6835",
       "inboundId": "wamid.sim.in.text.00311",
-      "at": 1794939440754,
+      "at": 1796753899076,
       "kind": "text",
       "text": "APPLY"
     },
@@ -45,16 +45,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00311",
-      "at": 1794939440758
+      "at": 1796753899079
     },
     {
       "dir": "out",
-      "phone": "2348011559264",
+      "phone": "2348017266835",
       "wamid": "wamid.sim.000526",
       "statuses": [
         "sent"
       ],
-      "at": 1794939440769,
+      "at": 1796753899090,
       "kind": "text",
       "body": "✅ Updated stock for 1 item(s). 2 item(s) had lower confidence and were NOT applied — please review them in your dashboard. (1 excluded as too uncertain.)"
     }

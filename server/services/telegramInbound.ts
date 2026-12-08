@@ -582,6 +582,29 @@ async function dispatchToNlp(
     console.warn("[telegram-inbound] W55 parity pre-NLP handlers failed (fail-open to NLP):", e?.message ?? e);
   }
   // === END W55 parity ===
+  // === W68 goal-basket === TG parity: free-text goal intent
+  // Exclude dispute/support/cart language to avoid intercepting other flows.
+  const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket)\b/i.test(message);
+  const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(message);
+  if (hasGoalIntent && !hasDisputeOrCart) {
+    try {
+      const { appRouter } = await import("../routers");
+      const caller = appRouter.createCaller({ user: null } as any);
+      const gbResult = await caller.goalBasket.start({
+        tenantId: cfg.tenantId,
+        waPhoneNumber: sessionKey,
+        goalText: message,
+      });
+      if (gbResult?.reply) {
+        await sendTelegramTextReply(cfg.tenantId, ev.chatId, gbResult.reply)
+          .catch((e: any) => console.warn("[telegram-inbound] goal-basket reply failed:", e?.message));
+        return;
+      }
+    } catch (e: any) {
+      console.warn("[telegram-inbound] goal-basket intent error:", e?.message);
+    }
+  }
+  // === END W68 goal-basket ===
   const { appRouter } = await import("../routers");
   const caller = appRouter.createCaller({ user: null } as any);
   const result: any = await caller.nlp.processMessage({

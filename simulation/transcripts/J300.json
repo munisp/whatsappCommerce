@@ -7,14 +7,14 @@
   "messages": [
     {
       "dir": "out",
-      "phone": "2348015482986",
+      "phone": "2348013891458",
       "wamid": "wamid.sim.000827",
       "statuses": [
         "sent"
       ],
-      "at": 1794939686675,
+      "at": 1796754146640,
       "kind": "text",
-      "body": "📦 Return requested for order W41-j300-33DB (reason: arrived damaged). The merchant will review it shortly."
+      "body": "📦 Return requested for order W41-j300-3D8F (reason: arrived damaged). The merchant will review it shortly."
     },
     {
       "dir": "out",
@@ -23,9 +23,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939686677,
+      "at": 1796754146642,
       "kind": "text",
-      "body": "📦 Return requested for order W41-j300-33DB (reason: arrived damaged). The merchant will review it shortly."
+      "body": "📦 Return requested for order W41-j300-3D8F (reason: arrived damaged). The merchant will review it shortly."
     }
   ]
 }

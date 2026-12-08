@@ -63,6 +63,21 @@ export interface LocalePack {
   cmdAdminOnly: string;
   defaultSuggested: string;
   defaultCorrectionThanks: string;
+  // === W68 goal-basket ===
+  goalBasketWelcome: string;
+  goalBasketClarify: string;
+  goalBasketDecomposed: string;
+  goalBasketMatched: string;
+  goalBasketUnmatched: string;
+  goalBasketAddons: string;
+  goalBasketServices: string;
+  goalBasketConfirm: string;
+  goalBasketConfirmed: string;
+  goalBasketCancelled: string;
+  goalBasketDoubleConfirm: string;
+  goalBasketNeedHeadcount: string;
+  goalBasketNeedTiming: string;
+  goalBasketLLMDown: string;
 }
 
 /**
@@ -151,6 +166,21 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     cmdAdminOnly: "🔒 That command is admin-only.",
     defaultSuggested: "💡 Suggested: {value} — {basis}.",
     defaultCorrectionThanks: "Noted — thanks, I'll learn from that.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Goal Basket — tell me what you're making or buying for, and I'll build the basket.",
+    goalBasketClarify: "🤔 I need a little more info: {question}",
+    goalBasketDecomposed: "📋 Here's what you'll need:\n{needs}",
+    goalBasketMatched: "✅ Matched items:\n{items}\n\nTotal: {total}",
+    goalBasketUnmatched: "⚠️ We couldn't find: {items}\nLet me know if you'd like something else.",
+    goalBasketAddons: "💡 Suggested add-ons:\n{addons}",
+    goalBasketServices: "👨‍🍳 Services: Chef {chef} | Shopper {shopper} | Delivery {delivery}",
+    goalBasketConfirm: "🛒 Ready to order? Reply CONFIRM to place orders with {merchantCount} merchant(s).",
+    goalBasketConfirmed: "✅ Orders placed!\n{orders}",
+    goalBasketCancelled: "❌ Goal basket cancelled. Start again anytime.",
+    goalBasketDoubleConfirm: "⚠️ These orders were already confirmed. No duplicates created.",
+    goalBasketNeedHeadcount: "How many people is this for?",
+    goalBasketNeedTiming: "When do you need this? (e.g., tomorrow evening, Saturday morning)",
+    goalBasketLLMDown: "🤖 Our smart assistant is resting. Here's a standard basket for {goal}:\n{needs}",
   },
   fr: {
     cmdUnknown: "🤔 Je n'ai pas compris — essayez « créer facture », « solde », « statut commande ».",
@@ -188,6 +218,21 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "Payé à crédit — échéance {dueDate}. Remboursez avant l'échéance pour continuer à commander.",
     imageProcessingFailed: "Désolé — je n'ai pas pu traiter cette photo. Renvoyez-la ou tapez ce que vous cherchez. 📷",
     ageGatePrompt: "🔞 Un ou plusieurs articles de votre panier{items} sont réservés aux adultes. Confirmez que vous avez {age} ans ou plus en répondant \"OUI {age}+\" pour terminer votre commande.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Panier Objectif — dites-moi pour quoi vous préparez ou achetez, et je construirai le panier.",
+    goalBasketClarify: "🤔 J'ai besoin de plus d'infos : {question}",
+    goalBasketDecomposed: "📋 Voici ce dont vous aurez besoin :\n{needs}",
+    goalBasketMatched: "✅ Articles trouvés :\n{items}\n\nTotal : {total}",
+    goalBasketUnmatched: "⚠️ Introuvables : {items}\nDites-moi si vous préférez autre chose.",
+    goalBasketAddons: "💡 Suggestions complémentaires :\n{addons}",
+    goalBasketServices: "👨‍🍳 Services : Chef {chef} | Acheteur {shopper} | Livraison {delivery}",
+    goalBasketConfirm: "🛒 Prêt à commander ? Répondez CONFIRMER pour passer les commandes chez {merchantCount} commerçant(s).",
+    goalBasketConfirmed: "✅ Commandes passées !\n{orders}",
+    goalBasketCancelled: "❌ Panier annulé. Recommencez quand vous voulez.",
+    goalBasketDoubleConfirm: "⚠️ Ces commandes ont déjà été confirmées. Aucun doublon créé.",
+    goalBasketNeedHeadcount: "Pour combien de personnes est-ce ?",
+    goalBasketNeedTiming: "Quand en avez-vous besoin ? (ex. demain soir, samedi matin)",
+    goalBasketLLMDown: "🤖 Notre assistant intelligent repose. Voici un panier standard pour {goal} :\n{needs}",
   },
   ha: {
     cmdUnknown: "🤔 Ban fahimci umarnin ba — gwada 'create invoice', 'wallet balance', 'order status'.",
@@ -223,6 +268,21 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "An biya ta bashi — ranar biya {dueDate}. Biya kafin ranar don ci gaba da oda.",
     imageProcessingFailed: "Yi hakuri — ban iya sarrafa wannan hoton ba. Aika shi kuma, ko rubuta abin da kake nema. 📷",
     ageGatePrompt: "🔞 Akwai abubuwa a cikin kwandonka{items} da ke buƙatar shekara. Tabbitar da cewa kana da shekara {age} ko fiye ta amsa \"EE {age}+\" don kammala odar ka.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Kwando Burin — faɗa mini abin da kake ƙera ko saya don, zan gina kwandon.",
+    goalBasketClarify: "🤔 Ina buƙatar ƙarin bayani: {question}",
+    goalBasketDecomposed: "📋 Ga abubuwan da ke buƙata:\n{needs}",
+    goalBasketMatched: "✅ Samun kayayyaki:\n{items}\n\nJimla: {total}",
+    goalBasketUnmatched: "⚠️ Ba mu same su ba: {items}\nFaɗa mini idan kana so wani abu.",
+    goalBasketAddons: "💡 Shawarwarin ƙari:\n{addons}",
+    goalBasketServices: "👨‍🍳 Ayyuka: Chef {chef} | Mai saye {shopper} | Isarwa {delivery}",
+    goalBasketConfirm: "🛒 Shirin oda? Amsa CONFIRM don sanya oda tare da mai sayarwa {merchantCount}.",
+    goalBasketConfirmed: "✅ An sanya oda!\n{orders}",
+    goalBasketCancelled: "❌ An soke kwandon. Fara daga farko kowane lokaci.",
+    goalBasketDoubleConfirm: "⚠️ An riga an tabbatar da waɗannan oda. Babu kwaf.",
+    goalBasketNeedHeadcount: "Ga mutane nawa wannan ya shafi?",
+    goalBasketNeedTiming: "Yaushe kuke buƙatar wannan? (misali, gobe da maraice, Asabar da safe)",
+    goalBasketLLMDown: "🤖 Mai taimakonmu yana hutu. Ga kwando na yau da kullum don {goal}:\n{needs}",
   },
   yo: {
     cmdUnknown: "🤔 N kò lòye àṣẹ náà — gbìyànjú 'create invoice', 'wallet balance', 'order status'.",
@@ -258,6 +318,21 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "A sanwó ní gbèsè — ojọ́ ìsanwó {dueDate}. San ṣáájú ojọ́ náà láti tẹ̀síwájú pẹ̀lú ìbéèrè.",
     imageProcessingFailed: "Ma binu — mi o le ṣe àtúnṣe fọ́tò yìí. Tún rán ǹṣe, tàbí kílò ohun tí o ń wá. 📷",
     ageGatePrompt: "🔞 Ohun kan tàbí síwájú nínú àpò rẹ{items} ní ìdíwọ́ ọjọ́-ori. Jẹ́rìíṣí pé o ti pé dí {age} nípa fìdáhùn \"BẸẸNI {age}+\" láti parí àṣẹ rẹ.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Apo Afojusun — sọ fún mi ohun tí o ń ṣe tàbí tí o ń ra fún, èmi yóò kọ apo naa.",
+    goalBasketClarify: "🤔 Mo nílò àlàyé díẹ̀ síi: {question}",
+    goalBasketDecomposed: "📋 Àwọn ohun tí o nílò:\n{needs}",
+    goalBasketMatched: "✅ Àwọn ohun tí a rí:\n{items}\n\nLapapọ̀: {total}",
+    goalBasketUnmatched: "⚠️ A kò rí: {items}\nJẹ́ kí n mọ̀ bí o bá fẹ́ ohun mìíràn.",
+    goalBasketAddons: "💡 Àwọn ohun tí a ṣàpẹẹrẹ:\n{addons}",
+    goalBasketServices: "👨‍🍳 Àwọn iṣẹ́: Chef {chef} | Olùra {shopper} | Ìfiránsẹ́ {delivery}",
+    goalBasketConfirm: "🛒 Ṣé ó yára láti fi ẹ̀bú sílẹ̀? Dáhùn CONFIRM láti fi ẹ̀bú sílẹ̀ pẹ̀lú oníṣòwò {merchantCount}.",
+    goalBasketConfirmed: "✅ Àwọn ẹ̀bú ti wà!\n{orders}",
+    goalBasketCancelled: "❌ A fagbé apo afojusun. Bẹ̀rẹ̀ látì ìbẹ̀rẹ̀ nígbàkúgbà.",
+    goalBasketDoubleConfirm: "⚠️ Ti ṣe ìmúdájú àwọn ẹ̀bú wọ̀nyí tẹ́lẹ̀. Kò sí àwọn ẹ̀bú ìdá.",
+    goalBasketNeedHeadcount: "Fún àwọn ènìyàn mélòó ni ìyí?",
+    goalBasketNeedTiming: "Nígbà wo ni o nílò èyí? (àpẹẹrẹ, òla alẹ́, ọjọ́ Sátọ̀dé ọ̀sán)",
+    goalBasketLLMDown: "🤒 Olùrànlọ́wọ́ ọgbọ́n wa ń sinmi. Èyí ni apo àkókò fún {goal}:\n{needs}",
   },
   ig: {
     cmdUnknown: "🤔 Aghọtaghị m iwu ahụ — nwalee 'create invoice', 'wallet balance', 'order status'.",
@@ -293,6 +368,21 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "A kwụrụ site na kredit — ụbọchị akwụ ụgwọ {dueDate}. Kwụọ tupu ụbọchị ahụ ka ị gaa n'ihu ịtụ ihe.",
     imageProcessingFailed: "Ndo — enweghị m ike ịhazi foto ahụ. Zipu ya ọzọ, ma ọ bụ dee ihe ị na-achọ. 📷",
     ageGatePrompt: "🔞 Otu ihe ma ọ bụ karịa n'ụgbọ ahịa gị{items} nwere oke afọ. Gosi na ị ruru afọ {age} ma ọ bụ karịa site na ịza \"EẸ {age}+\" iji mezue ọrụ gị.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Akpa Ebumnuche — gwam ihe ị na-eme ma ọ bụ na-azụta maka ya, aga m akụọ akpa ahụ.",
+    goalBasketClarify: "🤔 Achọrọ m ụfọdụ ozi: {question}",
+    goalBasketDecomposed: "📋 Ihe ị chọrọ:\n{needs}",
+    goalBasketMatched: "✅ Ihe achọtara:\n{items}\n\nMkpokọta: {total}",
+    goalBasketUnmatched: "⚠️ Anyị ahụghị: {items}\nKwuom nu ma ị chọrọ ihe ọzọ.",
+    goalBasketAddons: "💡 Atụmatụ mgbakwunye:\n{addons}",
+    goalBasketServices: "👨‍🍳 ọrụ: Chef {chef} | Onye azụta {shopper} | Nnyefe {delivery}",
+    goalBasketConfirm: "🛒 Nwere ike ịtụ ihe? Zaa CONFIRM iji tinye ihe na onye na-ere {merchantCount}.",
+    goalBasketConfirmed: "✅ Etinyela ihe!\n{orders}",
+    goalBasketCancelled: "❌ Akpa ebumnuche agaghị akpọ. Malite ọzọ n'oge ọ bụla.",
+    goalBasketDoubleConfirm: "⚠️ Etinyela ihe ndị a tụrụ ahụhụ. Enweghị ihe mebiri emebi.",
+    goalBasketNeedHeadcount: "Maka ụmụ mmadụ ole ka nke a bụ?",
+    goalBasketNeedTiming: "Gịnị mere ị chọrọ nke a? (dị ka, echi abalị, Satọde ụtụtụ)",
+    goalBasketLLMDown: "🤖 Onye nkwado anyị na-arahu. Nke a bụ akpa akwa maka {goal}:\n{needs}",
   },
   // W27: Swahili + Amharic packs (locales extended from 5 → 7).
   sw: {
@@ -331,6 +421,21 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "Imelipwa kwa mkopo — tarehe ya mwisho {dueDate}. Lipa kabla ya tarehe hiyo kuendelea kuagiza.",
     imageProcessingFailed: "Samahani — sikuweza kuchakata picha hiyo. Tuma tena, au andika unachotafuta. 📷",
     ageGatePrompt: "🔞 Bidhaa moja au zaidi kwenye mkoba wako{items} zina kikomo cha umri. Thibitisha kuwa una miaka {age} au zaidi kwa kujibu \"NDIYO {age}+\" ili kukamilisha agizo lako.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Kikapu cha Lengo — niambie unachotengeneza au kununulia nini, nitanjengea kikapu.",
+    goalBasketClarify: "🤔 Nahitaji habari zaidi: {question}",
+    goalBasketDecomposed: "📋 Haya ndiyo utakayohitaji:\n{needs}",
+    goalBasketMatched: "✅ Vitu vilivyopatikana:\n{items}\n\nJumla: {total}",
+    goalBasketUnmatched: "⚠️ Hatukuweza kupata: {items}\nNijuue ikiwa unataka kitu kingine.",
+    goalBasketAddons: "💡 Mapendekezo ya ziada:\n{addons}",
+    goalBasketServices: "👨‍🍳 Huduma: Mpishi {chef} | Mnunuzi {shopper} | Usafirishaji {delivery}",
+    goalBasketConfirm: "🛒 Tayari kuagiza? Jibu CONFIRM kuweka maagizo na mchuuzi {merchantCount}.",
+    goalBasketConfirmed: "✅ Maagizo yamewekwa!\n{orders}",
+    goalBasketCancelled: "❌ Kikapu cha lengo kimeghairiwa. Anza tena wakati wowote.",
+    goalBasketDoubleConfirm: "⚠️ Maagizo haya yalithibitishwa tayari. Hakuna nakala zilizoundwa.",
+    goalBasketNeedHeadcount: "Ni kwa watu wangapi hili?",
+    goalBasketNeedTiming: "Unahitaji lini hili? (mfano, kesho jioni, Jumamosi asubuhi)",
+    goalBasketLLMDown: "🤒 Msaidizi wetu wa akili anapumzika. Hiki ni kikapu cha kawaida cha {goal}:\n{needs}",
   },
   am: {
     cmdUnknown: "🤔 ያን ትእዛዝ አልገባኝም — 'create invoice'፣ 'wallet balance'፣ 'order status' ይሞክሩ።",
@@ -368,6 +473,21 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "በብድር ተከፍሏል — የክፍያ ቀን {dueDate}። ማዘዝዎን ለመቀጠል እስከ ቀኑ ይክፈሉ።",
     imageProcessingFailed: "ይቅርታ — ያንን ፎቶ ማስራት አልቻልኩም። እንደገና ይላኩት፣ ወይም የሚፈልጉትን ይጻፉ። 📷",
     ageGatePrompt: "🔞 በጋሪዎ ውስጥ ያሉ አንድ ወይም ተጨማሪ ዕቃዎች{items} የዕድሜ ገደብ አላቸው። ትእዛዝዎን ለማጠናቀቅ {age} ዓመት ወይም ከዚያ በላይ መሆንዎን \"አዎ {age}+\" ብለው ይምለሱ።",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 ዒላማ ባስኬት — ምን እንደምትሰሩ ወይም ለምን እንደምትገዙኝ ንገረኝ፣ ባስኬቱን እሰራለሁ።",
+    goalBasketClarify: "🤔 ትንሽ ተጨማሪ መረጃ ያስፈልገኛል: {question}",
+    goalBasketDecomposed: "📋 የሚያስፈልጉዎት ነገሮች:\n{needs}",
+    goalBasketMatched: "✅ የተገኙ ዕቃዎች:\n{items}\n\nጠቅላላ: {total}",
+    goalBasketUnmatched: "⚠️ ማግኘት አልቻልንም: {items}\nሌላ ነገር ቢፈልጉ ንገሩኝ።",
+    goalBasketAddons: "💡 የተጠቆሙ ተጨማሪዎች:\n{addons}",
+    goalBasketServices: "👨‍🍳 አገልግሎቶች: ሼፍ {chef} | ገዢ {shopper} | አድራሻ {delivery}",
+    goalBasketConfirm: "🛒 ትእዛዝ ለመስጠት ዝግጁ ነዎት? አረጋግጥ በማለት ምላሽ ይስጡ ለ {merchantCount} ነጋዴዎች።",
+    goalBasketConfirmed: "✅ ትእዛዞች ተሰጥተዋል!\n{orders}",
+    goalBasketCancelled: "❌ የዒላማ ባስኬት ተሰርዟል። በማንኛውም ጊዜ እንደገና ይጀምሩ።",
+    goalBasketDoubleConfirm: "⚠️ እነዚህ ትእዛዞች ቀደም ሲል ተረጋግጠዋል። ድግግሞቶች አልተፈጠሩም።",
+    goalBasketNeedHeadcount: "ለስንት ሰዎች ነው ይህ?",
+    goalBasketNeedTiming: "ይህን የት ጊዜ ያስፈልግዎታል? (ምሳሌ፣ ነገ ማታ፣ ቅዳሜ ጠዋት)",
+    goalBasketLLMDown: "🤖 ብልህ ረዳታችን እያረፈ ነው። ለ {goal} መደበኛ ባስኬት:\n{needs}",
   },
   // === W49 I18N-PCM === Nigerian Pidgin pack. Tone follows the onboarding
   // copilot pcm pack (onboardingCopilot/language.ts). consentPrompt MUST keep
@@ -410,6 +530,21 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "Paid via credit — e due {dueDate}. Pay before the due date make you fit dey order.",
     imageProcessingFailed: "Sorry — I no fit process dat photo. Send am again, or type wetin you dey find. 📷",
     ageGatePrompt: "🔞 Some items for your cart{items} na for adults only. Confirm say you don reach {age} years by replying \"YES {age}+\" make you complete your order.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Goal Basket — tell me wetin you dey make or buy for, I go build the basket.",
+    goalBasketClarify: "🤔 I need small more info: {question}",
+    goalBasketDecomposed: "📋 Here wetin you go need:\n{needs}",
+    goalBasketMatched: "✅ Matched items:\n{items}\n\nTotal: {total}",
+    goalBasketUnmatched: "⚠️ We no fit find: {items}\nLet me know if you want something else.",
+    goalBasketAddons: "💡 Suggested add-ons:\n{addons}",
+    goalBasketServices: "👨‍🍳 Services: Chef {chef} | Shopper {shopper} | Delivery {delivery}",
+    goalBasketConfirm: "🛒 Ready to order? Reply CONFIRM make you place orders with {merchantCount} merchant(s).",
+    goalBasketConfirmed: "✅ Orders don land!\n{orders}",
+    goalBasketCancelled: "❌ Goal basket cancelled. Start again anytime.",
+    goalBasketDoubleConfirm: "⚠️ These orders don confirm already. No duplicates created.",
+    goalBasketNeedHeadcount: "How many people dis wan dey for?",
+    goalBasketNeedTiming: "When you need dis one? (e.g., tomorrow evening, Saturday morning)",
+    goalBasketLLMDown: "🤖 Our smart assistant dey rest. Here na standard basket for {goal}:\n{needs}",
   },
 };
 

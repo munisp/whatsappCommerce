@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348014873926",
-      "profileName": "Sim User 3926",
+      "phone": "2348014726192",
+      "profileName": "Sim User 6192",
       "inboundId": "wamid.sim.in.text.00471",
-      "at": 1794939687042,
+      "at": 1796754147075,
       "kind": "text",
       "text": "return arrived damaged"
     },
@@ -18,18 +18,18 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00471",
-      "at": 1794939687046
+      "at": 1796754147079
     },
     {
       "dir": "out",
-      "phone": "2348014873926",
+      "phone": "2348014726192",
       "wamid": "wamid.sim.000829",
       "statuses": [
         "sent"
       ],
-      "at": 1794939687072,
+      "at": 1796754147107,
       "kind": "text",
-      "body": "📦 Return requested for order W41-j301-C9B7 (reason: arrived damaged). The merchant will review it shortly."
+      "body": "📦 Return requested for order W41-j301-B143 (reason: arrived damaged). The merchant will review it shortly."
     },
     {
       "dir": "out",
@@ -38,72 +38,72 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939687074,
+      "at": 1796754147109,
       "kind": "text",
-      "body": "📦 Return requested for order W41-j301-C9B7 (reason: arrived damaged). The merchant will review it shortly."
+      "body": "📦 Return requested for order W41-j301-B143 (reason: arrived damaged). The merchant will review it shortly."
     },
     {
       "dir": "out",
-      "phone": "2348014873926",
+      "phone": "2348014726192",
       "wamid": "wamid.sim.000831",
       "statuses": [
         "sent"
       ],
-      "at": 1794939687075,
+      "at": 1796754147111,
       "kind": "text",
-      "body": "📦 Got it — your return request for order W41-j301-C9B7 is in (ref f73c9a33). The merchant will review it and we'll message you here as soon as it's approved or rejected."
+      "body": "📦 Got it — your return request for order W41-j301-B143 is in (ref 3001a6cb). The merchant will review it and we'll message you here as soon as it's approved or rejected."
     },
     {
       "dir": "in",
-      "phone": "2348014873926",
-      "profileName": "Sim User 3926",
+      "phone": "2348014726192",
+      "profileName": "Sim User 6192",
       "inboundId": "wamid.sim.in.text.00472",
-      "at": 1794939687586,
+      "at": 1796754147621,
       "kind": "text",
-      "text": "RMA APPROVE f73c9a33-bfe2-48e0-9b84-d0b8bf734d61"
+      "text": "RMA APPROVE 3001a6cb-6e03-4395-a6db-2dee2a8bae44"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00472",
-      "at": 1794939687593
+      "at": 1796754147625
     },
     {
       "dir": "out",
-      "phone": "2348014873926",
+      "phone": "2348014726192",
       "wamid": "wamid.sim.000832",
       "statuses": [
         "sent"
       ],
-      "at": 1794939687612,
+      "at": 1796754147647,
       "kind": "text",
       "body": "Sorry, only store staff can approve or reject returns."
     },
     {
       "dir": "in",
-      "phone": "2348011311303",
-      "profileName": "Sim User 1303",
+      "phone": "2348013545435",
+      "profileName": "Sim User 5435",
       "inboundId": "wamid.sim.in.text.00473",
-      "at": 1794939688132,
+      "at": 1796754148167,
       "kind": "text",
-      "text": "RMA APPROVE f73c9a33-bfe2-48e0-9b84-d0b8bf734d61"
+      "text": "RMA APPROVE 3001a6cb-6e03-4395-a6db-2dee2a8bae44"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00473",
-      "at": 1794939688136
+      "at": 1796754148171
     },
     {
       "dir": "out",
-      "phone": "2348014873926",
+      "phone": "2348014726192",
       "wamid": "wamid.sim.000833",
       "statuses": [
         "sent"
       ],
-      "at": 1794939688151,
+      "at": 1796754148187,
       "kind": "text",
-      "body": "✅ Your return for order W41-j301-C9B7 was approved. Please drop off or ship the item(s) back to the store and keep your receipt — we'll confirm once received and process your refund."
+      "body": "✅ Your return for order W41-j301-B143 was approved. Please drop off or ship the item(s) back to the store and keep your receipt — we'll confirm once received and process your refund."
     },
     {
       "dir": "out",
@@ -112,44 +112,44 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939688152,
+      "at": 1796754148189,
       "kind": "text",
-      "body": "✅ Your return for order W41-j301-C9B7 was approved. Please drop off or ship the item(s) back to the store and keep your receipt — we'll confirm once received and process your refund."
+      "body": "✅ Your return for order W41-j301-B143 was approved. Please drop off or ship the item(s) back to the store and keep your receipt — we'll confirm once received and process your refund."
     },
     {
       "dir": "out",
-      "phone": "2348011311303",
+      "phone": "2348013545435",
       "wamid": "wamid.sim.000835",
       "statuses": [
         "sent"
       ],
-      "at": 1794939688154,
+      "at": 1796754148190,
       "kind": "text",
-      "body": "RMA f73c9a33 approved — the buyer has been notified."
+      "body": "RMA 3001a6cb approved — the buyer has been notified."
     },
     {
       "dir": "in",
-      "phone": "2348011311303",
-      "profileName": "Sim User 1303",
+      "phone": "2348013545435",
+      "profileName": "Sim User 5435",
       "inboundId": "wamid.sim.in.text.00474",
-      "at": 1794939688677,
+      "at": 1796754148713,
       "kind": "text",
-      "text": "RMA REJECT f73c9a33-bfe2-48e0-9b84-d0b8bf734d61 changed my mind"
+      "text": "RMA REJECT 3001a6cb-6e03-4395-a6db-2dee2a8bae44 changed my mind"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00474",
-      "at": 1794939688685
+      "at": 1796754148718
     },
     {
       "dir": "out",
-      "phone": "2348011311303",
+      "phone": "2348013545435",
       "wamid": "wamid.sim.000836",
       "statuses": [
         "sent"
       ],
-      "at": 1794939688702,
+      "at": 1796754148735,
       "kind": "text",
       "body": "Could not update that return: RMA already decided or not found"
     }

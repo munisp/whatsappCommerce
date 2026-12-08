@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348012143370",
-      "profileName": "Sim User 3370",
+      "phone": "2348012961433",
+      "profileName": "Sim User 1433",
       "inboundId": "wamid.sim.readreceipt.001",
-      "at": 1794939184052,
+      "at": 1796753642041,
       "kind": "text",
       "text": "blue ticks please"
     },
@@ -18,16 +18,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.readreceipt.001",
-      "at": 1794939184056
+      "at": 1796753642046
     },
     {
       "dir": "out",
-      "phone": "2348012143370",
+      "phone": "2348012961433",
       "wamid": "wamid.sim.000171",
       "statuses": [
         "sent"
       ],
-      "at": 1794939184071,
+      "at": 1796753642067,
       "kind": "text",
       "body": "Ticked!"
     }

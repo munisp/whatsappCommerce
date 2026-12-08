@@ -37,6 +37,9 @@ import { heartbeatRouter } from "./routers/heartbeat";
 import { nlpRouter } from "./routers/nlp";
 import { catalogBootstrapRouter } from "./routers/catalogBootstrap";
 import { orderCrudRouter } from "./routers/orderCrud";
+// === W68 goal-basket ===
+import { goalBasketRouter } from "./routers/goalBasket";
+// === END W68 goal-basket ===
 // === W46 uc-money (Coder C) ===
 import { ucMoneyRouter } from "./routers/ucMoney";
 // === END W46 uc-money ===
@@ -234,6 +237,9 @@ export const appRouter = router({
   nlp: nlpRouter,
   catalogBootstrap: catalogBootstrapRouter,
   orderCrud: orderCrudRouter,
+  // === W68 goal-basket ===
+  goalBasket: goalBasketRouter,
+  // === END W68 goal-basket ===
   // === W46 uc-money (Coder C): auctions + tips + donations + amendments ===
   ucMoney: ucMoneyRouter,
   // === END W46 uc-money ===

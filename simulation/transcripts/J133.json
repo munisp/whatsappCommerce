@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348011626728",
-      "profileName": "Sim User 6728",
+      "phone": "2348016421402",
+      "profileName": "Sim User 1402",
       "inboundId": "wamid.sim.in.text.00348",
-      "at": 1794939507459,
+      "at": 1796753965687,
       "kind": "text",
       "text": "export"
     },
@@ -18,16 +18,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00348",
-      "at": 1794939507463
+      "at": 1796753965691
     },
     {
       "dir": "out",
-      "phone": "2348011626728",
+      "phone": "2348016421402",
       "wamid": "wamid.sim.000609",
       "statuses": [
         "sent"
       ],
-      "at": 1794939507471,
+      "at": 1796753965698,
       "kind": "text",
       "body": "📑 Your tax-ready sales & expense export lives in your tenant portal: http://localhost:4173/portal/bookkeeping — download CSV or PDF for any period (includes totals for banks/MFIs)."
     }

@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00117",
-      "at": 1794939199690,
+      "at": 1796753657849,
       "kind": "text",
       "text": "menu"
     },
@@ -18,16 +18,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00117",
-      "at": 1794939199694
+      "at": 1796753657854
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000198",
       "statuses": [
         "sent"
       ],
-      "at": 1794939199705,
+      "at": 1796753657869,
       "kind": "interactive",
       "body": "Welcome to Sim Store! How can we help you today?",
       "footer": "Tap an option, or reply with its number.",
@@ -58,10 +58,10 @@
     },
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00118",
-      "at": 1794939200234,
+      "at": 1796753658392,
       "kind": "text",
       "text": "4"
     },
@@ -69,25 +69,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00118",
-      "at": 1794939200240
+      "at": 1796753658396
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000199",
       "statuses": [
         "sent"
       ],
-      "at": 1794939200251,
+      "at": 1796753658407,
       "kind": "text",
       "body": "*Restock / Buy supplies*\n\n1. 🏭 Browse suppliers & restock\n2. 📋 My purchase orders\n\nReply with a number, or \"cancel\" to exit."
     },
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00119",
-      "at": 1794939200779,
+      "at": 1796753658936,
       "kind": "text",
       "text": "1"
     },
@@ -95,25 +95,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00119",
-      "at": 1794939200784
+      "at": 1796753658941
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000200",
       "statuses": [
         "sent"
       ],
-      "at": 1794939200794,
+      "at": 1796753658951,
       "kind": "text",
       "body": "*Choose a supplier:*\n\n1. Lagos Plastics Manufacturing — lead 5d · MOQ ₦1,000.00 — credit: ₦500,000.00 avail (net 14d)\n\nReply with a number."
     },
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00120",
-      "at": 1794939201322,
+      "at": 1796753659477,
       "kind": "text",
       "text": "1"
     },
@@ -121,25 +121,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00120",
-      "at": 1794939201327
+      "at": 1796753659482
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000201",
       "statuses": [
         "sent"
       ],
-      "at": 1794939201342,
+      "at": 1796753659492,
       "kind": "text",
       "body": "*Lagos Plastics Manufacturing — wholesale catalog* (lead time 5d)\nMinimum order: ₦1,000.00.\n\n1. PET Preforms 500ml — ₦40.00 (min 100)\n2. Plastic Crates 20L — ₦2,500.00\n\nReply with:\n• *add <item#> <qty>* to add (e.g. add 2 10)\n• *remove <line#>* to drop a cart line\n• *cart* to review\n• *done* to check out\n• *cancel* to exit"
     },
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00121",
-      "at": 1794939201866,
+      "at": 1796753660021,
       "kind": "text",
       "text": "add 1 100"
     },
@@ -147,25 +147,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00121",
-      "at": 1794939201870
+      "at": 1796753660025
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000202",
       "statuses": [
         "sent"
       ],
-      "at": 1794939201878,
+      "at": 1796753660037,
       "kind": "text",
       "body": "Added PET Preforms 500ml × 100. Subtotal: ₦4,000.00\nReply \"done\" to check out, or keep adding."
     },
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00122",
-      "at": 1794939202408,
+      "at": 1796753660565,
       "kind": "text",
       "text": "add 2 10"
     },
@@ -173,25 +173,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00122",
-      "at": 1794939202412
+      "at": 1796753660570
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000203",
       "statuses": [
         "sent"
       ],
-      "at": 1794939202421,
+      "at": 1796753660578,
       "kind": "text",
       "body": "Added Plastic Crates 20L × 10. Subtotal: ₦29,000.00\nReply \"done\" to check out, or keep adding."
     },
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00123",
-      "at": 1794939202950,
+      "at": 1796753661108,
       "kind": "text",
       "text": "done"
     },
@@ -199,25 +199,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00123",
-      "at": 1794939202956
+      "at": 1796753661113
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000204",
       "statuses": [
         "sent"
       ],
-      "at": 1794939202966,
+      "at": 1796753661122,
       "kind": "text",
       "body": "*Review your PO — Lagos Plastics Manufacturing*\n\n1. PET Preforms 500ml × 100 — ₦4,000.00\n2. Plastic Crates 20L × 10 — ₦25,000.00\n\nSubtotal: ₦29,000.00\n\nHow would you like to pay?\n1. Pay on credit (net 7/14/30d) — ₦500,000.00 available\n2. Pay now"
     },
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00124",
-      "at": 1794939203492,
+      "at": 1796753661650,
       "kind": "text",
       "text": "1"
     },
@@ -225,25 +225,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00124",
-      "at": 1794939203501
+      "at": 1796753661655
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000205",
       "statuses": [
         "sent"
       ],
-      "at": 1794939203509,
+      "at": 1796753661663,
       "kind": "text",
       "body": "Choose your credit terms:\n1. Net 7 days\n2. Net 14 days\n3. Net 30 days"
     },
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00125",
-      "at": 1794939204036,
+      "at": 1796753662193,
       "kind": "text",
       "text": "2"
     },
@@ -251,25 +251,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00125",
-      "at": 1794939204041
+      "at": 1796753662197
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000206",
       "statuses": [
         "sent"
       ],
-      "at": 1794939204049,
+      "at": 1796753662247,
       "kind": "text",
       "body": "Pay on credit — net 14 days.\n\nReply *CONFIRM* to submit the PO, or \"cancel\"."
     },
     {
       "dir": "in",
-      "phone": "2348014927453",
-      "profileName": "Sim User 7453",
+      "phone": "2348011758166",
+      "profileName": "Sim User 8166",
       "inboundId": "wamid.sim.in.text.00126",
-      "at": 1794939204579,
+      "at": 1796753662740,
       "kind": "text",
       "text": "CONFIRM"
     },
@@ -277,7 +277,7 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00126",
-      "at": 1794939204584
+      "at": 1796753662745
     },
     {
       "dir": "out",
@@ -286,31 +286,31 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939204601,
+      "at": 1796753662762,
       "kind": "interactive",
-      "body": "📦 PO-20261117-6729 from Sim Store — ₦29,000.00 — net 14d",
+      "body": "📦 PO-20261208-XS5F from Sim Store — ₦29,000.00 — net 14d",
       "footer": "Approve to accept this purchase order.",
       "buttons": [
         {
-          "id": "po_approve:85977544-28ac-41d5-98a2-73215dec0eea",
+          "id": "po_approve:200e5378-fd27-4be4-a44c-e50f7db89ec2",
           "title": "Approve"
         },
         {
-          "id": "po_reject:85977544-28ac-41d5-98a2-73215dec0eea",
+          "id": "po_reject:200e5378-fd27-4be4-a44c-e50f7db89ec2",
           "title": "Reject"
         }
       ]
     },
     {
       "dir": "out",
-      "phone": "2348014927453",
+      "phone": "2348011758166",
       "wamid": "wamid.sim.000208",
       "statuses": [
         "sent"
       ],
-      "at": 1794939204602,
+      "at": 1796753662764,
       "kind": "text",
-      "body": "✅ *PO-20261117-6729* submitted to Lagos Plastics Manufacturing (₦29,000.00, net 14d). We'll message you as soon as they approve or reject it."
+      "body": "✅ *PO-20261208-XS5F* submitted to Lagos Plastics Manufacturing (₦29,000.00, net 14d). We'll message you as soon as they approve or reject it."
     }
   ]
 }

@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348017098384",
-      "profileName": "Sim User 8384",
+      "phone": "2348013087190",
+      "profileName": "Sim User 7190",
       "inboundId": "wamid.sim.in.text.00279",
-      "at": 1794939406861,
+      "at": 1796753865271,
       "kind": "text",
       "text": "2 jollof rice j88"
     },
@@ -18,25 +18,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00279",
-      "at": 1794939406864
+      "at": 1796753865275
     },
     {
       "dir": "out",
-      "phone": "2348017098384",
+      "phone": "2348013087190",
       "wamid": "wamid.sim.000453",
       "statuses": [
         "sent"
       ],
-      "at": 1794939406891,
+      "at": 1796753865297,
       "kind": "text",
       "body": "✅ 2 × Jollof Rice\nAdded to your cart!"
     },
     {
       "dir": "in",
-      "phone": "2348017098384",
-      "profileName": "Sim User 8384",
+      "phone": "2348013087190",
+      "profileName": "Sim User 7190",
       "inboundId": "wamid.sim.in.text.00280",
-      "at": 1794939407404,
+      "at": 1796753865818,
       "kind": "text",
       "text": "confirm my order j88"
     },
@@ -44,25 +44,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00280",
-      "at": 1794939407408
+      "at": 1796753865824
     },
     {
       "dir": "out",
-      "phone": "2348017098384",
+      "phone": "2348013087190",
       "wamid": "wamid.sim.000454",
       "statuses": [
         "sent"
       ],
-      "at": 1794939407428,
+      "at": 1796753865851,
       "kind": "text",
       "body": "🛒 *Your order*\n2 × Jollof Rice — ₦2,500.00 each\nSubtotal: ₦5,000.00\n\nHow would you like to receive your order?\n1️⃣ Pickup\n2️⃣ Delivery"
     },
     {
       "dir": "in",
-      "phone": "2348017098384",
-      "profileName": "Sim User 8384",
+      "phone": "2348013087190",
+      "profileName": "Sim User 7190",
       "inboundId": "wamid.sim.in.text.00281",
-      "at": 1794939407946,
+      "at": 1796753866361,
       "kind": "text",
       "text": "2 cash on delivery"
     },
@@ -70,36 +70,36 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00281",
-      "at": 1794939407950
+      "at": 1796753866367
     },
     {
       "dir": "out",
-      "phone": "2348017098384",
+      "phone": "2348013087190",
       "wamid": "wamid.sim.000455",
       "statuses": [
         "sent"
       ],
-      "at": 1794939407964,
+      "at": 1796753866388,
       "kind": "location_request",
       "body": "📍 Share your delivery location — or just type your full address here."
     },
     {
       "dir": "out",
-      "phone": "2348017098384",
+      "phone": "2348013087190",
       "wamid": "wamid.sim.000456",
       "statuses": [
         "sent"
       ],
-      "at": 1794939407966,
+      "at": 1796753866390,
       "kind": "text",
       "body": "Great — delivery it is! 🛵 Please send me your full delivery address (street, area, city) — or tap the button below to share your location. 📍"
     },
     {
       "dir": "in",
-      "phone": "2348017098384",
-      "profileName": "Sim User 8384",
+      "phone": "2348013087190",
+      "profileName": "Sim User 7190",
       "inboundId": "wamid.sim.in.text.00282",
-      "at": 1794939408489,
+      "at": 1796753866904,
       "kind": "text",
       "text": "12 Marina Road, Lagos Island, Lagos"
     },
@@ -107,96 +107,96 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00282",
-      "at": 1794939408494
+      "at": 1796753866908
     },
     {
       "dir": "out",
-      "phone": "2348017098384",
+      "phone": "2348013087190",
       "wamid": "wamid.sim.000457",
       "statuses": [
         "sent"
       ],
-      "at": 1794939408523,
+      "at": 1796753866945,
       "kind": "text",
-      "body": "🧾 *Delivery Order ORD-MWL0KVIA*\n2 × Jollof Rice — ₦2,500.00 each\n📍 Deliver to: 12 Marina Road, Lagos Island, Lagos\nSubtotal: ₦5,000.00\nDelivery fee (same-city estimate): ₦1,500.00\n*Total: ₦6,500.00*\n\n💵 *Cash on delivery* — please have ₦6,500.00 ready for the rider.\n\n🧾 Already paid by transfer? Send a photo/screenshot of your receipt here and we'll confirm it automatically.\n🔎 Track your order: http://localhost:4173/track/dc873ec4-8aa0-4de5-8a36-cebb1de2838b.-4GLwcD1hXseXs0YyMuprLDd"
+      "body": "🧾 *Delivery Order ORD-MXF0V0KZ*\n2 × Jollof Rice — ₦2,500.00 each\n📍 Deliver to: 12 Marina Road, Lagos Island, Lagos\nSubtotal: ₦5,000.00\nDelivery fee (same-city estimate): ₦1,500.00\n*Total: ₦6,500.00*\n\n💵 *Cash on delivery* — please have ₦6,500.00 ready for the rider.\n\n🧾 Already paid by transfer? Send a photo/screenshot of your receipt here and we'll confirm it automatically.\n🔎 Track your order: http://localhost:4173/track/ded53462-50cf-44d1-b91a-e5083369f639.vJYZ7_YUsfz6_pKXmUa69dvE"
     },
     {
       "dir": "out",
-      "phone": "2348017098384",
+      "phone": "2348013087190",
       "wamid": "wamid.sim.000458",
       "statuses": [
         "sent"
       ],
-      "at": 1794939408530,
+      "at": 1796753866948,
       "kind": "interactive",
-      "body": "Order ORD-MWL0KVIA — manage it here:",
+      "body": "Order ORD-MXF0V0KZ — manage it here:",
       "footer": "Or just reply with what you need.",
       "buttons": [
         {
-          "id": "order_track:dc873ec4-8aa0-4de5-8a36-cebb1de2838b",
+          "id": "order_track:ded53462-50cf-44d1-b91a-e5083369f639",
           "title": "📦 Track Order"
         },
         {
-          "id": "order_pay:dc873ec4-8aa0-4de5-8a36-cebb1de2838b",
+          "id": "order_pay:ded53462-50cf-44d1-b91a-e5083369f639",
           "title": "💳 Pay Now"
         },
         {
-          "id": "order_cancel:dc873ec4-8aa0-4de5-8a36-cebb1de2838b",
+          "id": "order_cancel:ded53462-50cf-44d1-b91a-e5083369f639",
           "title": "❌ Cancel"
         }
       ]
     },
     {
       "dir": "in",
-      "phone": "2348018116148",
-      "profileName": "Sim User 6148",
+      "phone": "2348012405203",
+      "profileName": "Sim User 5203",
       "inboundId": "wamid.sim.in.text.00283",
-      "at": 1794939409042,
+      "at": 1796753867458,
       "kind": "text",
-      "text": "RIDER_CONFIRM ORD-MWL0KVIA"
+      "text": "RIDER_CONFIRM ORD-MXF0V0KZ"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00283",
-      "at": 1794939409045
+      "at": 1796753867462
     },
     {
       "dir": "out",
-      "phone": "2348018116148",
+      "phone": "2348012405203",
       "wamid": "wamid.sim.000459",
       "statuses": [
         "sent"
       ],
-      "at": 1794939409063,
+      "at": 1796753867478,
       "kind": "text",
-      "body": "✅ Cash for ORD-MWL0KVIA fully collected (6500.00). State: cash_collected."
+      "body": "✅ Cash for ORD-MXF0V0KZ fully collected (6500.00). State: cash_collected."
     },
     {
       "dir": "in",
-      "phone": "2348018116148",
-      "profileName": "Sim User 6148",
+      "phone": "2348012405203",
+      "profileName": "Sim User 5203",
       "inboundId": "wamid.sim.in.text.00284",
-      "at": 1794939409586,
+      "at": 1796753868006,
       "kind": "text",
-      "text": "RIDER_CONFIRM ORD-MWL0KVIA"
+      "text": "RIDER_CONFIRM ORD-MXF0V0KZ"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00284",
-      "at": 1794939409592
+      "at": 1796753868012
     },
     {
       "dir": "out",
-      "phone": "2348018116148",
+      "phone": "2348012405203",
       "wamid": "wamid.sim.000460",
       "statuses": [
         "sent"
       ],
-      "at": 1794939409600,
+      "at": 1796753868020,
       "kind": "text",
-      "body": "ℹ️ ORD-MWL0KVIA collection already recorded (no double entry). State: cash_collected."
+      "body": "ℹ️ ORD-MXF0V0KZ collection already recorded (no double entry). State: cash_collected."
     }
   ]
 }

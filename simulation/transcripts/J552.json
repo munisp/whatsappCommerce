@@ -7,12 +7,12 @@
   "messages": [
     {
       "dir": "out",
-      "phone": "234804790361",
+      "phone": "234805747153",
       "wamid": "wamid.sim.001280",
       "statuses": [
         "sent"
       ],
-      "at": 1794939944420,
+      "at": 1796754405716,
       "kind": "text",
       "body": "🚨 J552 fallback alert body"
     }

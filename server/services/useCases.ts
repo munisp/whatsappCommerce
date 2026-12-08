@@ -1646,6 +1646,63 @@ export async function handleUssdRequest(opts: {
   }
   // === END W53 EVENTS ===
 
+  // === W68 goal-basket === USSD simple numbered flow: 1=confirm 2=cancel
+  // Must run BEFORE generic numeric menu selection so "1"/"2" are interpreted
+  // as basket actions when a composed session is active.
+  {
+    const [gbSession] = await db
+      .select()
+      .from((await import("../../drizzle/schema")).goalBasketSessions)
+      .where(
+        (await import("drizzle-orm")).and(
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.tenantId, tenantId),
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.waPhoneNumber, phone),
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.state, "composed"),
+        ),
+      )
+      .orderBy((await import("drizzle-orm")).desc((await import("../../drizzle/schema")).goalBasketSessions.updatedAt))
+      .limit(1)
+      .catch(() => [] as any[]);
+
+    if (gbSession) {
+      if (/^\s*1\s*$/i.test(lastInput)) {
+        try {
+          const { appRouter } = await import("../routers");
+          const caller = appRouter.createCaller({ user: null } as any);
+          const result = await caller.goalBasket.confirm({ sessionId: gbSession.id, locale: ussdLocale });
+          return ussdWrap(result?.reply ?? "Confirmed.", true);
+        } catch (e: any) {
+          return ussdWrap("Confirm failed. Try again.", true);
+        }
+      }
+      if (/^\s*2\s*$/i.test(lastInput)) {
+        try {
+          const { appRouter } = await import("../routers");
+          const caller = appRouter.createCaller({ user: null } as any);
+          await caller.goalBasket.cancel({ sessionId: gbSession.id, locale: ussdLocale });
+          return ussdWrap("Cancelled.", true);
+        } catch (e: any) {
+          return ussdWrap("Cancel failed.", true);
+        }
+      }
+      const matched = (gbSession.matchedItems ?? []) as any[];
+      const totalCents = matched.reduce((s: number, m: any) => s + (m.unitPriceCents ?? 0) * (m.quantity ?? 1), 0);
+      const lines = [
+        "Goal Basket",
+        ...matched.map((m: any) => `${m.quantity}x ${m.productName}`),
+        `Total: NGN ${(totalCents / 100).toFixed(2)}`,
+        "1. Confirm basket",
+        "2. Cancel",
+      ];
+      return ussdWrap(lines.join("\n"), false);
+    }
+
+    if (/^(goal basket|goal|basket)$/i.test(lastInput)) {
+      return ussdWrap("Start via WhatsApp or web for full setup.\nDial back to confirm.", true);
+    }
+  }
+  // === END W68 goal-basket ===
+
   // Numeric menu selection.
   if (!session || session.mode === "menu") {
     const selection = resolveMenuSelection(deps.config, lastInput);

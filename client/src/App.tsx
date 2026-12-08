@@ -81,6 +81,9 @@ const DeployChecklist = lazy(() => import("./pages/DeployChecklist"));
 const MLOpsDashboard = lazy(() => import("./pages/MLOpsDashboard"));
 const ReconciliationSim = lazy(() => import("./pages/ReconciliationSim"));
 const AlertRules = lazy(() => import("./pages/AlertRules"));
+// === W68 goal-basket ===
+const GoalBasket = lazy(() => import("./pages/GoalBasket"));
+// === END W68 goal-basket ===
 const SsoCallback = lazy(() => import("./pages/portal/SsoCallback"));
 const CogsDisputes = lazy(() => import("./pages/CogsDisputes"));
 const SsoUsers = lazy(() => import("./pages/SsoUsers"));
@@ -348,6 +351,9 @@ function Router() {
           {/* === W27 Coder F === */}
           <Route path="/wholesale" component={WholesaleMarketplace} />
           <Route path="/group-deals" component={GroupDeals} />
+          {/* === W68 goal-basket === */}
+          <Route path="/goal-basket" component={GoalBasket} />
+          {/* === END W68 goal-basket === */}
           {/* === END W27 Coder F === */}
           <Route path="/404" component={NotFound} />
       <Route component={NotFound} />

@@ -8,114 +8,114 @@
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551-1794939952300",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551-1796754413666",
       "text": "(dial)",
-      "at": 1794939952609
+      "at": 1796754414034
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551-1794939952300",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551-1796754413666",
       "text": "CON Big menu — pick one:\n\n1. Shop products\n2. Track my order\n3. Talk to a human\n4. Extra Service 1\n5. Extra Service 2\n6. Extra Service 3\n7. Extra Service 4\n8. Extra Service 5\n9. Extra Service 6\n10. Extra Service 7\n11. Extra Service 8",
-      "at": 1794939952610
+      "at": 1796754414035
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551-1794939952300",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551-1796754413666",
       "text": "savings",
-      "at": 1794939952919
+      "at": 1796754414350
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551-1794939952300",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551-1796754413666",
       "text": "END Your savings circles:\nJ558 Esusu: NGN 500.00/weekly, cycle 1. Next payout: YOU.",
-      "at": 1794939952920
+      "at": 1796754414351
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551b-1794939952919",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551b-1796754414350",
       "text": "stokvel",
-      "at": 1794939953230
+      "at": 1796754414719
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551b-1794939952919",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551b-1796754414350",
       "text": "END Your savings circles:\nJ558 Esusu: NGN 500.00/weekly, cycle 1. Next payout: YOU.",
-      "at": 1794939953231
+      "at": 1796754414720
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551c-1794939953230",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551c-1796754414719",
       "text": "loyalty",
-      "at": 1794939953537
+      "at": 1796754415037
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551c-1794939953230",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551c-1796754414719",
       "text": "END Loyalty points balance: 42 pts.",
-      "at": 1794939953538
+      "at": 1796754415038
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551d-1794939953537",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551d-1796754415037",
       "text": "points",
-      "at": 1794939953904
+      "at": 1796754415347
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348018236368",
-      "sessionId": "w54-j551d-1794939953537",
+      "phone": "2348011133749",
+      "sessionId": "w54-j551d-1796754415037",
       "text": "END Loyalty points balance: 42 pts.",
-      "at": 1794939953905
+      "at": 1796754415348
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348018296147",
-      "sessionId": "w54-j551e-1794939953904",
+      "phone": "2348018111569",
+      "sessionId": "w54-j551e-1796754415347",
       "text": "savings",
-      "at": 1794939954211
+      "at": 1796754415715
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348018296147",
-      "sessionId": "w54-j551e-1794939953904",
+      "phone": "2348018111569",
+      "sessionId": "w54-j551e-1796754415347",
       "text": "END You are not in any savings circle yet.",
-      "at": 1794939954212
+      "at": 1796754415716
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348018296147",
-      "sessionId": "w54-j551f-1794939954211",
+      "phone": "2348018111569",
+      "sessionId": "w54-j551f-1796754415715",
       "text": "loyalty",
-      "at": 1794939954523
+      "at": 1796754416024
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348018296147",
-      "sessionId": "w54-j551f-1794939954211",
+      "phone": "2348018111569",
+      "sessionId": "w54-j551f-1796754415715",
       "text": "END Loyalty points balance: 0 pts.",
-      "at": 1794939954524
+      "at": 1796754416025
     }
   ]
 }

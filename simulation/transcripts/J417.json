@@ -7,25 +7,25 @@
   "messages": [
     {
       "dir": "out",
-      "phone": "2348011967237",
+      "phone": "2348018627724",
       "wamid": "wamid.sim.001105",
       "statuses": [
         "sent"
       ],
-      "at": 1794939832467,
+      "at": 1796754293307,
       "kind": "text",
-      "body": "✅ PO-W46-J417-MWL0TQWK approved! Complete payment (₦1,000.00):\nhttps://checkout.paystack.com/sim/PAY-1794939822456-ADFF0FF4"
+      "body": "✅ PO-W46-J417-MXF13XUH approved! Complete payment (₦1,000.00):\nhttps://checkout.paystack.com/sim/PAY-1796754283293-B58B145B"
     },
     {
       "dir": "out",
-      "phone": "2348011967237",
+      "phone": "2348018627724",
       "wamid": "wamid.sim.001106",
       "statuses": [
         "sent"
       ],
-      "at": 1794939832472,
+      "at": 1796754293315,
       "kind": "text",
-      "body": "⚠️ PO-W46-J417-MWL0TQWK is past its promised delivery date (Sun Nov 15 2026 — 2d overdue). The supplier has been notified; reply here if you'd like an update or to cancel."
+      "body": "⚠️ PO-W46-J417-MXF13XUH is past its promised delivery date (Sun Dec 06 2026 — 3d overdue). The supplier has been notified; reply here if you'd like an update or to cancel."
     },
     {
       "dir": "out",
@@ -34,9 +34,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939832474,
+      "at": 1796754293318,
       "kind": "text",
-      "body": "⚠️ Promise breached: PO-W46-J417-MWL0TQWK was promised by Sun Nov 15 2026 and is still unfulfilled. Fulfil it or message the buyer today to protect your supplier rating."
+      "body": "⚠️ Promise breached: PO-W46-J417-MXF13XUH was promised by Sun Dec 06 2026 and is still unfulfilled. Fulfil it or message the buyer today to protect your supplier rating."
     }
   ]
 }

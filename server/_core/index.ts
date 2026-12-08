@@ -1018,6 +1018,30 @@ async function processWaWebhookValue(
           } catch (e: any) {
             console.error("[whatsapp-webhook] menu engine error — falling back to NLP:", e?.message);
           }
+          // === W68 goal-basket ===
+          // Free-text goal intent: "I want to make/cook/buy for…" → goalBasket.start
+          // Exclude dispute/support/cart language to avoid intercepting other flows.
+          const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket)\b/i.test(textBody);
+          const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(textBody);
+          if (!handledByMenu && hasGoalIntent && !hasDisputeOrCart) {
+            try {
+              const { appRouter: ar } = await import("../routers");
+              const caller = ar.createCaller({ user: null } as any);
+              const gbResult = await caller.goalBasket.start({
+                tenantId,
+                waPhoneNumber,
+                goalText: textBody,
+              });
+              if (gbResult?.reply) {
+                await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, gbResult.reply)
+                  .catch((e: any) => console.error("[whatsapp-webhook] goal-basket reply send error:", e?.message));
+                handledByMenu = true;
+              }
+            } catch (e: any) {
+              console.error("[whatsapp-webhook] goal-basket intent error:", e?.message);
+            }
+          }
+          // === END W68 goal-basket ===
           // Route text messages through the NLP engine, then DELIVER the reply
           // back to the buyer over WhatsApp (previously the reply was computed
           // and silently discarded).

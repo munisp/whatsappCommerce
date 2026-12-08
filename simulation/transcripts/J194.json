@@ -7,25 +7,25 @@
   "messages": [
     {
       "dir": "out",
-      "phone": "2348016718267",
+      "phone": "2348012218898",
       "wamid": "wamid.sim.000765",
       "statuses": [
         "sent"
       ],
-      "at": 1794939597364,
+      "at": 1796754056208,
       "kind": "text",
-      "body": "Hello Bayo Partial, you have a new invoice #1 for NGN 4,000.00 (J194 partial-payment invoice). Pay securely here: https://checkout.paystack.com/sim/AR-1794939597359-A62F39CE"
+      "body": "Hello Bayo Partial, you have a new invoice #1 for NGN 4,000.00 (J194 partial-payment invoice). Pay securely here: https://checkout.paystack.com/sim/AR-1796754056205-B9B21651"
     },
     {
       "dir": "out",
-      "phone": "2348016718267",
+      "phone": "2348012218898",
       "wamid": "wamid.sim.000766",
       "statuses": [
         "sent"
       ],
-      "at": 1794939598828,
+      "at": 1796754057662,
       "kind": "text",
-      "body": "Hello Bayo Partial, you have a new invoice #1 for NGN 6,000.00 (J194 partial-payment invoice). Pay securely here: https://checkout.paystack.com/sim/AR-1794939598824-410F6A2D"
+      "body": "Hello Bayo Partial, you have a new invoice #1 for NGN 6,000.00 (J194 partial-payment invoice). Pay securely here: https://checkout.paystack.com/sim/AR-1796754057658-AA5EAB00"
     }
   ]
 }

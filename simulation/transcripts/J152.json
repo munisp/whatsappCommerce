@@ -7,62 +7,62 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348018283852",
-      "profileName": "Sim User 3852",
+      "phone": "2348016159898",
+      "profileName": "Sim User 9898",
       "inboundId": "wamid.sim.in.text.00391",
-      "at": 1794939541843,
+      "at": 1796754000377,
       "kind": "text",
-      "text": "i want these [6dd5040c]"
+      "text": "i want these [0f5af088]"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00391",
-      "at": 1794939541847
+      "at": 1796754000381
     },
     {
       "dir": "out",
-      "phone": "2348018283852",
+      "phone": "2348016159898",
       "wamid": "wamid.sim.000664",
       "statuses": [
         "sent"
       ],
-      "at": 1794939541864,
+      "at": 1796754000398,
       "kind": "text",
       "body": "✅ 1 × Jollof Rice\nAdded to your cart!"
     },
     {
       "dir": "in",
-      "phone": "2348018283852",
-      "profileName": "Sim User 3852",
+      "phone": "2348016159898",
+      "profileName": "Sim User 9898",
       "inboundId": "wamid.sim.in.text.00392",
-      "at": 1794939542387,
+      "at": 1796754000922,
       "kind": "text",
-      "text": "confirm please [6dd5040c]"
+      "text": "confirm please [0f5af088]"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00392",
-      "at": 1794939542392
+      "at": 1796754000927
     },
     {
       "dir": "out",
-      "phone": "2348018283852",
+      "phone": "2348016159898",
       "wamid": "wamid.sim.000665",
       "statuses": [
         "sent"
       ],
-      "at": 1794939542412,
+      "at": 1796754000949,
       "kind": "text",
       "body": "🛒 *Your order*\n1 × Jollof Rice — ₦2,500.00 each\nSubtotal: ₦2,500.00\n\nHow would you like to receive your order?\n1️⃣ Pickup\n2️⃣ Delivery"
     },
     {
       "dir": "in",
-      "phone": "2348018283852",
-      "profileName": "Sim User 3852",
+      "phone": "2348016159898",
+      "profileName": "Sim User 9898",
       "inboundId": "wamid.sim.in.text.00393",
-      "at": 1794939542935,
+      "at": 1796754001470,
       "kind": "text",
       "text": "1"
     },
@@ -70,68 +70,68 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00393",
-      "at": 1794939542941
+      "at": 1796754001475
     },
     {
       "dir": "out",
-      "phone": "2348018283852",
+      "phone": "2348016159898",
       "wamid": "wamid.sim.000666",
       "statuses": [
         "sent"
       ],
-      "at": 1794939542965,
+      "at": 1796754001500,
       "kind": "text",
-      "body": "🧾 *Pickup Order ORD-MWL0NR8R*\n1 × Jollof Rice — ₦2,500.00 each\n*Total: ₦2,500.00*\n\n🏪 We'll message you when it's ready for pickup.\n\n💳 Click here to complete payment: https://checkout.paystack.com/sim/c41824c4-d79e-4482-88ed-86c4870c902c\n📱 No data? Dial *712*amount# to pay via MTN MoMo\n\n🧾 Already paid by transfer? Send a photo/screenshot of your receipt here and we'll confirm it automatically.\n🔎 Track your order: http://localhost:4173/track/3b853bd3-74a5-4611-a41c-791f0d860bf3.Z6tjf8E7c2aLMPE5q2CG8ARg"
+      "body": "🧾 *Pickup Order ORD-MXF0XWEP*\n1 × Jollof Rice — ₦2,500.00 each\n*Total: ₦2,500.00*\n\n🏪 We'll message you when it's ready for pickup.\n\n💳 Click here to complete payment: https://checkout.paystack.com/sim/31c31e2c-b592-454f-a71c-035f8e4aa076\n📱 No data? Dial *712*amount# to pay via MTN MoMo\n\n🧾 Already paid by transfer? Send a photo/screenshot of your receipt here and we'll confirm it automatically.\n🔎 Track your order: http://localhost:4173/track/ca63a0f3-f1ca-4a76-8663-a1fef70fc604.OMzsXiX1yBYf2qOM3nNVeAtP"
     },
     {
       "dir": "out",
-      "phone": "2348018283852",
+      "phone": "2348016159898",
       "wamid": "wamid.sim.000667",
       "statuses": [
         "sent"
       ],
-      "at": 1794939542968,
+      "at": 1796754001502,
       "kind": "interactive",
-      "body": "💳 Order ORD-MWL0NR8R is awaiting payment. Tap below to pay securely.",
+      "body": "💳 Order ORD-MXF0XWEP is awaiting payment. Tap below to pay securely.",
       "buttons": [
         {
-          "id": "https://checkout.paystack.com/sim/c41824c4-d79e-4482-88ed-86c4870c902c",
+          "id": "https://checkout.paystack.com/sim/31c31e2c-b592-454f-a71c-035f8e4aa076",
           "title": "cta_url"
         }
       ]
     },
     {
       "dir": "out",
-      "phone": "2348018283852",
+      "phone": "2348016159898",
       "wamid": "wamid.sim.000668",
       "statuses": [
         "sent"
       ],
-      "at": 1794939542969,
+      "at": 1796754001503,
       "kind": "interactive",
-      "body": "Order ORD-MWL0NR8R — manage it here:",
+      "body": "Order ORD-MXF0XWEP — manage it here:",
       "footer": "Or just reply with what you need.",
       "buttons": [
         {
-          "id": "order_track:3b853bd3-74a5-4611-a41c-791f0d860bf3",
+          "id": "order_track:ca63a0f3-f1ca-4a76-8663-a1fef70fc604",
           "title": "📦 Track Order"
         },
         {
-          "id": "order_pay:3b853bd3-74a5-4611-a41c-791f0d860bf3",
+          "id": "order_pay:ca63a0f3-f1ca-4a76-8663-a1fef70fc604",
           "title": "💳 Pay Now"
         },
         {
-          "id": "order_cancel:3b853bd3-74a5-4611-a41c-791f0d860bf3",
+          "id": "order_cancel:ca63a0f3-f1ca-4a76-8663-a1fef70fc604",
           "title": "❌ Cancel"
         }
       ]
     },
     {
       "dir": "in",
-      "phone": "2348018283852",
-      "profileName": "Sim User 3852",
+      "phone": "2348016159898",
+      "profileName": "Sim User 9898",
       "inboundId": "wamid.sim.in.text.00394",
-      "at": 1794939543483,
+      "at": 1796754002018,
       "kind": "text",
       "text": "insure"
     },
@@ -139,25 +139,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00394",
-      "at": 1794939543487
+      "at": 1796754002022
     },
     {
       "dir": "out",
-      "phone": "2348018283852",
+      "phone": "2348016159898",
       "wamid": "wamid.sim.000669",
       "statuses": [
         "sent"
       ],
-      "at": 1794939543495,
+      "at": 1796754002035,
       "kind": "text",
       "body": "🛡️ Protect your order (add-on at checkout):\n• Delivery Insurance [delivery-basic] — from NGN 1.00, covers up to NGN 500.00\nReply 'insure <product id>' to add cover to your latest order."
     },
     {
       "dir": "in",
-      "phone": "2348018283852",
-      "profileName": "Sim User 3852",
+      "phone": "2348016159898",
+      "profileName": "Sim User 9898",
       "inboundId": "wamid.sim.in.text.00395",
-      "at": 1794939544027,
+      "at": 1796754002562,
       "kind": "text",
       "text": "insure delivery-basic"
     },
@@ -165,18 +165,18 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00395",
-      "at": 1794939544032
+      "at": 1796754002566
     },
     {
       "dir": "out",
-      "phone": "2348018283852",
+      "phone": "2348016159898",
       "wamid": "wamid.sim.000670",
       "statuses": [
         "sent"
       ],
-      "at": 1794939544049,
+      "at": 1796754002583,
       "kind": "text",
-      "body": "🛡️ Policy confirmed!\nPolicy POL-DCk_pwE5VfXYh4y4\nPremium: NGN 50.00 (added to order ORD-MWL0NR8R)\nCover: up to NGN 500.00.\nIf your delivery fails, a claim is filed automatically and paid out once approved by the insurer."
+      "body": "🛡️ Policy confirmed!\nPolicy POL-3zjboJaOEFCNQ4gU\nPremium: NGN 50.00 (added to order ORD-MXF0XWEP)\nCover: up to NGN 500.00.\nIf your delivery fails, a claim is filed automatically and paid out once approved by the insurer."
     }
   ]
 }
