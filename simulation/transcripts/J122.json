@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348014202831",
-      "profileName": "Sim User 2831",
+      "phone": "2348018778950",
+      "profileName": "Sim User 8950",
       "inboundId": "wamid.sim.in.loc.00321",
-      "at": 1794939487377,
+      "at": 1796753945689,
       "kind": "location",
       "lat": 6.53,
       "lng": 3.3792,
@@ -21,25 +21,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.loc.00321",
-      "at": 1794939487384
+      "at": 1796753945693
     },
     {
       "dir": "out",
-      "phone": "2348014202831",
+      "phone": "2348018778950",
       "wamid": "wamid.sim.000576",
       "statuses": [
         "sent"
       ],
-      "at": 1794939487404,
+      "at": 1796753945709,
       "kind": "text",
       "body": "📍 Businesses near you (within 5 km):\n1. Sim Store — sim · 0.6 km\n   🗺️ https://maps.google.com/?q=6.5244,3.3792\n💡 Share a different location anytime to search around another area.\n\nReply with a category to filter, or tell me what you're looking for."
     },
     {
       "dir": "in",
-      "phone": "2348014202831",
-      "profileName": "Sim User 2831",
+      "phone": "2348018778950",
+      "profileName": "Sim User 8950",
       "inboundId": "wamid.sim.in.text.00322",
-      "at": 1794939487922,
+      "at": 1796753946231,
       "kind": "text",
       "text": "Sim"
     },
@@ -47,16 +47,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00322",
-      "at": 1794939487927
+      "at": 1796753946236
     },
     {
       "dir": "out",
-      "phone": "2348014202831",
+      "phone": "2348018778950",
       "wamid": "wamid.sim.000577",
       "statuses": [
         "sent"
       ],
-      "at": 1794939487961,
+      "at": 1796753946255,
       "kind": "text",
       "body": "📍 Businesses near you (within 5 km):\n1. Sim Store — sim · 0.6 km\n   🗺️ https://maps.google.com/?q=6.5244,3.3792\n💡 Share a different location anytime to search around another area."
     }

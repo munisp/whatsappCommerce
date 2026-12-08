@@ -7,47 +7,47 @@
   "messages": [
     {
       "dir": "out",
-      "phone": "2348017909389",
+      "phone": "2348018043066",
       "wamid": "wamid.sim.000893",
       "statuses": [
         "sent"
       ],
-      "at": 1794939719994,
+      "at": 1796754180253,
       "kind": "text",
-      "body": "🎁 The store issued you a gift card!\nCode: *GC-JUFY-NPC7*\nBalance: ₦750.00\nRedeem at checkout with \"USE GIFT CARD GC-JUFY-NPC7\"."
+      "body": "🎁 The store issued you a gift card!\nCode: *GC-QQY7-J2FK*\nBalance: ₦750.00\nRedeem at checkout with \"USE GIFT CARD GC-QQY7-J2FK\"."
     },
     {
       "dir": "in",
-      "phone": "2348017909389",
-      "profileName": "Sim User 9389",
+      "phone": "2348018043066",
+      "profileName": "Sim User 3066",
       "inboundId": "wamid.sim.in.text.00498",
-      "at": 1794939719997,
+      "at": 1796754180256,
       "kind": "text",
-      "text": "gift card balance GC-JUFY-NPC7"
+      "text": "gift card balance GC-QQY7-J2FK"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00498",
-      "at": 1794939720004
+      "at": 1796754180259
     },
     {
       "dir": "out",
-      "phone": "2348017909389",
+      "phone": "2348018043066",
       "wamid": "wamid.sim.000894",
       "statuses": [
         "sent"
       ],
-      "at": 1794939720018,
+      "at": 1796754180273,
       "kind": "text",
-      "body": "🎁 Gift card *GC-JUFY-NPC7*\nBalance: ₦750.00\nStatus: active\nRedeem it on your next order with \"USE GIFT CARD GC-JUFY-NPC7\"."
+      "body": "🎁 Gift card *GC-QQY7-J2FK*\nBalance: ₦750.00\nStatus: active\nRedeem it on your next order with \"USE GIFT CARD GC-QQY7-J2FK\"."
     },
     {
       "dir": "in",
-      "phone": "2348017909389",
-      "profileName": "Sim User 9389",
+      "phone": "2348018043066",
+      "profileName": "Sim User 3066",
       "inboundId": "wamid.sim.in.text.00499",
-      "at": 1794939720540,
+      "at": 1796754180799,
       "kind": "text",
       "text": "gift card balance"
     },
@@ -55,25 +55,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00499",
-      "at": 1794939720545
+      "at": 1796754180804
     },
     {
       "dir": "out",
-      "phone": "2348017909389",
+      "phone": "2348018043066",
       "wamid": "wamid.sim.000895",
       "statuses": [
         "sent"
       ],
-      "at": 1794939720558,
+      "at": 1796754180816,
       "kind": "text",
-      "body": "🎁 Gift card *GC-JUFY-NPC7*\nBalance: ₦750.00\nStatus: active\nRedeem it on your next order with \"USE GIFT CARD GC-JUFY-NPC7\"."
+      "body": "🎁 Gift card *GC-QQY7-J2FK*\nBalance: ₦750.00\nStatus: active\nRedeem it on your next order with \"USE GIFT CARD GC-QQY7-J2FK\"."
     },
     {
       "dir": "in",
-      "phone": "2348017909389",
-      "profileName": "Sim User 9389",
+      "phone": "2348018043066",
+      "profileName": "Sim User 3066",
       "inboundId": "wamid.sim.in.text.00500",
-      "at": 1794939721083,
+      "at": 1796754181343,
       "kind": "text",
       "text": "gift card balance GC-ZZZZ-9999"
     },
@@ -81,77 +81,77 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00500",
-      "at": 1794939721088
+      "at": 1796754181350
     },
     {
       "dir": "out",
-      "phone": "2348017909389",
+      "phone": "2348018043066",
       "wamid": "wamid.sim.000896",
       "statuses": [
         "sent"
       ],
-      "at": 1794939721105,
+      "at": 1796754181362,
       "kind": "text",
       "body": "I couldn't find a gift card with code GC-ZZZZ-9999 — please double-check the code."
     },
     {
       "dir": "in",
-      "phone": "2348014099426",
-      "profileName": "Sim User 9426",
+      "phone": "2348016863926",
+      "profileName": "Sim User 3926",
       "inboundId": "wamid.sim.in.text.00501",
-      "at": 1794939721716,
+      "at": 1796754181971,
       "kind": "text",
-      "text": "i want these [73d6b1b5]"
+      "text": "i want these [51484d05]"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00501",
-      "at": 1794939721720
+      "at": 1796754181974
     },
     {
       "dir": "out",
-      "phone": "2348014099426",
+      "phone": "2348016863926",
       "wamid": "wamid.sim.000897",
       "statuses": [
         "sent"
       ],
-      "at": 1794939721736,
+      "at": 1796754181991,
       "kind": "text",
       "body": "✅ 1 × Grilled Chicken\nAdded to your cart!"
     },
     {
       "dir": "in",
-      "phone": "2348014099426",
-      "profileName": "Sim User 9426",
+      "phone": "2348016863926",
+      "profileName": "Sim User 3926",
       "inboundId": "wamid.sim.in.text.00502",
-      "at": 1794939722259,
+      "at": 1796754182516,
       "kind": "text",
-      "text": "confirm please [73d6b1b5]"
+      "text": "confirm please [51484d05]"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00502",
-      "at": 1794939722264
+      "at": 1796754182520
     },
     {
       "dir": "out",
-      "phone": "2348014099426",
+      "phone": "2348016863926",
       "wamid": "wamid.sim.000898",
       "statuses": [
         "sent"
       ],
-      "at": 1794939722284,
+      "at": 1796754182535,
       "kind": "text",
       "body": "🛒 *Your order*\n1 × Grilled Chicken — ₦3,000.00 each\nSubtotal: ₦3,000.00\n\nHow would you like to receive your order?\n1️⃣ Pickup\n2️⃣ Delivery"
     },
     {
       "dir": "in",
-      "phone": "2348014099426",
-      "profileName": "Sim User 9426",
+      "phone": "2348016863926",
+      "profileName": "Sim User 3926",
       "inboundId": "wamid.sim.in.text.00503",
-      "at": 1794939722808,
+      "at": 1796754183063,
       "kind": "text",
       "text": "1"
     },
@@ -159,87 +159,87 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00503",
-      "at": 1794939722812
+      "at": 1796754183068
     },
     {
       "dir": "out",
-      "phone": "2348014099426",
+      "phone": "2348016863926",
       "wamid": "wamid.sim.000899",
       "statuses": [
         "sent"
       ],
-      "at": 1794939722840,
+      "at": 1796754183093,
       "kind": "text",
-      "body": "🧾 *Pickup Order ORD-MWL0RM19*\n1 × Grilled Chicken — ₦3,000.00 each\n*Total: ₦3,000.00*\n\n🏪 We'll message you when it's ready for pickup.\n\n💳 Click here to complete payment: https://checkout.paystack.com/sim/869e2b51-9113-44b4-a440-55b1afe76b18\n📱 No data? Dial *712*amount# to pay via MTN MoMo\n\n🧾 Already paid by transfer? Send a photo/screenshot of your receipt here and we'll confirm it automatically.\n🔎 Track your order: http://localhost:4173/track/679c6dd7-c2f7-4f9e-ba94-0621bfcd13ef.EY7GpWTZCay_iY_yS-OaD3NX"
+      "body": "🧾 *Pickup Order ORD-MXF11SIY*\n1 × Grilled Chicken — ₦3,000.00 each\n*Total: ₦3,000.00*\n\n🏪 We'll message you when it's ready for pickup.\n\n💳 Click here to complete payment: https://checkout.paystack.com/sim/2ca474c0-1e9f-4858-9254-9d87744288ba\n📱 No data? Dial *712*amount# to pay via MTN MoMo\n\n🧾 Already paid by transfer? Send a photo/screenshot of your receipt here and we'll confirm it automatically.\n🔎 Track your order: http://localhost:4173/track/49df2702-103e-4527-8cad-300a2dfa6944.ZojUKhHG2UvZK7M2eYJ3vI5n"
     },
     {
       "dir": "out",
-      "phone": "2348014099426",
+      "phone": "2348016863926",
       "wamid": "wamid.sim.000900",
       "statuses": [
         "sent"
       ],
-      "at": 1794939722842,
+      "at": 1796754183099,
       "kind": "interactive",
-      "body": "💳 Order ORD-MWL0RM19 is awaiting payment. Tap below to pay securely.",
+      "body": "💳 Order ORD-MXF11SIY is awaiting payment. Tap below to pay securely.",
       "buttons": [
         {
-          "id": "https://checkout.paystack.com/sim/869e2b51-9113-44b4-a440-55b1afe76b18",
+          "id": "https://checkout.paystack.com/sim/2ca474c0-1e9f-4858-9254-9d87744288ba",
           "title": "cta_url"
         }
       ]
     },
     {
       "dir": "out",
-      "phone": "2348014099426",
+      "phone": "2348016863926",
       "wamid": "wamid.sim.000901",
       "statuses": [
         "sent"
       ],
-      "at": 1794939722843,
+      "at": 1796754183100,
       "kind": "interactive",
-      "body": "Order ORD-MWL0RM19 — manage it here:",
+      "body": "Order ORD-MXF11SIY — manage it here:",
       "footer": "Or just reply with what you need.",
       "buttons": [
         {
-          "id": "order_track:679c6dd7-c2f7-4f9e-ba94-0621bfcd13ef",
+          "id": "order_track:49df2702-103e-4527-8cad-300a2dfa6944",
           "title": "📦 Track Order"
         },
         {
-          "id": "order_pay:679c6dd7-c2f7-4f9e-ba94-0621bfcd13ef",
+          "id": "order_pay:49df2702-103e-4527-8cad-300a2dfa6944",
           "title": "💳 Pay Now"
         },
         {
-          "id": "order_cancel:679c6dd7-c2f7-4f9e-ba94-0621bfcd13ef",
+          "id": "order_cancel:49df2702-103e-4527-8cad-300a2dfa6944",
           "title": "❌ Cancel"
         }
       ]
     },
     {
       "dir": "in",
-      "phone": "2348014099426",
-      "profileName": "Sim User 9426",
+      "phone": "2348016863926",
+      "profileName": "Sim User 3926",
       "inboundId": "wamid.sim.in.text.00504",
-      "at": 1794939723355,
+      "at": 1796754183609,
       "kind": "text",
-      "text": "use gift card GC-JUFY-NPC7"
+      "text": "use gift card GC-QQY7-J2FK"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00504",
-      "at": 1794939723359
+      "at": 1796754183613
     },
     {
       "dir": "out",
-      "phone": "2348014099426",
+      "phone": "2348016863926",
       "wamid": "wamid.sim.000902",
       "statuses": [
         "sent"
       ],
-      "at": 1794939723427,
+      "at": 1796754183632,
       "kind": "text",
-      "body": "🎁 Applied ₦750.00 from gift card *GC-JUFY-NPC7* to order ORD-MWL0RM19.\nRemaining to pay: ₦2,250.00 of ₦3,000.00 — I'll send a payment link for the rest.\nCard balance left: ₦0.00.\n💳 Pay the remainder: https://checkout.paystack.com/sim/GCR-1794939723418-679C6DD7"
+      "body": "🎁 Applied ₦750.00 from gift card *GC-QQY7-J2FK* to order ORD-MXF11SIY.\nRemaining to pay: ₦2,250.00 of ₦3,000.00 — I'll send a payment link for the rest.\nCard balance left: ₦0.00.\n💳 Pay the remainder: https://checkout.paystack.com/sim/GCR-1796754183630-49DF2702"
     }
   ]
 }

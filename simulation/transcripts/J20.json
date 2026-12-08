@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348012529356",
-      "profileName": "Sim User 9356",
+      "phone": "2348015959031",
+      "profileName": "Sim User 9031",
       "inboundId": "wamid.sim.in.text.00088",
-      "at": 1794939172012,
+      "at": 1796753629990,
       "kind": "text",
       "text": "hi"
     },
@@ -18,16 +18,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00088",
-      "at": 1794939172016
+      "at": 1796753629993
     },
     {
       "dir": "out",
-      "phone": "2348012529356",
+      "phone": "2348015959031",
       "wamid": "wamid.sim.000125",
       "statuses": [
         "sent"
       ],
-      "at": 1794939172027,
+      "at": 1796753630006,
       "kind": "interactive",
       "body": "Welcome to Sim Store! How can we help you today?",
       "footer": "Tap an option, or reply with its number.",
@@ -48,293 +48,293 @@
     },
     {
       "dir": "out",
-      "phone": "2348011370573",
+      "phone": "2348011208576",
       "wamid": "wamid.sim.000126",
       "statuses": [
         "sent"
       ],
-      "at": 1794939172616,
+      "at": 1796753630590,
       "kind": "text",
       "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
     },
     {
       "dir": "out",
-      "phone": "2348011548893",
+      "phone": "2348011915695",
       "wamid": "wamid.sim.000127",
       "statuses": [
         "sent"
       ],
-      "at": 1794939172617,
+      "at": 1796753630590,
       "kind": "text",
       "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
     },
     {
       "dir": "out",
-      "phone": "2348012447224",
+      "phone": "2348011944223",
       "wamid": "wamid.sim.000128",
       "statuses": [
         "sent"
       ],
-      "at": 1794939172618,
+      "at": 1796753630591,
       "kind": "text",
       "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
     },
     {
       "dir": "out",
-      "phone": "2348012529356",
+      "phone": "2348012014278",
       "wamid": "wamid.sim.000129",
       "statuses": [
         "sent"
       ],
-      "at": 1794939172618,
+      "at": 1796753630592,
       "kind": "text",
       "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
     },
     {
       "dir": "out",
-      "phone": "2348012602621",
+      "phone": "2348012102191",
       "wamid": "wamid.sim.000130",
       "statuses": [
         "sent"
       ],
-      "at": 1794939172619,
+      "at": 1796753630593,
       "kind": "text",
       "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
     },
     {
       "dir": "out",
-      "phone": "2348012945330",
+      "phone": "2348012690491",
       "wamid": "wamid.sim.000131",
       "statuses": [
         "sent"
       ],
-      "at": 1794939172620,
+      "at": 1796753630593,
       "kind": "text",
       "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
     },
     {
       "dir": "out",
-      "phone": "2348013176537",
+      "phone": "2348012742390",
       "wamid": "wamid.sim.000132",
       "statuses": [
         "sent"
       ],
-      "at": 1794939172621,
+      "at": 1796753630594,
       "kind": "text",
       "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
     },
     {
       "dir": "out",
-      "phone": "2348013304280",
+      "phone": "2348012745502",
       "wamid": "wamid.sim.000133",
       "statuses": [
         "sent"
       ],
-      "at": 1794939172622,
-      "kind": "template",
-      "templateName": "sim_broadcast",
-      "templateLanguage": "en_US",
-      "body": "Sim User 4280"
-    },
-    {
-      "dir": "out",
-      "phone": "2348013975607",
-      "wamid": "wamid.sim.000134",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172623,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348014381578",
-      "wamid": "wamid.sim.000135",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172623,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348014498986",
-      "wamid": "wamid.sim.000136",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172624,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348014830163",
-      "wamid": "wamid.sim.000137",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172625,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348015033962",
-      "wamid": "wamid.sim.000138",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172625,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348015187305",
-      "wamid": "wamid.sim.000139",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172626,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348015898101",
-      "wamid": "wamid.sim.000140",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172627,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348015953001",
-      "wamid": "wamid.sim.000141",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172627,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348016142386",
-      "wamid": "wamid.sim.000142",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172628,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348016228231",
-      "wamid": "wamid.sim.000143",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172629,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348016276518",
-      "wamid": "wamid.sim.000144",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172629,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348016387088",
-      "wamid": "wamid.sim.000145",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172630,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348016806566",
-      "wamid": "wamid.sim.000146",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172631,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348017240105",
-      "wamid": "wamid.sim.000147",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172632,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348018288207",
-      "wamid": "wamid.sim.000148",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172632,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348018909341",
-      "wamid": "wamid.sim.000149",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172633,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348019162547",
-      "wamid": "wamid.sim.000150",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172634,
-      "kind": "text",
-      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
-    },
-    {
-      "dir": "out",
-      "phone": "2348019341972",
-      "wamid": "wamid.sim.000151",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794939172660,
+      "at": 1796753630595,
       "kind": "template",
       "templateName": "sim_broadcast",
       "templateLanguage": "en_US",
       "body": "Bayo Outwindow"
+    },
+    {
+      "dir": "out",
+      "phone": "2348012866175",
+      "wamid": "wamid.sim.000134",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630596,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348013224236",
+      "wamid": "wamid.sim.000135",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630596,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348013948088",
+      "wamid": "wamid.sim.000136",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630597,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348014051738",
+      "wamid": "wamid.sim.000137",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630598,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348014212607",
+      "wamid": "wamid.sim.000138",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630598,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348014919097",
+      "wamid": "wamid.sim.000139",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630599,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348015449804",
+      "wamid": "wamid.sim.000140",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630600,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348015959031",
+      "wamid": "wamid.sim.000141",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630600,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348016228263",
+      "wamid": "wamid.sim.000142",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630601,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348016391058",
+      "wamid": "wamid.sim.000143",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630602,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348016678547",
+      "wamid": "wamid.sim.000144",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630602,
+      "kind": "template",
+      "templateName": "sim_broadcast",
+      "templateLanguage": "en_US",
+      "body": "Sim User 8547"
+    },
+    {
+      "dir": "out",
+      "phone": "2348017051285",
+      "wamid": "wamid.sim.000145",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630603,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348017203298",
+      "wamid": "wamid.sim.000146",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630604,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348017834902",
+      "wamid": "wamid.sim.000147",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630604,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348018618136",
+      "wamid": "wamid.sim.000148",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630605,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348019557764",
+      "wamid": "wamid.sim.000149",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630606,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348019589766",
+      "wamid": "wamid.sim.000150",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630606,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
+    },
+    {
+      "dir": "out",
+      "phone": "2348019662620",
+      "wamid": "wamid.sim.000151",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796753630627,
+      "kind": "text",
+      "body": "Hello {{1}}, the Sim Weekend Sale is live! 🎉"
     }
   ]
 }

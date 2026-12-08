@@ -7,14 +7,14 @@
   "messages": [
     {
       "dir": "out",
-      "phone": "2348017733759",
+      "phone": "2348011473685",
       "wamid": "wamid.sim.001100",
       "statuses": [
         "sent"
       ],
-      "at": 1794939816394,
+      "at": 1796754277145,
       "kind": "text",
-      "body": "📝 Order W45-J401B was updated — there's an extra ₦5,000.00 to pay.\n💳 Pay: https://checkout.paystack.com/sim/AMD-1794939816389-92257DF6"
+      "body": "📝 Order W45-J401B was updated — there's an extra ₦5,000.00 to pay.\n💳 Pay: https://checkout.paystack.com/sim/AMD-1796754277140-68548EC0"
     }
   ]
 }

@@ -7,27 +7,27 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348019774618",
-      "profileName": "Sim User 4618",
+      "phone": "2348016940631",
+      "profileName": "Sim User 0631",
       "inboundId": "wamid.sim.in.text.00338",
-      "at": 1794939499764,
+      "at": 1796753957987,
       "kind": "text",
-      "text": "REJECT aec4b217"
+      "text": "REJECT 5d19db25"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00338",
-      "at": 1794939499768
+      "at": 1796753957990
     },
     {
       "dir": "out",
-      "phone": "2348019774618",
+      "phone": "2348016940631",
       "wamid": "wamid.sim.000599",
       "statuses": [
         "sent"
       ],
-      "at": 1794939499786,
+      "at": 1796753958004,
       "kind": "text",
       "body": "🗑️ Draft \"Groundnut Oil 5L\" discarded."
     }

@@ -132,6 +132,9 @@ const TENANT_NAV_GROUPS: NavGroup[] = [
     icon: Truck,
     items: [
       { icon: BarChart3,       label: "Orders",          path: "/orders" },
+      // === W68 goal-basket ===
+      { icon: ShoppingCart,    label: "Goal Basket",     path: "/goal-basket" },
+      // === END W68 goal-basket ===
       { icon: AlertTriangle,   label: "Disputes",        path: "/disputes" },
       { icon: Truck,           label: "COD & Offline",   path: "/cod" },
       // W55 ui-c

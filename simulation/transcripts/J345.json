@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348015306248",
-      "profileName": "Sim User 6248",
+      "phone": "2348016384095",
+      "profileName": "Sim User 4095",
       "inboundId": "wamid.sim.in.text.00520",
-      "at": 1794939736568,
+      "at": 1796754196925,
       "kind": "text",
       "text": "I'll pay 4500 for W44 Preorder j345"
     },
@@ -18,50 +18,50 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00520",
-      "at": 1794939736572
+      "at": 1796754196929
     },
     {
       "dir": "out",
-      "phone": "2348015156019",
+      "phone": "2348013405203",
       "wamid": "wamid.sim.000940",
       "statuses": [
         "sent"
       ],
-      "at": 1794939736606,
+      "at": 1796754196972,
       "kind": "interactive",
-      "body": "🤝 Offer 77ea94f4: a customer offers ₦4,500.00 for 1 × W44 Preorder j345. Accept, reject, or counter (OFFER COUNTER 77ea94f4 <amount>).",
+      "body": "🤝 Offer f66173a4: a customer offers ₦4,500.00 for 1 × W44 Preorder j345. Accept, reject, or counter (OFFER COUNTER f66173a4 <amount>).",
       "buttons": [
         {
-          "id": "offer:accept:77ea94f4-782d-4daa-952b-c0dee857ae93",
+          "id": "offer:accept:f66173a4-7d35-4dd1-ac13-a5dc78efa6ff",
           "title": "✅ Accept"
         },
         {
-          "id": "offer:reject:77ea94f4-782d-4daa-952b-c0dee857ae93",
+          "id": "offer:reject:f66173a4-7d35-4dd1-ac13-a5dc78efa6ff",
           "title": "❌ Reject"
         },
         {
-          "id": "offer:counter:77ea94f4-782d-4daa-952b-c0dee857ae93",
+          "id": "offer:counter:f66173a4-7d35-4dd1-ac13-a5dc78efa6ff",
           "title": "💬 Counter"
         }
       ]
     },
     {
       "dir": "out",
-      "phone": "2348015306248",
+      "phone": "2348016384095",
       "wamid": "wamid.sim.000941",
       "statuses": [
         "sent"
       ],
-      "at": 1794939736608,
+      "at": 1796754196974,
       "kind": "text",
-      "body": "🤝 Got it — your offer of ₦4,500.00 for 1 × W44 Preorder j345 is with the store (ref 77ea94f4). We'll message you here as soon as they respond."
+      "body": "🤝 Got it — your offer of ₦4,500.00 for 1 × W44 Preorder j345 is with the store (ref f66173a4). We'll message you here as soon as they respond."
     },
     {
       "dir": "in",
-      "phone": "2348015306248",
-      "profileName": "Sim User 6248",
+      "phone": "2348016384095",
+      "profileName": "Sim User 4095",
       "inboundId": "wamid.sim.in.text.00521",
-      "at": 1794939737114,
+      "at": 1796754197470,
       "kind": "text",
       "text": "I'll pay 4600 for W44 Preorder j345"
     },
@@ -69,81 +69,81 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00521",
-      "at": 1794939737118
+      "at": 1796754197474
     },
     {
       "dir": "out",
-      "phone": "2348015306248",
+      "phone": "2348016384095",
       "wamid": "wamid.sim.000942",
       "statuses": [
         "sent"
       ],
-      "at": 1794939737139,
+      "at": 1796754197497,
       "kind": "text",
-      "body": "You already have an open offer for W44 Preorder j345 (ref 77ea94f4) — wait for the store to respond."
+      "body": "You already have an open offer for W44 Preorder j345 (ref f66173a4) — wait for the store to respond."
     },
     {
       "dir": "in",
-      "phone": "2348015156019",
-      "profileName": "Sim User 6019",
+      "phone": "2348013405203",
+      "profileName": "Sim User 5203",
       "inboundId": "wamid.sim.in.btn.00522",
-      "at": 1794939737659,
+      "at": 1796754198013,
       "kind": "button_reply",
       "text": "✅ Accept",
-      "payloadId": "offer:accept:77ea94f4-782d-4daa-952b-c0dee857ae93"
+      "payloadId": "offer:accept:f66173a4-7d35-4dd1-ac13-a5dc78efa6ff"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.btn.00522",
-      "at": 1794939737664
+      "at": 1796754198018
     },
     {
       "dir": "out",
-      "phone": "2348015306248",
+      "phone": "2348016384095",
       "wamid": "wamid.sim.000943",
       "statuses": [
         "sent"
       ],
-      "at": 1794939737685,
+      "at": 1796754198036,
       "kind": "text",
-      "body": "🎉 Your offer of ₦4,500.00 for 1 × W44 Preorder j345 was ACCEPTED. Tap below to pay — this price is held until the offer expires.\n💳 Pay: https://checkout.paystack.com/sim/OFR-1794939737677-760A90D4"
+      "body": "🎉 Your offer of ₦4,500.00 for 1 × W44 Preorder j345 was ACCEPTED. Tap below to pay — this price is held until the offer expires.\n💳 Pay: https://checkout.paystack.com/sim/OFR-1796754198028-81F8D9C3"
     },
     {
       "dir": "out",
-      "phone": "2348015156019",
+      "phone": "2348013405203",
       "wamid": "wamid.sim.000944",
       "statuses": [
         "sent"
       ],
-      "at": 1794939737687,
+      "at": 1796754198037,
       "kind": "text",
-      "body": "Offer 77ea94f4 accepted — the customer got a priced checkout link."
+      "body": "Offer f66173a4 accepted — the customer got a priced checkout link."
     },
     {
       "dir": "in",
-      "phone": "2348015156019",
-      "profileName": "Sim User 6019",
+      "phone": "2348013405203",
+      "profileName": "Sim User 5203",
       "inboundId": "wamid.sim.in.btn.00523",
-      "at": 1794939738208,
+      "at": 1796754198561,
       "kind": "button_reply",
       "text": "❌ Reject",
-      "payloadId": "offer:reject:77ea94f4-782d-4daa-952b-c0dee857ae93"
+      "payloadId": "offer:reject:f66173a4-7d35-4dd1-ac13-a5dc78efa6ff"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.btn.00523",
-      "at": 1794939738212
+      "at": 1796754198565
     },
     {
       "dir": "out",
-      "phone": "2348015156019",
+      "phone": "2348013405203",
       "wamid": "wamid.sim.000945",
       "statuses": [
         "sent"
       ],
-      "at": 1794939738219,
+      "at": 1796754198572,
       "kind": "text",
       "body": "Could not update that offer: offer is already accepted"
     }

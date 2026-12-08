@@ -7,47 +7,47 @@
   "messages": [
     {
       "dir": "out",
-      "phone": "2348015717939",
+      "phone": "2348017514799",
       "wamid": "wamid.sim.000823",
       "statuses": [
         "sent"
       ],
-      "at": 1794939686299,
+      "at": 1796754146278,
       "kind": "text",
-      "body": "You've been invited to split order j299-1794939686289: your share is ₦1000.00 of ₦2000.00. Reply PAY SPLIT 48b3da46-6f10-4397-9056-ee3a1c4b7ce2 to pay from your wallet, or ask for a payment link. Expires in 48h."
+      "body": "You've been invited to split order j299-1796754146272: your share is ₦1000.00 of ₦2000.00. Reply PAY SPLIT 66748022-9b6c-48f2-866e-0ec348b9c022 to pay from your wallet, or ask for a payment link. Expires in 48h."
     },
     {
       "dir": "out",
-      "phone": "2348017872528",
+      "phone": "2348013511661",
       "wamid": "wamid.sim.000824",
       "statuses": [
         "sent"
       ],
-      "at": 1794939686303,
+      "at": 1796754146279,
       "kind": "text",
-      "body": "You've been invited to split order j299-1794939686289: your share is ₦1000.00 of ₦2000.00. Reply PAY SPLIT 48b3da46-6f10-4397-9056-ee3a1c4b7ce2 to pay from your wallet, or ask for a payment link. Expires in 48h."
+      "body": "You've been invited to split order j299-1796754146272: your share is ₦1000.00 of ₦2000.00. Reply PAY SPLIT 66748022-9b6c-48f2-866e-0ec348b9c022 to pay from your wallet, or ask for a payment link. Expires in 48h."
     },
     {
       "dir": "out",
-      "phone": "2348015717939",
+      "phone": "2348017514799",
       "wamid": "wamid.sim.000825",
       "statuses": [
         "sent"
       ],
-      "at": 1794939686324,
+      "at": 1796754146292,
       "kind": "text",
-      "body": "The split payment for order j299-1794939686289 timed out before it was fully funded — your ₦1000.00 has been refunded to your wallet."
+      "body": "The split payment for order j299-1796754146272 timed out before it was fully funded — your ₦1000.00 has been refunded to your wallet."
     },
     {
       "dir": "out",
-      "phone": "2348017872528",
+      "phone": "2348013511661",
       "wamid": "wamid.sim.000826",
       "statuses": [
         "sent"
       ],
-      "at": 1794939686327,
+      "at": 1796754146294,
       "kind": "text",
-      "body": "The split payment for order j299-1794939686289 timed out before it was fully funded — your ₦500.00 has been refunded to your wallet."
+      "body": "The split payment for order j299-1796754146272 timed out before it was fully funded — your ₦500.00 has been refunded to your wallet."
     }
   ]
 }

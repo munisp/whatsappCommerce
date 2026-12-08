@@ -7,23 +7,23 @@
   "messages": [
     {
       "dir": "out",
-      "phone": "2348019549355",
+      "phone": "2348014088472",
       "wamid": "wamid.sim.001096",
       "statuses": [
         "sent"
       ],
-      "at": 1794939815277,
+      "at": 1796754275939,
       "kind": "text",
       "body": "🔨 You've been outbid on \"W46 Auction Reserve Item\" — the high bid is now ₦11,000.00. Bid again before it ends!"
     },
     {
       "dir": "out",
-      "phone": "2348019549355",
+      "phone": "2348014088472",
       "wamid": "wamid.sim.001097",
       "statuses": [
         "sent"
       ],
-      "at": 1794939815289,
+      "at": 1796754275951,
       "kind": "text",
       "body": "🔨 The auction for \"W46 Auction Reserve Two\" ended below the store's reserve, so no sale was made."
     }

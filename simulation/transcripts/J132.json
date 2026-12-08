@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348013160024",
-      "profileName": "Sim User 0024",
+      "phone": "2348017643919",
+      "profileName": "Sim User 3919",
       "inboundId": "wamid.sim.in.img.00341",
-      "at": 1794939503294,
+      "at": 1796753961520,
       "kind": "image",
       "mediaKind": "image",
       "mediaId": "m-stray"
@@ -19,14 +19,14 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.img.00341",
-      "at": 1794939503301
+      "at": 1796753961523
     },
     {
       "dir": "in",
-      "phone": "2348013160024",
-      "profileName": "Sim User 0024",
+      "phone": "2348017643919",
+      "profileName": "Sim User 3919",
       "inboundId": "wamid.sim.in.text.00342",
-      "at": 1794939503838,
+      "at": 1796753962063,
       "kind": "text",
       "text": "expense"
     },
@@ -34,25 +34,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00342",
-      "at": 1794939503842
+      "at": 1796753962067
     },
     {
       "dir": "out",
-      "phone": "2348013160024",
+      "phone": "2348017643919",
       "wamid": "wamid.sim.000603",
       "statuses": [
         "sent"
       ],
-      "at": 1794939503850,
+      "at": 1796753962079,
       "kind": "text",
       "body": "🧾 Send a clear photo of the supplier receipt now. I'll read the amount and vendor, then ask you to confirm. Reply \"cancel expense\" to abort."
     },
     {
       "dir": "in",
-      "phone": "2348013160024",
-      "profileName": "Sim User 0024",
+      "phone": "2348017643919",
+      "profileName": "Sim User 3919",
       "inboundId": "wamid.sim.in.img.00343",
-      "at": 1794939504382,
+      "at": 1796753962605,
       "kind": "image",
       "mediaKind": "image",
       "mediaId": "m-exp-1"
@@ -61,25 +61,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.img.00343",
-      "at": 1794939504388
+      "at": 1796753962611
     },
     {
       "dir": "out",
-      "phone": "2348013160024",
+      "phone": "2348017643919",
       "wamid": "wamid.sim.000604",
       "statuses": [
         "sent"
       ],
-      "at": 1794939504403,
+      "at": 1796753962629,
       "kind": "text",
       "body": "🧾 Expense captured: ₦15,000.50 at Chidi Supplies on 2026-02-10.\nReply \"confirm expense\" to save it, or \"cancel expense\" to discard."
     },
     {
       "dir": "in",
-      "phone": "2348013160024",
-      "profileName": "Sim User 0024",
+      "phone": "2348017643919",
+      "profileName": "Sim User 3919",
       "inboundId": "wamid.sim.in.text.00344",
-      "at": 1794939504928,
+      "at": 1796753963150,
       "kind": "text",
       "text": "confirm expense"
     },
@@ -87,25 +87,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00344",
-      "at": 1794939504932
+      "at": 1796753963154
     },
     {
       "dir": "out",
-      "phone": "2348013160024",
+      "phone": "2348017643919",
       "wamid": "wamid.sim.000605",
       "statuses": [
         "sent"
       ],
-      "at": 1794939504945,
+      "at": 1796753963165,
       "kind": "text",
       "body": "✅ Expense confirmed: ₦15,000.50 at Chidi Supplies. View it any time in your portal: http://localhost:4173/portal/bookkeeping"
     },
     {
       "dir": "in",
-      "phone": "2348013160024",
-      "profileName": "Sim User 0024",
+      "phone": "2348017643919",
+      "profileName": "Sim User 3919",
       "inboundId": "wamid.sim.in.text.00345",
-      "at": 1794939505473,
+      "at": 1796753963693,
       "kind": "text",
       "text": "expense"
     },
@@ -113,25 +113,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00345",
-      "at": 1794939505478
+      "at": 1796753963698
     },
     {
       "dir": "out",
-      "phone": "2348013160024",
+      "phone": "2348017643919",
       "wamid": "wamid.sim.000606",
       "statuses": [
         "sent"
       ],
-      "at": 1794939505486,
+      "at": 1796753963705,
       "kind": "text",
       "body": "🧾 Send a clear photo of the supplier receipt now. I'll read the amount and vendor, then ask you to confirm. Reply \"cancel expense\" to abort."
     },
     {
       "dir": "in",
-      "phone": "2348013160024",
-      "profileName": "Sim User 0024",
+      "phone": "2348017643919",
+      "profileName": "Sim User 3919",
       "inboundId": "wamid.sim.in.img.00346",
-      "at": 1794939506016,
+      "at": 1796753964237,
       "kind": "image",
       "mediaKind": "image",
       "mediaId": "m-exp-2"
@@ -140,25 +140,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.img.00346",
-      "at": 1794939506021
+      "at": 1796753964246
     },
     {
       "dir": "out",
-      "phone": "2348013160024",
+      "phone": "2348017643919",
       "wamid": "wamid.sim.000607",
       "statuses": [
         "sent"
       ],
-      "at": 1794939506036,
+      "at": 1796753964264,
       "kind": "text",
       "body": "🧾 Expense captured: ₦200 at Kola Kiosk on 2026-02-11.\nReply \"confirm expense\" to save it, or \"cancel expense\" to discard."
     },
     {
       "dir": "in",
-      "phone": "2348013160024",
-      "profileName": "Sim User 0024",
+      "phone": "2348017643919",
+      "profileName": "Sim User 3919",
       "inboundId": "wamid.sim.in.text.00347",
-      "at": 1794939506560,
+      "at": 1796753964789,
       "kind": "text",
       "text": "cancel expense"
     },
@@ -166,16 +166,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00347",
-      "at": 1794939506564
+      "at": 1796753964796
     },
     {
       "dir": "out",
-      "phone": "2348013160024",
+      "phone": "2348017643919",
       "wamid": "wamid.sim.000608",
       "statuses": [
         "sent"
       ],
-      "at": 1794939506571,
+      "at": 1796753964803,
       "kind": "text",
       "body": "🗑️ Expense discarded."
     }

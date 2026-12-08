@@ -822,6 +822,10 @@ export async function loadJourneys(): Promise<Journey[]> {
     import("./journeys/j633-opendal-auth-policy"),
     import("./journeys/j634-opendal-gdpr-delete"),
     import("./journeys/j635-opendal-jsonl"),
+    // === W68 goal-basket ===
+    import("./journeys/j636-goal-basket-e2e"),
+    import("./journeys/j637-goal-basket-chat"),
+    import("./journeys/j638-goal-basket-web"),
     // === END W67 opendal ===
     // === END W55 parity ===
     // === END W54 CAPABILITIES ===

@@ -7,43 +7,43 @@
   "messages": [
     {
       "dir": "out",
-      "phone": "2348014425114",
+      "phone": "2348015145860",
       "wamid": "wamid.sim.000978",
       "statuses": [
         "sent"
       ],
-      "at": 1794939753317,
+      "at": 1796754213783,
       "kind": "text",
       "body": "⚠️ We could not charge your saved card for your Chicken Monthly subscription (₦3,000.00) — attempt 1/3. We'll retry automatically; update your card with \"my cards\" if it keeps failing."
     },
     {
       "dir": "out",
-      "phone": "2348014425114",
+      "phone": "2348015145860",
       "wamid": "wamid.sim.000979",
       "statuses": [
         "sent"
       ],
-      "at": 1794939753751,
+      "at": 1796754214215,
       "kind": "text",
       "body": "⚠️ We could not charge your saved card for your Chicken Monthly subscription (₦3,000.00) — attempt 2/3. We'll retry automatically; update your card with \"my cards\" if it keeps failing."
     },
     {
       "dir": "out",
-      "phone": "2348014425114",
+      "phone": "2348015145860",
       "wamid": "wamid.sim.000980",
       "statuses": [
         "sent"
       ],
-      "at": 1794939754184,
+      "at": 1796754214648,
       "kind": "text",
       "body": "❌ We could not charge your saved card for your Chicken Monthly subscription (₦3,000.00) after 3 attempts — your subscription is now past due. Update your card (\"my cards\") and reply \"resume subscription\"."
     },
     {
       "dir": "in",
-      "phone": "2348011314785",
-      "profileName": "Sim User 4785",
+      "phone": "2348013732764",
+      "profileName": "Sim User 2764",
       "inboundId": "wamid.sim.in.text.00539",
-      "at": 1794939755042,
+      "at": 1796754215508,
       "kind": "text",
       "text": "pause subscription"
     },
@@ -51,25 +51,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00539",
-      "at": 1794939755046
+      "at": 1796754215512
     },
     {
       "dir": "out",
-      "phone": "2348011314785",
+      "phone": "2348013732764",
       "wamid": "wamid.sim.000981",
       "statuses": [
         "sent"
       ],
-      "at": 1794939755063,
+      "at": 1796754215530,
       "kind": "text",
       "body": "⏸️ Your subscription is paused — no more charges until you reply \"resume subscription\"."
     },
     {
       "dir": "in",
-      "phone": "2348011314785",
-      "profileName": "Sim User 4785",
+      "phone": "2348013732764",
+      "profileName": "Sim User 2764",
       "inboundId": "wamid.sim.in.text.00540",
-      "at": 1794939755587,
+      "at": 1796754216053,
       "kind": "text",
       "text": "resume subscription"
     },
@@ -77,25 +77,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00540",
-      "at": 1794939755595
+      "at": 1796754216057
     },
     {
       "dir": "out",
-      "phone": "2348011314785",
+      "phone": "2348013732764",
       "wamid": "wamid.sim.000982",
       "statuses": [
         "sent"
       ],
-      "at": 1794939755611,
+      "at": 1796754216075,
       "kind": "text",
       "body": "▶️ Your subscription is active again — the next charge runs on the next billing tick."
     },
     {
       "dir": "in",
-      "phone": "2348019204680",
-      "profileName": "Sim User 4680",
+      "phone": "2348018289308",
+      "profileName": "Sim User 9308",
       "inboundId": "wamid.sim.in.text.00541",
-      "at": 1794939756302,
+      "at": 1796754216766,
       "kind": "text",
       "text": "pause subscription"
     },
@@ -103,16 +103,16 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00541",
-      "at": 1794939756305
+      "at": 1796754216772
     },
     {
       "dir": "out",
-      "phone": "2348019204680",
+      "phone": "2348018289308",
       "wamid": "wamid.sim.000983",
       "statuses": [
         "sent"
       ],
-      "at": 1794939756324,
+      "at": 1796754216787,
       "kind": "text",
       "body": "I couldn't find a subscription on this number that can be changed like that."
     }

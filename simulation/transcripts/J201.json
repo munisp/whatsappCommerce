@@ -12,9 +12,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939609833,
+      "at": 1796754068849,
       "kind": "text",
-      "body": "Recurring payment of NGN 50000.00 is above your auto-pay limit and needs approval. Approve in the dashboard under Approvals (ref 61e0c9b8) and it pays immediately."
+      "body": "Recurring payment of NGN 50000.00 is above your auto-pay limit and needs approval. Approve in the dashboard under Approvals (ref 049e93ac) and it pays immediately."
     },
     {
       "dir": "out",
@@ -23,7 +23,7 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939610268,
+      "at": 1796754069284,
       "kind": "text",
       "body": "Reminder: your Scheduled payment — scheduled ad-hoc payment of NGN 50000.00 is scheduled within the next 24 hours and will be paid automatically from your wallet. Ensure your balance covers it."
     },
@@ -34,9 +34,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939610708,
+      "at": 1796754069719,
       "kind": "text",
-      "body": "Your scheduled_payment of 50000.00 was approved and executed. Ref 61e0c9b8."
+      "body": "Your scheduled_payment of 50000.00 was approved and executed. Ref 049e93ac."
     },
     {
       "dir": "out",
@@ -45,9 +45,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939611153,
+      "at": 1796754070167,
       "kind": "text",
-      "body": "Recurring payment of NGN 50000.00 is above your auto-pay limit and needs approval. Approve in the dashboard under Approvals (ref 02c174e5) and it pays immediately."
+      "body": "Recurring payment of NGN 50000.00 is above your auto-pay limit and needs approval. Approve in the dashboard under Approvals (ref 61c1264e) and it pays immediately."
     }
   ]
 }

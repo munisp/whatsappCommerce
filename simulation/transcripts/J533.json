@@ -7,27 +7,27 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348019297840",
-      "profileName": "Sim User 7840",
+      "phone": "2348016388409",
+      "profileName": "Sim User 8409",
       "inboundId": "wamid.sim.in.text.00580",
-      "at": 1794939904217,
+      "at": 1796754365693,
       "kind": "text",
-      "text": "DEAL DEAL33 REF REF-N6CYYC"
+      "text": "DEAL DEAL33 REF REF-RSZF5E"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00580",
-      "at": 1794939904221
+      "at": 1796754365697
     },
     {
       "dir": "out",
-      "phone": "2348019297840",
+      "phone": "2348016388409",
       "wamid": "wamid.sim.001187",
       "statuses": [
         "sent"
       ],
-      "at": 1794939904244,
+      "at": 1796754365722,
       "kind": "text",
       "body": "✅ Deal DEAL33 locked in — it applies automatically at checkout. Happy shopping!"
     }

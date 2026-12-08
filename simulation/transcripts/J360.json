@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348018360235",
-      "profileName": "Sim User 0235",
+      "phone": "2348019411433",
+      "profileName": "Sim User 1433",
       "inboundId": "wamid.sim.in.text.00545",
-      "at": 1794939768277,
+      "at": 1796754228715,
       "kind": "text",
       "text": "add 1 jollof to my cart [j360a]"
     },
@@ -18,25 +18,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00545",
-      "at": 1794939768281
+      "at": 1796754228722
     },
     {
       "dir": "out",
-      "phone": "2348018360235",
+      "phone": "2348019411433",
       "wamid": "wamid.sim.001041",
       "statuses": [
         "sent"
       ],
-      "at": 1794939768303,
+      "at": 1796754228739,
       "kind": "text",
       "body": "✅ 1 × Jollof Rice\nAdded to your cart!"
     },
     {
       "dir": "in",
-      "phone": "2348013015153",
-      "profileName": "Sim User 5153",
+      "phone": "2348018698239",
+      "profileName": "Sim User 8239",
       "inboundId": "wamid.sim.in.text.00546",
-      "at": 1794939768824,
+      "at": 1796754229262,
       "kind": "text",
       "text": "add 1 chicken to my cart [j360b]"
     },
@@ -44,115 +44,115 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00546",
-      "at": 1794939768828
+      "at": 1796754229266
     },
     {
       "dir": "out",
-      "phone": "2348013015153",
+      "phone": "2348018698239",
       "wamid": "wamid.sim.001042",
       "statuses": [
         "sent"
       ],
-      "at": 1794939768846,
+      "at": 1796754229284,
       "kind": "text",
       "body": "✅ 1 × Grilled Chicken\nAdded to your cart!"
     },
     {
       "dir": "out",
-      "phone": "2348014381578",
+      "phone": "2348019557764",
       "wamid": "wamid.sim.001043",
       "statuses": [
         "sent"
       ],
-      "at": 1794939769399,
+      "at": 1796754229866,
       "kind": "text",
       "body": "You left items in your cart — reply CHECKOUT to complete your order. 🛒"
     },
     {
       "dir": "out",
-      "phone": "2348016806566",
+      "phone": "2348014919097",
       "wamid": "wamid.sim.001044",
       "statuses": [
         "sent"
       ],
-      "at": 1794939769405,
+      "at": 1796754229878,
       "kind": "text",
       "body": "You left items in your cart — reply CHECKOUT to complete your order. 🛒"
     },
     {
       "dir": "out",
-      "phone": "2348011370573",
+      "phone": "2348011915695",
       "wamid": "wamid.sim.001045",
       "statuses": [
         "sent"
       ],
-      "at": 1794939769411,
+      "at": 1796754229901,
       "kind": "text",
       "body": "You left items in your cart — reply CHECKOUT to complete your order. 🛒"
     },
     {
       "dir": "out",
-      "phone": "2348013176537",
+      "phone": "2348012742390",
       "wamid": "wamid.sim.001046",
       "statuses": [
         "sent"
       ],
-      "at": 1794939769416,
+      "at": 1796754229912,
       "kind": "text",
       "body": "You left items in your cart — reply CHECKOUT to complete your order. 🛒"
     },
     {
       "dir": "out",
-      "phone": "2348016663114",
+      "phone": "2348013952917",
       "wamid": "wamid.sim.001047",
       "statuses": [
         "sent"
       ],
-      "at": 1794939769421,
+      "at": 1796754229925,
       "kind": "text",
       "body": "You left items in your cart — reply CHECKOUT to complete your order. 🛒"
     },
     {
       "dir": "out",
-      "phone": "2348018137325",
+      "phone": "2348017345546",
       "wamid": "wamid.sim.001048",
       "statuses": [
         "sent"
       ],
-      "at": 1794939769426,
+      "at": 1796754229957,
       "kind": "text",
       "body": "You left items in your cart — reply CHECKOUT to complete your order. 🛒"
     },
     {
       "dir": "out",
-      "phone": "2348016575746",
+      "phone": "2348013045253",
       "wamid": "wamid.sim.001049",
       "statuses": [
         "sent"
       ],
-      "at": 1794939769476,
+      "at": 1796754230031,
       "kind": "text",
       "body": "You left items in your cart — reply CHECKOUT to complete your order. 🛒"
     },
     {
       "dir": "out",
-      "phone": "2348018360235",
+      "phone": "2348019411433",
       "wamid": "wamid.sim.001050",
       "statuses": [
         "sent"
       ],
-      "at": 1794939769490,
+      "at": 1796754230046,
       "kind": "text",
       "body": "You left items in your cart — reply CHECKOUT to complete your order. 🛒"
     },
     {
       "dir": "out",
-      "phone": "2348013015153",
+      "phone": "2348018698239",
       "wamid": "wamid.sim.001051",
       "statuses": [
         "sent"
       ],
-      "at": 1794939769495,
+      "at": 1796754230051,
       "kind": "template",
       "templateName": "wac_cart_recovery",
       "templateLanguage": "en_US",

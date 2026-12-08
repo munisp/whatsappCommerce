@@ -12,9 +12,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939683756,
+      "at": 1796754143635,
       "kind": "text",
-      "body": "🧾 *Sim Store — Payment Receipt*\nOrder: J292-1794939683734\n\n\n*Total paid: ₦400.00*\nPayment ref: bipcap:55fa1b55-2893-45b8-8d1a-6eeaa840a0f3:2\n\n🔎 Track your order: http://localhost:4173/track/j292-order-1794939683733.tz6u4U_YVSQddagHSPjdbc-r"
+      "body": "🧾 *Sim Store — Payment Receipt*\nOrder: J292-1796754143612\n\n\n*Total paid: ₦400.00*\nPayment ref: bipcap:8aba96a8-42f6-4e28-8229-3dd6daf15298:2\n\n🔎 Track your order: http://localhost:4173/track/j292-order-1796754143610.DOQZx7pzT8PheZTvWdBsMIjH"
     },
     {
       "dir": "out",
@@ -23,11 +23,11 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939683762,
+      "at": 1796754143642,
       "kind": "document",
       "mediaKind": "document",
-      "caption": "🧾 Receipt for order J292-1794939683734",
-      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-J292-1794939683734.pdf"
+      "caption": "🧾 Receipt for order J292-1796754143612",
+      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-J292-1796754143612.pdf"
     },
     {
       "dir": "out",
@@ -36,7 +36,7 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939683764,
+      "at": 1796754143644,
       "kind": "text",
       "body": "🎉 Final installment received — your order is fully paid! The shop has been notified to prepare your order."
     }

@@ -8,117 +8,117 @@
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
       "text": "(dial)",
-      "at": 1794939914666
+      "at": 1796754375932
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
       "text": "CON Big menu — pick one:\n\n1. Shop products\n2. Track my order\n3. Talk to a human\n4. Extra Service 1\n5. Extra Service 2\n6. Extra Service 3\n7. Extra Service 4\n8. Extra Service 5\n9. Extra Service 6\n10. Extra Service 7\n11. Extra Service 8",
-      "at": 1794939914667
+      "at": 1796754375933
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
       "text": "events",
-      "at": 1794939914972
+      "at": 1796754376238
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
-      "text": "CON 🎟️ Upcoming events:\n1. W53 J542 Live Show — 2026-11-24 @ W53 Arena, Lagos\nReply with the event number.",
-      "at": 1794939914973
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
+      "text": "CON 🎟️ Upcoming events:\n1. W53 J542 Live Show — 2026-12-15 @ W53 Arena, Lagos\nReply with the event number.",
+      "at": 1796754376239
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
       "text": "1",
-      "at": 1794939915280
+      "at": 1796754376547
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
       "text": "CON W53 J542 Live Show\nTicket types:\n1. General — NGN 2,500.00 (50 left)\n2. VIP — NGN 9,000.00 (10 left)",
-      "at": 1794939915281
+      "at": 1796754376548
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
       "text": "1",
-      "at": 1794939915645
+      "at": 1796754376853
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
       "text": "CON How many tickets? Reply with a number.",
-      "at": 1794939915646
+      "at": 1796754376854
     },
     {
       "dir": "ussd",
       "role": "user",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
       "text": "2",
-      "at": 1794939915959
+      "at": 1796754377164
     },
     {
       "dir": "ussd",
       "role": "gateway",
-      "phone": "2348013445315",
-      "sessionId": "w53-j542-1794939914301",
-      "text": "END 🎟️ 2 × General for W53 J542 Live Show — total NGN 5,000.00 (order EVT-MWL0VQTD).\nPay: https://checkout.paystack.com/sim/EVT-1794939915649-2D2EF802",
-      "at": 1794939915960
+      "phone": "2348015622608",
+      "sessionId": "w53-j542-1796754375625",
+      "text": "END 🎟️ 2 × General for W53 J542 Live Show — total NGN 5,000.00 (order EVT-MXF15Y1M).\nPay: https://checkout.paystack.com/sim/EVT-1796754376858-2D7B54AA",
+      "at": 1796754377165
     },
     {
       "dir": "out",
-      "phone": "2348013445315",
+      "phone": "2348015622608",
       "wamid": "wamid.sim.001198",
       "statuses": [
         "sent"
       ],
-      "at": 1794939915976,
+      "at": 1796754377182,
       "kind": "text",
-      "body": "🧾 *Sim Store (j471) — Payment Receipt*\nOrder: EVT-MWL0VQTD\n\n2 × W53 J542 Live Show — General — ₦5,000.00\n\n*Total paid: ₦5,000.00*\nPayment ref: EVT-1794939915649-2D2EF802\n\n🔎 Track your order: http://localhost:4173/track/e263fdfb-6437-4284-bbee-33999ba7a076.5whI0PZHXGhMLKKNMZpcB3qT"
+      "body": "🧾 *Sim Store (j471) — Payment Receipt*\nOrder: EVT-MXF15Y1M\n\n2 × W53 J542 Live Show — General — ₦5,000.00\n\n*Total paid: ₦5,000.00*\nPayment ref: EVT-1796754376858-2D7B54AA\n\n🔎 Track your order: http://localhost:4173/track/6eedad88-3e9d-4baa-8ba8-ccfd587322c4.4_L8OcpFfc-CoFKS2aD2tDsI"
     },
     {
       "dir": "out",
-      "phone": "2348013445315",
+      "phone": "2348015622608",
       "wamid": "wamid.sim.001199",
       "statuses": [
         "sent"
       ],
-      "at": 1794939915980,
+      "at": 1796754377186,
       "kind": "text",
-      "body": "🎟️ Your tickets for *W53 J542 Live Show* (2026-11-24 18:25) at W53 Arena, Lagos:\n1. T-037636C5\n2. T-2FBF769D\nShow the codes at the door. Order EVT-MWL0VQTD."
+      "body": "🎟️ Your tickets for *W53 J542 Live Show* (2026-12-15 18:26) at W53 Arena, Lagos:\n1. T-CDA8D51C\n2. T-7670F452\nShow the codes at the door. Order EVT-MXF15Y1M."
     },
     {
       "dir": "out",
-      "phone": "2348013445315",
+      "phone": "2348015622608",
       "wamid": "wamid.sim.001200",
       "statuses": [
         "sent"
       ],
-      "at": 1794939915985,
+      "at": 1796754377191,
       "kind": "document",
       "mediaKind": "document",
-      "caption": "🧾 Receipt for order EVT-MWL0VQTD",
-      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-EVT-MWL0VQTD.pdf"
+      "caption": "🧾 Receipt for order EVT-MXF15Y1M",
+      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-EVT-MXF15Y1M.pdf"
     }
   ]
 }

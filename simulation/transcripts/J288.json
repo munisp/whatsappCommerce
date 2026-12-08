@@ -12,9 +12,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939682250,
+      "at": 1796754141994,
       "kind": "text",
-      "body": "🧾 *Sim Store — Payment Receipt*\nOrder: J288-1794939682230\n\n\n*Total paid: ₦600.00*\nPayment ref: bipcap:176fded2-88d1-4357-8cdc-d6a2c33d48a1:2\n\n🔎 Track your order: http://localhost:4173/track/j288-order-1794939682228.me4bKTAKy29PbyE86J_1CoLD"
+      "body": "🧾 *Sim Store — Payment Receipt*\nOrder: J288-1796754141972\n\n\n*Total paid: ₦600.00*\nPayment ref: bipcap:1db93b15-07dd-41d9-8f11-b9dbff1476f6:2\n\n🔎 Track your order: http://localhost:4173/track/j288-order-1796754141970.3CAAWfYycCthoH7WW0oVjzXB"
     },
     {
       "dir": "out",
@@ -23,11 +23,11 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939682261,
+      "at": 1796754142003,
       "kind": "document",
       "mediaKind": "document",
-      "caption": "🧾 Receipt for order J288-1794939682230",
-      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-J288-1794939682230.pdf"
+      "caption": "🧾 Receipt for order J288-1796754141972",
+      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-J288-1796754141972.pdf"
     },
     {
       "dir": "out",
@@ -36,7 +36,7 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939682263,
+      "at": 1796754142005,
       "kind": "text",
       "body": "✅ Installment 1 of 2 received (₦200.00)."
     },
@@ -47,9 +47,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939682278,
+      "at": 1796754142026,
       "kind": "text",
-      "body": "🧾 *Sim Store — Payment Receipt*\nOrder: J288-1794939682230\n\n\n*Total paid: ₦600.00*\nPayment ref: bipcap:176fded2-88d1-4357-8cdc-d6a2c33d48a1:3\n\n🔎 Track your order: http://localhost:4173/track/j288-order-1794939682228.me4bKTAKy29PbyE86J_1CoLD"
+      "body": "🧾 *Sim Store — Payment Receipt*\nOrder: J288-1796754141972\n\n\n*Total paid: ₦600.00*\nPayment ref: bipcap:1db93b15-07dd-41d9-8f11-b9dbff1476f6:3\n\n🔎 Track your order: http://localhost:4173/track/j288-order-1796754141970.3CAAWfYycCthoH7WW0oVjzXB"
     },
     {
       "dir": "out",
@@ -58,11 +58,11 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939682284,
+      "at": 1796754142036,
       "kind": "document",
       "mediaKind": "document",
-      "caption": "🧾 Receipt for order J288-1794939682230",
-      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-J288-1794939682230.pdf"
+      "caption": "🧾 Receipt for order J288-1796754141972",
+      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-J288-1796754141972.pdf"
     }
   ]
 }

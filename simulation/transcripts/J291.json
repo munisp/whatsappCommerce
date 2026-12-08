@@ -12,9 +12,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939683390,
+      "at": 1796754143207,
       "kind": "text",
-      "body": "🧾 *Sim Store — Payment Receipt*\nOrder: R-J291-1794939683377-MWL0QRLE\n\n1 × Jollof Rice — ₦450.00\n\n*Total paid: ₦450.00*\nPayment ref: bipreorder:j291-src-1794939683377\n\n🔎 Track your order: http://localhost:4173/track/7f159f06-db9a-456a-8f10-4fd28a63d0db.D-I9Z7158ndNsphU87qKR8kh"
+      "body": "🧾 *Sim Store — Payment Receipt*\nOrder: R-J291-1796754143193-MXF10XQY\n\n1 × Jollof Rice — ₦450.00\n\n*Total paid: ₦450.00*\nPayment ref: bipreorder:j291-src-1796754143193\n\n🔎 Track your order: http://localhost:4173/track/ea0106af-bca2-4bbc-b14f-d1fd3d9bbe04.9W1f-tvygxoiaL9rl1MJYS7G"
     },
     {
       "dir": "out",
@@ -23,11 +23,11 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939683396,
+      "at": 1796754143216,
       "kind": "document",
       "mediaKind": "document",
-      "caption": "🧾 Receipt for order R-J291-1794939683377-MWL0QRLE",
-      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-R-J291-1794939683377-MWL0QRLE.pdf"
+      "caption": "🧾 Receipt for order R-J291-1796754143193-MXF10XQY",
+      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-R-J291-1796754143193-MXF10XQY.pdf"
     }
   ]
 }

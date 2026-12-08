@@ -7,148 +7,148 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348018245953",
-      "profileName": "Sim User 5953",
-      "inboundId": "wamid.sim.in.text.00650",
-      "at": 1794940013963,
-      "kind": "text",
-      "text": "i want these [971a8ba4]"
-    },
-    {
-      "dir": "out",
-      "kind": "read_receipt",
-      "wamid": "wamid.sim.in.text.00650",
-      "at": 1794940013970
-    },
-    {
-      "dir": "out",
-      "phone": "2348018245953",
-      "wamid": "wamid.sim.001459",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794940013995,
-      "kind": "text",
-      "body": "✅ 1 × Jollof Rice\nAdded to your cart!"
-    },
-    {
-      "dir": "in",
-      "phone": "2348018245953",
-      "profileName": "Sim User 5953",
+      "phone": "2348017929306",
+      "profileName": "Sim User 9306",
       "inboundId": "wamid.sim.in.text.00651",
-      "at": 1794940014507,
+      "at": 1796754478206,
       "kind": "text",
-      "text": "confirm please [971a8ba4]"
+      "text": "i want these [684147ed]"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00651",
-      "at": 1794940014512
+      "at": 1796754478211
     },
     {
       "dir": "out",
-      "phone": "2348018245953",
+      "phone": "2348017929306",
       "wamid": "wamid.sim.001460",
       "statuses": [
         "sent"
       ],
-      "at": 1794940014534,
+      "at": 1796754478228,
+      "kind": "text",
+      "body": "✅ 1 × Jollof Rice\nAdded to your cart!"
+    },
+    {
+      "dir": "in",
+      "phone": "2348017929306",
+      "profileName": "Sim User 9306",
+      "inboundId": "wamid.sim.in.text.00652",
+      "at": 1796754478749,
+      "kind": "text",
+      "text": "confirm please [684147ed]"
+    },
+    {
+      "dir": "out",
+      "kind": "read_receipt",
+      "wamid": "wamid.sim.in.text.00652",
+      "at": 1796754478754
+    },
+    {
+      "dir": "out",
+      "phone": "2348017929306",
+      "wamid": "wamid.sim.001461",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754478770,
       "kind": "text",
       "body": "🛒 *Your order*\n1 × Jollof Rice — ₦2,500.00 each\nSubtotal: ₦2,500.00\n\nHow would you like to receive your order?\n1️⃣ Pickup\n2️⃣ Delivery"
     },
     {
       "dir": "in",
-      "phone": "2348018245953",
-      "profileName": "Sim User 5953",
-      "inboundId": "wamid.sim.in.text.00652",
-      "at": 1794940015056,
+      "phone": "2348017929306",
+      "profileName": "Sim User 9306",
+      "inboundId": "wamid.sim.in.text.00653",
+      "at": 1796754479298,
       "kind": "text",
       "text": "1"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
-      "wamid": "wamid.sim.in.text.00652",
-      "at": 1794940015061
+      "wamid": "wamid.sim.in.text.00653",
+      "at": 1796754479303
     },
     {
       "dir": "out",
-      "phone": "2348018245953",
-      "wamid": "wamid.sim.001461",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794940015086,
-      "kind": "text",
-      "body": "🧾 *Pickup Order ORD-MWL0XVJ8*\n1 × Jollof Rice — ₦2,500.00 each\n*Total: ₦2,500.00*\n\n🏪 We'll message you when it's ready for pickup.\n\n💳 Click here to complete payment: https://checkout.paystack.com/sim/e7051e7a-809b-42ba-80cb-ded00bbd5ffd\n📱 No data? Dial *712*amount# to pay via MTN MoMo\n\n🧾 Already paid by transfer? Send a photo/screenshot of your receipt here and we'll confirm it automatically.\n🔎 Track your order: http://localhost:4173/track/f4d45682-2c10-486e-8064-828f0edfcde6.BdSNGAm3T7klkbsQs2vS_Dyb\n📅 *Pay in installments:* reply \"PAY IN 4\" to pay ₦625.00 now and the rest in 3 weekly payments."
-    },
-    {
-      "dir": "out",
-      "phone": "2348018245953",
+      "phone": "2348017929306",
       "wamid": "wamid.sim.001462",
       "statuses": [
         "sent"
       ],
-      "at": 1794940015092,
+      "at": 1796754479329,
+      "kind": "text",
+      "body": "🧾 *Pickup Order ORD-MXF1853Q*\n1 × Jollof Rice — ₦2,500.00 each\n*Total: ₦2,500.00*\n\n🏪 We'll message you when it's ready for pickup.\n\n💳 Click here to complete payment: https://checkout.paystack.com/sim/8d770b04-7f2b-4af3-871b-9dee11ec00a9\n📱 No data? Dial *712*amount# to pay via MTN MoMo\n\n🧾 Already paid by transfer? Send a photo/screenshot of your receipt here and we'll confirm it automatically.\n🔎 Track your order: http://localhost:4173/track/9e2c1a4d-d4bd-4d90-9719-3acd5d319f3f.A3159X4dp7S3PtM6UaJrtz65\n📅 *Pay in installments:* reply \"PAY IN 4\" to pay ₦625.00 now and the rest in 3 weekly payments."
+    },
+    {
+      "dir": "out",
+      "phone": "2348017929306",
+      "wamid": "wamid.sim.001463",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754479331,
       "kind": "interactive",
-      "body": "💳 Order ORD-MWL0XVJ8 is awaiting payment. Tap below to pay securely.",
+      "body": "💳 Order ORD-MXF1853Q is awaiting payment. Tap below to pay securely.",
       "buttons": [
         {
-          "id": "https://checkout.paystack.com/sim/e7051e7a-809b-42ba-80cb-ded00bbd5ffd",
+          "id": "https://checkout.paystack.com/sim/8d770b04-7f2b-4af3-871b-9dee11ec00a9",
           "title": "cta_url"
         }
       ]
     },
     {
       "dir": "out",
-      "phone": "2348018245953",
-      "wamid": "wamid.sim.001463",
+      "phone": "2348017929306",
+      "wamid": "wamid.sim.001464",
       "statuses": [
         "sent"
       ],
-      "at": 1794940015093,
+      "at": 1796754479333,
       "kind": "interactive",
-      "body": "Order ORD-MWL0XVJ8 — manage it here:",
+      "body": "Order ORD-MXF1853Q — manage it here:",
       "footer": "Or just reply with what you need.",
       "buttons": [
         {
-          "id": "order_track:f4d45682-2c10-486e-8064-828f0edfcde6",
+          "id": "order_track:9e2c1a4d-d4bd-4d90-9719-3acd5d319f3f",
           "title": "📦 Track Order"
         },
         {
-          "id": "order_pay:f4d45682-2c10-486e-8064-828f0edfcde6",
+          "id": "order_pay:9e2c1a4d-d4bd-4d90-9719-3acd5d319f3f",
           "title": "💳 Pay Now"
         },
         {
-          "id": "order_cancel:f4d45682-2c10-486e-8064-828f0edfcde6",
+          "id": "order_cancel:9e2c1a4d-d4bd-4d90-9719-3acd5d319f3f",
           "title": "❌ Cancel"
         }
       ]
     },
     {
       "dir": "out",
-      "phone": "2348018245953",
-      "wamid": "wamid.sim.001464",
-      "statuses": [
-        "sent"
-      ],
-      "at": 1794940015613,
-      "kind": "text",
-      "body": "🧾 *Sim Store (j471) — Payment Receipt*\nOrder: ORD-MWL0XVJ8\n\n1 × Jollof Rice — ₦2,500.00\n\nSubtotal: ₦2,500.00\n*Total paid: ₦2,500.00*\nPayment ref: e7051e7a-809b-42ba-80cb-ded00bbd5ffd\n\n🔎 Track your order: http://localhost:4173/track/f4d45682-2c10-486e-8064-828f0edfcde6.BdSNGAm3T7klkbsQs2vS_Dyb"
-    },
-    {
-      "dir": "out",
-      "phone": "2348018245953",
+      "phone": "2348017929306",
       "wamid": "wamid.sim.001465",
       "statuses": [
         "sent"
       ],
-      "at": 1794940015621,
+      "at": 1796754479856,
+      "kind": "text",
+      "body": "🧾 *Sim Store (j471) — Payment Receipt*\nOrder: ORD-MXF1853Q\n\n1 × Jollof Rice — ₦2,500.00\n\nSubtotal: ₦2,500.00\n*Total paid: ₦2,500.00*\nPayment ref: 8d770b04-7f2b-4af3-871b-9dee11ec00a9\n\n🔎 Track your order: http://localhost:4173/track/9e2c1a4d-d4bd-4d90-9719-3acd5d319f3f.A3159X4dp7S3PtM6UaJrtz65"
+    },
+    {
+      "dir": "out",
+      "phone": "2348017929306",
+      "wamid": "wamid.sim.001466",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754479864,
       "kind": "document",
       "mediaKind": "document",
-      "caption": "🧾 Receipt for order ORD-MWL0XVJ8",
-      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-ORD-MWL0XVJ8.pdf"
+      "caption": "🧾 Receipt for order ORD-MXF1853Q",
+      "mediaId": "http://localhost:4173/api/uc-docs/receipts/sim-tenant/receipt-ORD-MXF1853Q.pdf"
     }
   ]
 }

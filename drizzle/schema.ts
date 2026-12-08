@@ -7799,4 +7799,32 @@ export const lakehouseExportWatermarks = pgTable("lakehouse_export_watermarks", 
   lastRunAt: timestamp("last_run_at").defaultNow().notNull(),
 });
 export type LakehouseExportWatermark = typeof lakehouseExportWatermarks.$inferSelect;
+
+// === W68 goal-basket ===
+export const goalBasketSessions = pgTable("goal_basket_sessions", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  waPhoneNumber: varchar("wa_phone_number", { length: 64 }).notNull(),
+  state: varchar("state", { length: 32 }).notNull().default("draft"),
+  goalText: text("goal_text").notNull(),
+  parsedGoal: jsonb("parsed_goal").notNull().default({}),
+  needs: jsonb("needs").notNull().default([]),
+  matchedItems: jsonb("matched_items").notNull().default([]),
+  unmatchedItems: jsonb("unmatched_items").notNull().default([]),
+  addons: jsonb("addons").notNull().default([]),
+  services: jsonb("services").notNull().default({ chef: false, shopper: false, delivery: false }),
+  confirmToken: varchar("confirm_token", { length: 64 }),
+  tokenExpiresAt: timestamp("token_expires_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("goal_basket_sessions_tenant_phone_idx").on(t.tenantId, t.waPhoneNumber),
+  index("goal_basket_sessions_state_idx").on(t.state),
+  index("goal_basket_sessions_token_idx").on(t.confirmToken),
+  uniqueIndex("goal_basket_sessions_token_uq").on(t.confirmToken),
+]);
+export type GoalBasketSession = typeof goalBasketSessions.$inferSelect;
+export type NewGoalBasketSession = typeof goalBasketSessions.$inferInsert;
+// === END W68 goal-basket ===
+
 // === END W66 learning ===

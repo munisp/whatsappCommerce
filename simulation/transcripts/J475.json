@@ -8,17 +8,17 @@
     {
       "dir": "out",
       "kind": "read_receipt",
-      "wamid": "wamid.j475.1794939875390",
-      "at": 1794939875399
+      "wamid": "wamid.j475.1796754336630",
+      "at": 1796754336637
     },
     {
       "dir": "out",
-      "phone": "2348011174374",
+      "phone": "2348015977515",
       "wamid": "wamid.sim.001150",
       "statuses": [
         "sent"
       ],
-      "at": 1794939875408,
+      "at": 1796754336646,
       "kind": "text",
       "body": "Before we continue: we'd like to send you order updates and offers on WhatsApp. Under NDPR this needs your consent. Reply YES to receive order updates, or NO to opt out. You can change this anytime by messaging us."
     }

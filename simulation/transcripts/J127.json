@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348014946657",
-      "profileName": "Sim User 6657",
+      "phone": "2348016173719",
+      "profileName": "Sim User 3719",
       "inboundId": "wamid.sim.in.aud.00334",
-      "at": 1794939496881,
+      "at": 1796753955098,
       "kind": "audio",
       "mediaKind": "audio",
       "mediaId": "m-j127-voice"
@@ -19,53 +19,53 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.aud.00334",
-      "at": 1794939496885
+      "at": 1796753955103
     },
     {
       "dir": "out",
-      "phone": "2348014946657",
+      "phone": "2348016173719",
       "wamid": "wamid.sim.000595",
       "statuses": [
         "sent"
       ],
-      "at": 1794939496904,
+      "at": 1796753955121,
       "kind": "interactive",
       "body": "🤖 *AI draft listing* (voice note)\n\n*Peak Milk 400g*\nPeak Milk evaporated milk, 400g tin.\nCategory: groceries\nSuggested price: NGN 1850.00\nTypical range: NGN 1000.00 – NGN 5000.00\n\nTap ✅ to publish to your catalog, or ❌ to discard. You can edit it in the tenant portal.",
       "buttons": [
         {
-          "id": "catalog_ai:publish:18bb8c5c-dc47-4df5-8b72-b4ee151bebff",
+          "id": "catalog_ai:publish:5808bc2e-f0af-4a9a-8727-b13f7593ab5e",
           "title": "✅ Publish"
         },
         {
-          "id": "catalog_ai:reject:18bb8c5c-dc47-4df5-8b72-b4ee151bebff",
+          "id": "catalog_ai:reject:5808bc2e-f0af-4a9a-8727-b13f7593ab5e",
           "title": "❌ Reject"
         }
       ]
     },
     {
       "dir": "in",
-      "phone": "2348014946657",
-      "profileName": "Sim User 6657",
+      "phone": "2348016173719",
+      "profileName": "Sim User 3719",
       "inboundId": "wamid.sim.in.btn.00335",
-      "at": 1794939497427,
+      "at": 1796753955644,
       "kind": "button_reply",
       "text": "✅ Publish",
-      "payloadId": "catalog_ai:publish:18bb8c5c-dc47-4df5-8b72-b4ee151bebff"
+      "payloadId": "catalog_ai:publish:5808bc2e-f0af-4a9a-8727-b13f7593ab5e"
     },
     {
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.btn.00335",
-      "at": 1794939497431
+      "at": 1796753955653
     },
     {
       "dir": "out",
-      "phone": "2348014946657",
+      "phone": "2348016173719",
       "wamid": "wamid.sim.000596",
       "statuses": [
         "sent"
       ],
-      "at": 1794939497445,
+      "at": 1796753955663,
       "kind": "text",
       "body": "✅ \"Peak Milk 400g\" is now live in your catalog at NGN 1850.00."
     }

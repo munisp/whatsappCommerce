@@ -7,10 +7,10 @@
   "messages": [
     {
       "dir": "in",
-      "phone": "2348018542691",
-      "profileName": "Sim User 2691",
+      "phone": "2348013158006",
+      "profileName": "Sim User 8006",
       "inboundId": "wamid.sim.in.img.00275",
-      "at": 1794939401040,
+      "at": 1796753859407,
       "kind": "image",
       "mediaKind": "image",
       "mediaId": "m-j85-shelf"
@@ -19,25 +19,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.img.00275",
-      "at": 1794939401044
+      "at": 1796753859411
     },
     {
       "dir": "out",
-      "phone": "2348018542691",
+      "phone": "2348013158006",
       "wamid": "wamid.sim.000448",
       "statuses": [
         "sent"
       ],
-      "at": 1794939401076,
+      "at": 1796753859438,
       "kind": "text",
       "body": "📷 I counted: 12× Indomie Pack, 30× Pure Water Sachet. Reply APPLY to update stock or REVIEW to check first."
     },
     {
       "dir": "in",
-      "phone": "2348018542691",
-      "profileName": "Sim User 2691",
+      "phone": "2348013158006",
+      "profileName": "Sim User 8006",
       "inboundId": "wamid.sim.in.text.00276",
-      "at": 1794939401585,
+      "at": 1796753859951,
       "kind": "text",
       "text": "APPLY"
     },
@@ -45,25 +45,25 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.text.00276",
-      "at": 1794939401589
+      "at": 1796753859955
     },
     {
       "dir": "out",
-      "phone": "2348018542691",
+      "phone": "2348013158006",
       "wamid": "wamid.sim.000449",
       "statuses": [
         "sent"
       ],
-      "at": 1794939401603,
+      "at": 1796753859967,
       "kind": "text",
       "body": "✅ Updated stock for 1 item(s). 1 item(s) had lower confidence and were NOT applied — please review them in your dashboard."
     },
     {
       "dir": "in",
-      "phone": "2348017911531",
-      "profileName": "Sim User 1531",
+      "phone": "2348019212730",
+      "profileName": "Sim User 2730",
       "inboundId": "wamid.sim.in.img.00277",
-      "at": 1794939402134,
+      "at": 1796753860501,
       "kind": "image",
       "mediaKind": "image",
       "mediaId": "m-j85-off"
@@ -72,7 +72,7 @@
       "dir": "out",
       "kind": "read_receipt",
       "wamid": "wamid.sim.in.img.00277",
-      "at": 1794939402139
+      "at": 1796753860508
     }
   ]
 }

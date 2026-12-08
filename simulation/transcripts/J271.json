@@ -12,9 +12,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939660848,
+      "at": 1796754120588,
       "kind": "text",
-      "body": "🚨 *Payment dispute* (open): paystack ref w39-j271-sa9nh9fk for 1250.00 NGN on order ord-j271-sa9nh9fk. The order is flagged; review the dispute in your PSP dashboard."
+      "body": "🚨 *Payment dispute* (open): paystack ref w39-j271-u66x0pbb for 1250.00 NGN on order ord-j271-u66x0pbb. The order is flagged; review the dispute in your PSP dashboard."
     },
     {
       "dir": "out",
@@ -23,9 +23,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939661286,
+      "at": 1796754121024,
       "kind": "text",
-      "body": "🚨 *Payment dispute* (open): paystack ref w39-j271-sa9nh9fk for 1250.00 NGN on order ord-j271-sa9nh9fk. The order is flagged; review the dispute in your PSP dashboard."
+      "body": "🚨 *Payment dispute* (open): paystack ref w39-j271-u66x0pbb for 1250.00 NGN on order ord-j271-u66x0pbb. The order is flagged; review the dispute in your PSP dashboard."
     },
     {
       "dir": "out",
@@ -34,9 +34,9 @@
       "statuses": [
         "sent"
       ],
-      "at": 1794939662143,
+      "at": 1796754121889,
       "kind": "text",
-      "body": "🚨 *Refund FAILED at provider*: paystack ref w39-j271-sa9nh9fk-refund-bad (750.00 NGN) for order ord-j271-sa9nh9fk. The customer has NOT been refunded — retry the refund or reconcile manually."
+      "body": "🚨 *Refund FAILED at provider*: paystack ref w39-j271-u66x0pbb-refund-bad (750.00 NGN) for order ord-j271-u66x0pbb. The customer has NOT been refunded — retry the refund or reconcile manually."
     }
   ]
 }

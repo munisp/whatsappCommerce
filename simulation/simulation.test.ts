@@ -36,7 +36,7 @@ describe("WhatsApp feature simulation (496 journeys)", () => {
   });
 
   it("loads the full journey registry", () => {
-    expect(journeys.length).toBe(634); // W67 opendal: 629 + J631-J635 (facade roundtrip, uc-docs facade, auth-policy regression, GDPR delete contract, JSONL append) = 634 ACTUAL via loadJourneys.
+    expect(journeys.length).toBe(637); // W68 goal-basket: 634 + J636-J638 (e2e, chat, web) = 637 ACTUAL via loadJourneys.
     const ids = journeys.map((j) => j.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
