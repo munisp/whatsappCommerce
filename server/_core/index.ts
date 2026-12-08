@@ -1018,20 +1018,33 @@ async function processWaWebhookValue(
           } catch (e: any) {
             console.error("[whatsapp-webhook] menu engine error — falling back to NLP:", e?.message);
           }
-          // === W68 goal-basket ===
+          // === W68/W69 goal-basket ===
           // Free-text goal intent: "I want to make/cook/buy for…" → goalBasket.start
           // Exclude dispute/support/cart language to avoid intercepting other flows.
-          const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket)\b/i.test(textBody);
+          const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony)\b/i.test(textBody);
           const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(textBody);
           if (!handledByMenu && hasGoalIntent && !hasDisputeOrCart) {
             try {
               const { appRouter: ar } = await import("../routers");
               const caller = ar.createCaller({ user: null } as any);
-              const gbResult = await caller.goalBasket.start({
-                tenantId,
-                waPhoneNumber,
-                goalText: textBody,
-              });
+              // W69: restock keyword shortcut
+              const isRestock = /\b(restock my shop|stock my shop)\b/i.test(textBody);
+              let gbResult;
+              if (isRestock) {
+                const timingMatch = textBody.match(/\b(week|month|tomorrow|today)\b/i);
+                gbResult = await caller.goalBasket.startRestock({
+                  tenantId,
+                  waPhoneNumber,
+                  timing: timingMatch?.[0],
+                  locale: undefined,
+                });
+              } else {
+                gbResult = await caller.goalBasket.start({
+                  tenantId,
+                  waPhoneNumber,
+                  goalText: textBody,
+                });
+              }
               if (gbResult?.reply) {
                 await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, gbResult.reply)
                   .catch((e: any) => console.error("[whatsapp-webhook] goal-basket reply send error:", e?.message));
@@ -1041,7 +1054,7 @@ async function processWaWebhookValue(
               console.error("[whatsapp-webhook] goal-basket intent error:", e?.message);
             }
           }
-          // === END W68 goal-basket ===
+          // === END W68/W69 goal-basket ===
           // Route text messages through the NLP engine, then DELIVER the reply
           // back to the buyer over WhatsApp (previously the reply was computed
           // and silently discarded).

@@ -269,6 +269,9 @@ export const products = pgTable("products", {
   // === END W46 privacy-consent ===
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+  // === W69 event-restock-voice ===
+  eventCategories: jsonb("event_categories").default([]),
+  // === END W69 event-restock-voice ===
 }, (t) => [
   index("products_tenant_idx").on(t.tenantId),
   index("products_status_idx").on(t.status),
@@ -7826,5 +7829,55 @@ export const goalBasketSessions = pgTable("goal_basket_sessions", {
 export type GoalBasketSession = typeof goalBasketSessions.$inferSelect;
 export type NewGoalBasketSession = typeof goalBasketSessions.$inferInsert;
 // === END W68 goal-basket ===
+
+// === W69 event-restock-voice ===
+export const eventServiceListings = pgTable("event_service_listings", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  providerTenantId: varchar("provider_tenant_id", { length: 36 }).notNull(),
+  serviceType: varchar("service_type", { length: 32 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  basePriceCents: bigint("base_price_cents", { mode: "number" }).notNull().default(0),
+  perGuestPriceCents: bigint("per_guest_price_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  locationCoverage: jsonb("location_coverage").default([]).notNull(),
+  minGuests: integer("min_guests"),
+  maxGuests: integer("max_guests"),
+  leadTimeHours: integer("lead_time_hours").notNull().default(48),
+  status: varchar("status", { length: 20 }).notNull().default("active"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("event_service_listings_tenant_idx").on(t.tenantId),
+  index("event_service_listings_provider_idx").on(t.providerTenantId),
+  index("event_service_listings_type_status_idx").on(t.serviceType, t.status),
+]);
+export type EventServiceListing = typeof eventServiceListings.$inferSelect;
+export type NewEventServiceListing = typeof eventServiceListings.$inferInsert;
+
+export const eventServiceBookings = pgTable("event_service_bookings", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  sessionId: uuid("session_id").notNull().references(() => goalBasketSessions.id),
+  listingId: uuid("listing_id").notNull().references(() => eventServiceListings.id),
+  providerTenantId: varchar("provider_tenant_id", { length: 36 }).notNull(),
+  eventDate: timestamp("event_date").notNull(),
+  guestCount: integer("guest_count").notNull(),
+  location: varchar("location", { length: 255 }).notNull(),
+  totalPriceCents: bigint("total_price_cents", { mode: "number" }).notNull(),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  status: varchar("status", { length: 20 }).notNull().default("pending_confirmation"),
+  deliverySlotId: uuid("delivery_slot_id"),
+  metadata: jsonb("metadata").default({}),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("event_service_bookings_session_idx").on(t.sessionId),
+  index("event_service_bookings_provider_idx").on(t.providerTenantId, t.status),
+]);
+export type EventServiceBooking = typeof eventServiceBookings.$inferSelect;
+export type NewEventServiceBooking = typeof eventServiceBookings.$inferInsert;
+// === END W69 event-restock-voice ===
 
 // === END W66 learning ===
