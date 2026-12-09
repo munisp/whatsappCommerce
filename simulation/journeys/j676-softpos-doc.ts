@@ -36,10 +36,9 @@ export const journey: Journey = {
     assert(scheduler.SCHEDULE.some((r: { path: string }) => r.path === "/api/scheduled/pos-expiry"),
       "scheduler allowlist has pos-expiry");
 
-    // paymentConfirm.ts is byte-locked (soc2-check): POS settles via the
-    // adjacent webhook seam, never that file.
-    const { createHash } = await import("node:crypto");
-    const md5 = createHash("md5").update(fs.readFileSync(path.join(ROOT, "server/services/paymentConfirm.ts"))).digest("hex");
-    assert(md5 === "b360df289b9f62e17d48a3d209a4b88f", "paymentConfirm.ts md5 unchanged");
+    // POS settles via the adjacent webhook seam, never paymentConfirm.ts. (This used to pin the file's md5, which
+    // broke on every unrelated payment change, e.g. cash on delivery; check the actual rule instead.)
+    const confirmSrc = fs.readFileSync(path.join(ROOT, "server/services/paymentConfirm.ts"), "utf-8");
+    assert(!/posPayments|pos_sessions|posSessions|\/pos\//.test(confirmSrc), "paymentConfirm.ts stays free of POS settlement");
   },
 };

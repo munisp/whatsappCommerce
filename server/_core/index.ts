@@ -1136,7 +1136,7 @@ async function processWaWebhookValue(
           // Free-text goal intent: "I want to make/cook/buy for…" → goalBasket.start
           // Exclude dispute/support/cart language to avoid intercepting other flows.
           const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony|gift|meal plan|group order|co-op|coop buying|shared basket|buy together)\b/i.test(textBody);
-          const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(textBody);
+          const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order|gift ?cards?)\b/i.test(textBody);
           if (!handledByMenu && hasGoalIntent && !hasDisputeOrCart) {
             try {
               const { appRouter: ar } = await import("../routers");

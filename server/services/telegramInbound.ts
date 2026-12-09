@@ -706,7 +706,7 @@ async function dispatchToNlp(
   // === W68/W69 goal-basket === TG parity: free-text goal intent
   // Exclude dispute/support/cart language to avoid intercepting other flows.
   const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony|gift|meal plan|group order|co-op|coop buying|shared basket|buy together)\b/i.test(message);
-  const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(message);
+  const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order|gift ?cards?)\b/i.test(message);
   if (hasGoalIntent && !hasDisputeOrCart) {
     try {
       const { appRouter } = await import("../routers");
