@@ -19,7 +19,7 @@ import { getPostPurchaseRecs } from "./recsService";
 import { tr } from "./i18n";
 import type { Locale } from "./i18n";
 
-type Db = NonNullable<Awaited<ReturnType<typeof getDb>>>;
+export type Db = NonNullable<Awaited<ReturnType<typeof getDb>>>;
 
 export interface ParsedGoal {
   goal: string;
@@ -48,6 +48,7 @@ export interface MatchedItem {
   merchantId: string;
   merchantName?: string;
   imageUrl?: string | null;
+  category?: string;
 }
 
 export interface AddonItem {
@@ -289,6 +290,7 @@ export async function matchProducts(
       currency: best.currency ?? "NGN",
       quantity: need.quantity,
       merchantId: best.tenantId,
+      category: need.category,
     });
   }
 
@@ -410,8 +412,27 @@ export async function startGoalBasket(
     waPhoneNumber: string;
     goalText: string;
     locale?: string;
+    imageBase64?: string;
+    mimeType?: "image/jpeg" | "image/png" | "image/webp";
   },
 ): Promise<StartResult> {
+  // Photo-of-fridge path: skip parse/decompose, use vision
+  if (opts.imageBase64 && opts.mimeType) {
+    const { startFridgeBasket } = await import("./fridgeVision");
+    const result = await startFridgeBasket(db, {
+      tenantId: opts.tenantId,
+      waPhoneNumber: opts.waPhoneNumber,
+      imageBase64: opts.imageBase64,
+      mimeType: opts.mimeType,
+      locale: opts.locale,
+    });
+    return {
+      sessionId: result.sessionId,
+      reply: `📸 Photo analyzed. Detected ${result.needs.length} items. Reply COMPOSE to build basket.`,
+      needsClarification: false,
+    };
+  }
+
   const parsed = await parseGoal(opts.goalText);
 
   // Event-in-a-Box: infer missing fields for events
@@ -539,7 +560,8 @@ export async function composeBasket(
   if (!row) return { reply: "Session not found.", matched: [], unmatched: [], addons: [] };
 
   const parsed = row.parsedGoal as ParsedGoal;
-  const needs = await decomposeNeeds(parsed);
+  // Use pre-filled needs if available (fridge vision, playbook paths)
+  const needs = (row.needs && (row.needs as NeedItem[]).length > 0) ? (row.needs as NeedItem[]) : await decomposeNeeds(parsed);
   const { matched, unmatched } = await matchProducts(db, row.tenantId, needs);
   const addons = await recommendAddons(db, row.tenantId, matched, row.goalText);
 
@@ -667,6 +689,28 @@ export async function confirmBasket(
   const matched = (row.matchedItems ?? []) as MatchedItem[];
   if (matched.length === 0) {
     return { reply: "No matched items to order.", orders: [] };
+  }
+
+  // Budget-lock check BEFORE token claim
+  const productTotalCents = matched.reduce((s, m) => s + m.unitPriceCents * m.quantity, 0);
+  try {
+    const { checkBudgetBeforeConfirm, suggestSubstitutions } = await import("./budgetLock");
+    const budgetCheck = await checkBudgetBeforeConfirm(db, row.tenantId, row.waPhoneNumber, productTotalCents);
+    if (!budgetCheck.allowed) {
+      const subs = await suggestSubstitutions(db, row.tenantId, matched, budgetCheck.overspendCents ?? 0);
+      return {
+        reply: tr(opts.locale, "budgetLockBlocked")
+          .replace("{overspend}", String(budgetCheck.overspendCents ?? 0))
+          + "\n" + tr(opts.locale, "budgetLockSubstitutions")
+          .replace("{suggestions}", subs.map((s) => `• ${s.substituteName} instead of ${s.originalName} (save ${s.savingsCents}c)`).join("\n")),
+        orders: [],
+      };
+    }
+    if (budgetCheck.warning) {
+      // Continue but include warning in reply later
+    }
+  } catch (e: any) {
+    console.warn("[goalBasket] budget check failed (fail-open):", e?.message);
   }
 
   // Group by merchant

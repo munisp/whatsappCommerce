@@ -843,6 +843,17 @@ export async function loadJourneys(): Promise<Journey[]> {
     import("./journeys/j651-group-basket-refund"),
     import("./journeys/j652-group-basket-byitem"),
     // === END W70 gift-mealplan-group ===
+    // === W71 photo-budget-merchant-lifeevent ===
+    import("./journeys/j653-fridge-vision-e2e"),
+    import("./journeys/j654-fridge-vision-merchant"),
+    import("./journeys/j655-budget-lock-set"),
+    import("./journeys/j656-budget-lock-warning"),
+    import("./journeys/j657-budget-lock-blocked"),
+    import("./journeys/j658-merchant-goal-mode"),
+    import("./journeys/j659-merchant-goal-expire"),
+    import("./journeys/j660-life-event-playbook"),
+    import("./journeys/j661-life-event-learned"),
+    // === END W71 photo-budget-merchant-lifeevent ===
     // === END W69 event-restock-voice ===
     // === END W67 opendal ===
     // === END W55 parity ===

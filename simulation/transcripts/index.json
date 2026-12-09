@@ -1,62 +1,78 @@
 {
-  "generatedAt": "2026-12-08T23:34:26.053Z",
+  "generatedAt": "2026-12-09T00:55:16.871Z",
   "businessName": "Simply Green (simulated tenant)",
   "allPass": true,
   "journeys": [
     {
-      "id": "J13",
-      "title": "abandoned cart recovery",
-      "feature": "cartRecovery cron (1×/24h, consent-gated)",
+      "id": "J653",
+      "title": "Photo-of-fridge vision-to-basket e2e",
+      "feature": "W71 fridge vision",
       "pass": true,
-      "file": "J13.json",
-      "messageCount": 10
-    },
-    {
-      "id": "J159",
-      "title": "medusa catalog webhook replay-safety",
-      "feature": "HMAC webhook → idempotent upsert; platform-native products untouched",
-      "pass": true,
-      "file": "J159.json",
+      "file": "J653.json",
       "messageCount": 0
     },
     {
-      "id": "J178",
-      "title": "compose boot-gate completeness + scheduler authenticated cron invocation",
-      "feature": "deploy/observability: bootable compose, cron scheduler with CRON_JWT auth",
+      "id": "J654",
+      "title": "Photo-of-shelf merchant restock",
+      "feature": "W71 fridge vision merchant",
       "pass": true,
-      "file": "J178.json",
+      "file": "J654.json",
       "messageCount": 0
     },
     {
-      "id": "J549",
-      "title": "DISP-4: TG complaint intake creates a dispute + freezes escrow",
-      "feature": "W54 telegram dispute intake via shared raiseChatDispute",
+      "id": "J655",
+      "title": "Budget-lock set and basket under budget",
+      "feature": "W71 budget lock",
       "pass": true,
-      "file": "J549.json",
-      "messageCount": 1
-    },
-    {
-      "id": "J636",
-      "title": "Goal-to-basket full jollof e2e with LLM-down fallback",
-      "feature": "W68 goal-basket engine",
-      "pass": true,
-      "file": "J636.json",
+      "file": "J655.json",
       "messageCount": 0
     },
     {
-      "id": "J639",
-      "title": "Event-in-a-Box full wedding e2e with service booking",
-      "feature": "W69 Event-in-a-Box",
+      "id": "J656",
+      "title": "Budget-lock warning at 80% threshold",
+      "feature": "W71 budget lock warning",
       "pass": true,
-      "file": "J639.json",
+      "file": "J656.json",
       "messageCount": 0
     },
     {
-      "id": "J641",
-      "title": "Restock-my-Shop full e2e with credit cap and multi-supplier split",
-      "feature": "W69 Restock-my-Shop",
+      "id": "J657",
+      "title": "Budget-lock blocked with credit offer",
+      "feature": "W71 budget lock block",
       "pass": true,
-      "file": "J641.json",
+      "file": "J657.json",
+      "messageCount": 0
+    },
+    {
+      "id": "J658",
+      "title": "Merchant goal mode full flow",
+      "feature": "W71 merchant goal mode",
+      "pass": true,
+      "file": "J658.json",
+      "messageCount": 0
+    },
+    {
+      "id": "J659",
+      "title": "Merchant goal mode auto-expire",
+      "feature": "W71 merchant goal expire",
+      "pass": true,
+      "file": "J659.json",
+      "messageCount": 0
+    },
+    {
+      "id": "J660",
+      "title": "Life-event playbook wedding flow",
+      "feature": "W71 life event playbooks",
+      "pass": true,
+      "file": "J660.json",
+      "messageCount": 0
+    },
+    {
+      "id": "J661",
+      "title": "Life-event playbook learned template regeneration",
+      "feature": "W71 life event learned",
+      "pass": true,
+      "file": "J661.json",
       "messageCount": 0
     }
   ]
