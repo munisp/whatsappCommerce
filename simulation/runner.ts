@@ -833,6 +833,16 @@ export async function loadJourneys(): Promise<Journey[]> {
     import("./journeys/j642-restock-my-shop-chat"),
     import("./journeys/j643-voice-note-ordering-e2e"),
     import("./journeys/j644-voice-note-ordering-chat"),
+    // === W70 gift-mealplan-group ===
+    import("./journeys/j645-gift-builder-e2e"),
+    import("./journeys/j646-gift-builder-overbudget"),
+    import("./journeys/j647-meal-plan-create-auto"),
+    import("./journeys/j648-meal-plan-edit-block"),
+    import("./journeys/j649-meal-plan-cancel"),
+    import("./journeys/j650-group-basket-e2e"),
+    import("./journeys/j651-group-basket-refund"),
+    import("./journeys/j652-group-basket-byitem"),
+    // === END W70 gift-mealplan-group ===
     // === END W69 event-restock-voice ===
     // === END W67 opendal ===
     // === END W55 parity ===

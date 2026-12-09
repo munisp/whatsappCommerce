@@ -101,6 +101,41 @@ export interface LocalePack {
   voiceOrderFailed: string;
   voiceOrderTranscribed: string;
 
+  // === W70 gift-mealplan-group ===
+  // Gift Builder (9)
+  giftBasketWelcome: string;
+  giftBasketMatched: string;
+  giftBasketUnmatched: string;
+  giftBasketAddons: string;
+  giftBasketOverBudget: string;
+  giftBasketUnderBudget: string;
+  giftBasketCardPrompt: string;
+  giftBasketConfirm: string;
+  giftBasketCardSet: string;
+  // Meal Plan (9)
+  mealPlanWelcome: string;
+  mealPlanComposed: string;
+  mealPlanSweepExecuted: string;
+  mealPlanSweepSkipped: string;
+  mealPlanCancelled: string;
+  mealPlanConfirm: string;
+  mealPlanConfirmed: string;
+  mealPlanOverBudget: string;
+  mealPlanEditBlocked: string;
+  // Group Basket (11)
+  groupBasketWelcome: string;
+  groupBasketInvite: string;
+  groupBasketJoined: string;
+  groupBasketItemAdded: string;
+  groupBasketSplitReady: string;
+  groupBasketPayShare: string;
+  groupBasketSharePaid: string;
+  groupBasketAllPaid: string;
+  groupBasketExecuted: string;
+  groupBasketDeadlinePassed: string;
+  groupBasketRefunded: string;
+  // === END W70 gift-mealplan-group ===
+
 }
 
 /**
@@ -226,6 +261,38 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     restockNoSignals: "No restock signals right now — your stock looks good!",
     voiceOrderFailed: "Sorry, I couldn't understand that voice note. Please type your order instead.",
     voiceOrderTranscribed: "🎤 I heard: \"{transcript}\" — building your basket now.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Gift Basket for {occasion} — building a bundle for {recipient}.",
+    giftBasketMatched: "✅ Matched gifts:\n{items}\n\nTotal: {total}",
+    giftBasketUnmatched: "⚠️ Couldn't find: {items}",
+    giftBasketAddons: "💡 Add-ons:\n{addons}",
+    giftBasketOverBudget: "⚠️ Over budget by {total} (budget: {budget}). Remove items or increase budget.",
+    giftBasketUnderBudget: "✅ Within budget. Remaining: {remaining}",
+    giftBasketCardPrompt: "💌 Want to add a greeting card? Reply with your message.",
+    giftBasketConfirm: "🛒 Reply CONFIRM to place the gift order.",
+    giftBasketCardSet: "💌 Card message saved.",
+    mealPlanWelcome: "🍽️ Meal Plan: {planName} — weekly total {total}.",
+    mealPlanComposed: "📋 Meal plan composed:\n{items}",
+    mealPlanSweepExecuted: "✅ Weekly meal plan executed. Order placed.",
+    mealPlanSweepSkipped: "⏭️ Meal plan skipped (edited after cutoff).",
+    mealPlanCancelled: "❌ Meal plan cancelled.",
+    mealPlanConfirm: "🛒 Reply CONFIRM to start this meal plan.",
+    mealPlanConfirmed: "✅ Meal plan confirmed. First delivery: {date}.",
+    mealPlanOverBudget: "⚠️ Meal plan over budget: {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Edit blocked: sweep already started for this cycle.",
+    groupBasketWelcome: "👥 Group Basket '{groupName}' — collecting items until {deadline}.",
+    groupBasketInvite: "📩 You've been invited to group basket '{groupName}'. Reply JOIN to participate.",
+    groupBasketJoined: "✅ You joined '{groupName}'. Add items by typing their names.",
+    groupBasketItemAdded: "➕ Item added. Current total: {total}",
+    groupBasketSplitReady: "📊 Split ready. Each member pays: {share}",
+    groupBasketPayShare: "💳 Pay your share: {amount}. Reply PAY to confirm.",
+    groupBasketSharePaid: "✅ Share paid: {amount}.",
+    groupBasketAllPaid: "🎉 All members paid! Admin can now confirm the order.",
+    groupBasketExecuted: "✅ Group order executed!",
+    groupBasketDeadlinePassed: "⏰ Deadline passed. Refunding paid members.",
+    groupBasketRefunded: "💸 Refund processed: {amount}.",
+    // === END W70 gift-mealplan-group ===
   },
   fr: {
     cmdUnknown: "🤔 Je n'ai pas compris — essayez « créer facture », « solde », « statut commande ».",
@@ -300,6 +367,38 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     restockNoSignals: "Pas de signaux de réappro pour l'instant — vos stocks vont bien !",
     voiceOrderFailed: "Désolé, je n'ai pas compris cette note vocale — veuillez taper votre commande.",
     voiceOrderTranscribed: "🎤 J'ai entendu : \"{transcript}\" — je construis votre panier.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Panier cadeau pour {occasion} — préparation pour {recipient}.",
+    giftBasketMatched: "✅ Cadeaux trouvés :\n{items}\n\nTotal : {total}",
+    giftBasketUnmatched: "⚠️ Introuvable : {items}",
+    giftBasketAddons: "💡 Suggestions :\n{addons}",
+    giftBasketOverBudget: "⚠️ Dépassé le budget de {total} (budget : {budget}).",
+    giftBasketUnderBudget: "✅ Dans le budget. Reste : {remaining}",
+    giftBasketCardPrompt: "💌 Ajouter une carte ? Répondez avec votre message.",
+    giftBasketConfirm: "🛒 Répondez CONFIRM pour commander.",
+    giftBasketCardSet: "💌 Message de carte enregistré.",
+    mealPlanWelcome: "🍽️ Plan repas : {planName} — total hebdo {total}.",
+    mealPlanComposed: "📋 Plan repas composé :\n{items}",
+    mealPlanSweepExecuted: "✅ Plan hebdo exécuté. Commande passée.",
+    mealPlanSweepSkipped: "⏭️ Plan sauté (modifié après limite).",
+    mealPlanCancelled: "❌ Plan repas annulé.",
+    mealPlanConfirm: "🛒 Répondez CONFIRM pour démarrer.",
+    mealPlanConfirmed: "✅ Plan confirmé. Première livraison : {date}.",
+    mealPlanOverBudget: "⚠️ Plan dépasse le budget : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Modif bloquée : sweep déjà commencé.",
+    groupBasketWelcome: "👥 Panier groupe '{groupName}' — collecte jusqu'à {deadline}.",
+    groupBasketInvite: "📩 Invitation au panier '{groupName}'. Répondez JOIN.",
+    groupBasketJoined: "✅ Vous avez rejoint '{groupName}'.",
+    groupBasketItemAdded: "➕ Article ajouté. Total : {total}",
+    groupBasketSplitReady: "📊 Part prête. Chacun paie : {share}",
+    groupBasketPayShare: "💳 Payez votre part : {amount}. Répondez PAY.",
+    groupBasketSharePaid: "✅ Part payée : {amount}.",
+    groupBasketAllPaid: "🎉 Tous ont payé ! L'admin peut confirmer.",
+    groupBasketExecuted: "✅ Commande groupe exécutée !",
+    groupBasketDeadlinePassed: "⏰ Délai dépassé. Remboursement en cours.",
+    groupBasketRefunded: "💸 Remboursé : {amount}.",
+    // === END W70 gift-mealplan-group ===
   },
   ha: {
     cmdUnknown: "🤔 Ban fahimci umarnin ba — gwada 'create invoice', 'wallet balance', 'order status'.",
@@ -372,6 +471,38 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     restockNoSignals: "Babu alamar sabunta kaya yanzu — kuyanku ya yi kyau!",
     voiceOrderFailed: "Yi hakuri, ban fahimci saƙon murya ba — don Allah rubuta odarku.",
     voiceOrderTranscribed: "🎤 Na ji: \"{transcript}\" — ina gina kwandonku.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Kyauta don {occasion} — mu na gina kayan {recipient}.",
+    giftBasketMatched: "✅ Abubuwan da aka dace :\n{items}\n\nJimla : {total}",
+    giftBasketUnmatched: "⚠️ Ba a samu : {items}",
+    giftBasketAddons: "💡 Ƙarin shawarwari :\n{addons}",
+    giftBasketOverBudget: "⚠️ Ya wuce kasafin kuɗi na {total} (kasafin : {budget}).",
+    giftBasketUnderBudget: "✅ Yana cikin kasafin. Ragowar : {remaining}",
+    giftBasketCardPrompt: "💌 Kana so ka ƙara katiba? Amsa da saƙonku.",
+    giftBasketConfirm: "🛒 Amsa CONFIRM don yin odar.",
+    giftBasketCardSet: "💌 Saƙon katibar an adana shi.",
+    mealPlanWelcome: "🍽️ Tsarin abinci : {planName} — jimlar mako {total}.",
+    mealPlanComposed: "📋 An gudanar da tsarin abinci :\n{items}",
+    mealPlanSweepExecuted: "✅ An gudanar da tsarin mako. An yi odar.",
+    mealPlanSweepSkipped: "⏭️ An tsallake (an gyara bayan iyaka).",
+    mealPlanCancelled: "❌ An soke tsarin abinci.",
+    mealPlanConfirm: "🛒 Amsa CONFIRM don fara.",
+    mealPlanConfirmed: "✅ An tabbatar da tsari. Farkon isarwa : {date}.",
+    mealPlanOverBudget: "⚠️ Tsarin ya wuce kasafin : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Gyara an hana : sweep ya fara.",
+    groupBasketWelcome: "👥 Kayan rumbuna '{groupName}' — tara har {deadline}.",
+    groupBasketInvite: "📩 An gayyace ku zuwa '{groupName}'. Amsa JOIN.",
+    groupBasketJoined: "✅ Kun shiga '{groupName}'.",
+    groupBasketItemAdded: "➕ An ƙara abu. Jimla : {total}",
+    groupBasketSplitReady: "📊 Rarraba tayar. Kowane mutum : {share}",
+    groupBasketPayShare: "💳 Biya kuɗin ku : {amount}. Amsa PAY.",
+    groupBasketSharePaid: "✅ An biya : {amount}.",
+    groupBasketAllPaid: "🎉 Duk sun biya! Admin zai iya tabbatar da odar.",
+    groupBasketExecuted: "✅ An gudanar da odar rumbuna !",
+    groupBasketDeadlinePassed: "⏰ Lokaci ya kure. Ana dawo da kuɗi.",
+    groupBasketRefunded: "💸 An dawo da kuɗi : {amount}.",
+    // === END W70 gift-mealplan-group ===
   },
   yo: {
     cmdUnknown: "🤔 N kò lòye àṣẹ náà — gbìyànjú 'create invoice', 'wallet balance', 'order status'.",
@@ -444,6 +575,38 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     restockNoSignals: "Kò sí àmì àtòpò ọjà láti ìgbà yìí — ọjà rẹ dára!",
     voiceOrderFailed: "Ẹ pèlẹ́, mi ò lóye ohùn yẹn — jọ̀wọ́ kọ ìfiranṣẹ́ rẹ.",
     voiceOrderTranscribed: "🎤 Mo gbọ́: \"{transcript}\" — èmi ń kọ apo rẹ.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Ẹbun fun {occasion} — a n ṣe apo fun {recipient}.",
+    giftBasketMatched: "✅ Awọn nkan ti o yẹ :\n{items}\n\nLapapọ : {total}",
+    giftBasketUnmatched: "⚠️ A ko ri : {items}",
+    giftBasketAddons: "💡 Awọn afikun :\n{addons}",
+    giftBasketOverBudget: "⚠️ Koja inawo nipa {total} (inawo : {budget}).",
+    giftBasketUnderBudget: "✅ Laarin inawo. Ti ku : {remaining}",
+    giftBasketCardPrompt: "💌 Fe fi kaadi kun? Dahun pẹlu ifiranṣẹ rẹ.",
+    giftBasketConfirm: "🛒 Dahun CONFIRM lati fi ibere silẹ.",
+    giftBasketCardSet: "💌 Ifiranṣẹ kaadi ti a fipamọ.",
+    mealPlanWelcome: "🍽️ Eto ounje : {planName} — lapapọ ọsẹ {total}.",
+    mealPlanComposed: "📋 Eto ounje ti a ṣe :\n{items}",
+    mealPlanSweepExecuted: "✅ Eto ọsẹ ti a ṣe. Ibere ti a fi silẹ.",
+    mealPlanSweepSkipped: "⏭️ A fo kọja (a ṣatunkọ lẹhin iye).",
+    mealPlanCancelled: "❌ A fagile eto ounje.",
+    mealPlanConfirm: "🛒 Dahun CONFIRM lati bẹrẹ.",
+    mealPlanConfirmed: "✅ Eto ti jẹrisi. Ifijiṣẹ akọkọ : {date}.",
+    mealPlanOverBudget: "⚠️ Eto koja inawo : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ A ti dina ṣatunkọ : sweep ti bẹrẹ.",
+    groupBasketWelcome: "👥 Apo ẹgbẹ '{groupName}' — gbigba titi di {deadline}.",
+    groupBasketInvite: "📩 A pe yin si '{groupName}'. Dahun JOIN.",
+    groupBasketJoined: "✅ O ti wọle '{groupName}'.",
+    groupBasketItemAdded: "➕ A fi ohun kan kun. Lapapọ : {total}",
+    groupBasketSplitReady: "📊 Ipin ti o yẹ. Eni kọọkan : {share}",
+    groupBasketPayShare: "💳 Sanwo ipin rẹ : {amount}. Dahun PAY.",
+    groupBasketSharePaid: "✅ A sanwo ipin : {amount}.",
+    groupBasketAllPaid: "🎉 Gbogbo ẹniyan ti sanwo! Oluṣeto le jẹrisi.",
+    groupBasketExecuted: "✅ A ṣe ibere ẹgbẹ !",
+    groupBasketDeadlinePassed: "⏰ Aaja ti kọja. A n pada awọn owo.",
+    groupBasketRefunded: "💸 A ti pada owo : {amount}.",
+    // === END W70 gift-mealplan-group ===
   },
   ig: {
     cmdUnknown: "🤔 Aghọtaghị m iwu ahụ — nwalee 'create invoice', 'wallet balance', 'order status'.",
@@ -515,6 +678,38 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     restockNoSignals: "Enweghị akara mgbakwunye ugbu a — ngwaahịa gị dị mma!",
     voiceOrderFailed: "Ndo, enweghị m ike ịghọta ozi olu ahụ — biko dee ihe ị chọrọ.",
     voiceOrderTranscribed: "🎤 Anụ m: \"{transcript}\" — eji m arụ akpa gị.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Onyinye maka {occasion} — anyị na-ewu nchịkọta maka {recipient}.",
+    giftBasketMatched: "✅ Ihe ndị kwekọrọ :\n{items}\n\nMkpokọta : {total}",
+    giftBasketUnmatched: "⚠️ Achọtaghị : {items}",
+    giftBasketAddons: "💡 Ncheta ndị ọzọ :\n{addons}",
+    giftBasketOverBudget: "⚠ị Gafere ndelete nke {total} (ndelete : {budget}).",
+    giftBasketUnderBudget: "✅ N'ime ndelete. Fọdụrụ : {remaining}",
+    giftBasketCardPrompt: "💌 Ị chọrọ itinye kaadị? Zaa ozi gị.",
+    giftBasketConfirm: "🛒 Zaa CONFIRM iji tinye ihe ị chọrọ.",
+    giftBasketCardSet: "💌 E chekwara ozi kaadị.",
+    mealPlanWelcome: "🍽️ Atụmatụ nri : {planName} — mkpokọta izuụka {total}.",
+    mealPlanComposed: "📋 Atụmatụ nri e wughachiri :\n{items}",
+    mealPlanSweepExecuted: "✅ Atụmatụ izuụka rụrụ arụ. E tinyere ihe.",
+    mealPlanSweepSkipped: "⏭ị E gafere (rụchara mgbe oge gachara).",
+    mealPlanCancelled: "❌ Atụmatụ nri kàgburù.",
+    mealPlanConfirm: "🛒 Zaa CONFIRM iji malite.",
+    mealPlanConfirmed: "✅ E kwenyesịrị atụmatụ. Nnyefe mbụ : {date}.",
+    mealPlanOverBudget: "⚠ị Atụmatụ gafere ndelete : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸ị Gbochiri mgbanwe : sweep amalitela.",
+    groupBasketWelcome: "👥 Nchịkọta òtù '{groupName}' — na-anabata ruo {deadline}.",
+    groupBasketInvite: "📩 Ọ kporo gị '{groupName}'. Zaa JOIN.",
+    groupBasketJoined: "✅ Ị banyere '{groupName}'.",
+    groupBasketItemAdded: "➕ Etinyere ihe. Mkpokọta : {total}",
+    groupBasketSplitReady: "📊 Kekọrịta dịla. Onye ọ bụla : {share}",
+    groupBasketPayShare: "💳 Kwụọ ụgwọ gị : {amount}. Zaa PAY.",
+    groupBasketSharePaid: "✅ E kwụọ ụgwọ : {amount}.",
+    groupBasketAllPaid: "🎉 Ọ bụla akwụọla ụgwọ! Onye nchịkwa nwere ike kwenye.",
+    groupBasketExecuted: "✅ E rụrụ ihe òtù !",
+    groupBasketDeadlinePassed: "⏰ Oge gachara. Na-eweghachi ụgwọ.",
+    groupBasketRefunded: "💸 E weghachila : {amount}.",
+    // === END W70 gift-mealplan-group ===
   },
   // W27: Swahili + Amharic packs (locales extended from 5 → 7).
   sw: {
@@ -589,6 +784,38 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     restockNoSignals: "Hakuna ishara za kujaza stoo kwa sasa — hisa zako ni nzuri!",
     voiceOrderFailed: "Samahani, sikuweza kuelewa ujumbe wa sauti — tafadhali andika maagizo yako.",
     voiceOrderTranscribed: "🎤 Nimesikia: \"{transcript}\" — ninajenga kikapu chako.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Zawadi kwa {occasion} — tukoanza kukusanya kwa {recipient}.",
+    giftBasketMatched: "✅ Vitu vilivyo patikana :\n{items}\n\nJumla : {total}",
+    giftBasketUnmatched: "⚠️ Hakuna : {items}",
+    giftBasketAddons: "💡 Mapendekezo ya ziada :\n{addons}",
+    giftBasketOverBudget: "⚠️ Imepita bajeti ya {total} (bajeti : {budget}).",
+    giftBasketUnderBudget: "✅ Ndani ya bajeti. Ilibaki : {remaining}",
+    giftBasketCardPrompt: "💌 Unataka kuongeza kadi? Jibu na ujumbe wako.",
+    giftBasketConfirm: "🛒 Jibu CONFIRM kuweka oda.",
+    giftBasketCardSet: "💌 Ujumbe wa kadi umehifadhiwa.",
+    mealPlanWelcome: "🍽️ Mpango wa chakula : {planName} — jumla ya wiki {total}.",
+    mealPlanComposed: "📋 Mpango wa chakula umeandaliwa :\n{items}",
+    mealPlanSweepExecuted: "✅ Mpango wa wiki umetekelezwa. Oda imewekwa.",
+    mealPlanSweepSkipped: "⏭️ Umerukwa (ilichinwa baada ya muda).",
+    mealPlanCancelled: "❌ Mpango wa chakula umeghairiwa.",
+    mealPlanConfirm: "🛒 Jibu CONFIRM kuanza.",
+    mealPlanConfirmed: "✅ Mpango umethibitishwa. Uwasilishaji wa kwanza : {date}.",
+    mealPlanOverBudget: "⚠️ Mpango umezidi bajeti : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Kuhariri kimezuiwa : sweep imeanza.",
+    groupBasketWelcome: "👥 Kikapu cha kikundi '{groupName}' — kukusanya hadi {deadline}.",
+    groupBasketInvite: "📩 Umealikwa '{groupName}'. Jibu JOIN.",
+    groupBasketJoined: "✅ Umejiunga '{groupName}'.",
+    groupBasketItemAdded: "➕ Kimeongezwa. Jumla : {total}",
+    groupBasketSplitReady: "📊 Mgawanyo tayari. Kila mtu : {share}",
+    groupBasketPayShare: "💳 Lipa fungu lako : {amount}. Jibu PAY.",
+    groupBasketSharePaid: "✅ Fungu limelipwa : {amount}.",
+    groupBasketAllPaid: "🎉 Wote wamelipa! Msimamizi anaweza kuthibitisha.",
+    groupBasketExecuted: "✅ Oda ya kikundi imetekelezwa !",
+    groupBasketDeadlinePassed: "⏰ Muda umepita. Kurudisha fedha.",
+    groupBasketRefunded: "💸 Imerejeshwa : {amount}.",
+    // === END W70 gift-mealplan-group ===
   },
   am: {
     cmdUnknown: "🤔 ያን ትእዛዝ አልገባኝም — 'create invoice'፣ 'wallet balance'፣ 'order status' ይሞክሩ።",
@@ -662,6 +889,38 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     restockNoSignals: "አሁን የሱቅ ሙላ ምልክቶች የሉም — ምርቶችዎ በቂ ናቸው!",
     voiceOrderFailed: "ይቅርታ፣ ያንን የድምጽ ማስታወሻ ማስተናገድ አልቻልኩም — እባክዎ ትዕዛዝዎን ይጻፉ።",
     voiceOrderTranscribed: "🎤 ሰምቻለሁ: \"{transcript}\" — ባስኬትዎን እያዘጋጀሁ ነው።",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 ስጦታ ለ {occasion} — ለ {recipient} ጥቅል እየገነባን ነው።",
+    giftBasketMatched: "✅ የተዛመዱ ስጦታዎች :\n{items}\n\nጠቅላላ : {total}",
+    giftBasketUnmatched: "⚠️ አልተገኙም : {items}",
+    giftBasketAddons: "💡 ተጨማሪዎች :\n{addons}",
+    giftBasketOverBudget: "⚠️ በ {total} በጀትን አልፏል (በጀት : {budget}).",
+    giftBasketUnderBudget: "✅ በውስጥ በጀት። የቀረ : {remaining}",
+    giftBasketCardPrompt: "💌 የሰላምታ ካርድ መጨመር ትፈልጋለህ? በመልእክትህ መልስ።",
+    giftBasketConfirm: "🛒 ለማዘዝ CONFIRM በማለት መልስ።",
+    giftBasketCardSet: "💌 የካርድ መልእክት ተቀምጧል።",
+    mealPlanWelcome: "🍽️ የምግብ እቅድ : {planName} — የሳምንቱ ጠቅላላ {total}.",
+    mealPlanComposed: "📋 የምግብ እቅድ ተዘጋጅቷል :\n{items}",
+    mealPlanSweepExecuted: "✅ የሳምንቱ እቅድ ተፈጽሟል። ትዕዛዝ ተሰጥቷል።",
+    mealPlanSweepSkipped: "⏭️ ተዘላልፏል (ከጊዜው በኋላ ተስተካክሏል).",
+    mealPlanCancelled: "❌ የምግብ እቅድ ተሰርዟል።",
+    mealPlanConfirm: "🛒 ለመጀመር CONFIRM በማለት መልስ።",
+    mealPlanConfirmed: "✅ እቅድ ተፅድቋል። መጀመሪያ አቅርቦት : {date}.",
+    mealPlanOverBudget: "⚠️ እቅድ በጀትን አልፏል : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ ማስተካከል ታግዷል : sweep ጀምሯል።",
+    groupBasketWelcome: "👥 የቡድን ዕቃዎች '{groupName}' — እስከ {deadline} ድረስ እየሰበሰብን ነው።",
+    groupBasketInvite: "📩 ወደ '{groupName}' ተጋብዘዋል። ለመግባት JOIN በማለት መልስ።",
+    groupBasketJoined: "✅ '{groupName}' ገብተዋል።",
+    groupBasketItemAdded: "➕ ዕቃ ታክሏል። ጠቅላላ : {total}",
+    groupBasketSplitReady: "📊 ክፍፍል ዝግጁ። እያንዳንዱ : {share}",
+    groupBasketPayShare: "💳 የእርስዎን ክፍል ይክፈሉ : {amount}. ለማረጋገጥ PAY በማለት መልስ።",
+    groupBasketSharePaid: "✅ ክፍል ተከፍሏል : {amount}.",
+    groupBasketAllPaid: "🎉 ሁሉም ከፈሉ! አስተዳዳሪ አሁን ትዕዛዝ መፍረም ይችላል።",
+    groupBasketExecuted: "✅ የቡድን ትዕዛዝ ተፈጽሟል !",
+    groupBasketDeadlinePassed: "⏰ ጊዜው አልፏል። የከፈሉትን ገንዘብ በመመለስ ላይ።",
+    groupBasketRefunded: "💸 ተመላሽ ተደርጓል : {amount}.",
+    // === END W70 gift-mealplan-group ===
   },
   // === W49 I18N-PCM === Nigerian Pidgin pack. Tone follows the onboarding
   // copilot pcm pack (onboardingCopilot/language.ts). consentPrompt MUST keep
@@ -741,6 +1000,38 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     restockNoSignals: "No restock signals right now — your stock dey okay!",
     voiceOrderFailed: "Sorry, I no fit understand that voice note — abeg type your order.",
     voiceOrderTranscribed: "🎤 I hear: \"{transcript}\" — I dey build your basket now.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Gift for {occasion} — I dey build bundle for {recipient}.",
+    giftBasketMatched: "✅ We don find :\n{items}\n\nTotal : {total}",
+    giftBasketUnmatched: "⚠️ We no see : {items}",
+    giftBasketAddons: "💡 Suggested add-ons :\n{addons}",
+    giftBasketOverBudget: "⚠️ Done pass budget by {total} (budget : {budget}).",
+    giftBasketUnderBudget: "✅ Inside budget. Remaining : {remaining}",
+    giftBasketCardPrompt: "💌 You wan add greeting card? Reply with your message.",
+    giftBasketConfirm: "🛒 Reply CONFIRM to place order.",
+    giftBasketCardSet: "💌 Card message don save.",
+    mealPlanWelcome: "🍽️ Meal Plan : {planName} — weekly total {total}.",
+    mealPlanComposed: "📋 Meal plan don arrange :\n{items}",
+    mealPlanSweepExecuted: "✅ Weekly meal plan don execute. Order don place.",
+    mealPlanSweepSkipped: "⏭️ We skip am (dem edit after cutoff).",
+    mealPlanCancelled: "❌ Meal plan don cancel.",
+    mealPlanConfirm: "🛒 Reply CONFIRM to start.",
+    mealPlanConfirmed: "✅ Meal plan confirmed. First delivery : {date}.",
+    mealPlanOverBudget: "⚠️ Meal plan pass budget : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Edit blocked : sweep don start.",
+    groupBasketWelcome: "👥 Group Basket '{groupName}' — dey collect items till {deadline}.",
+    groupBasketInvite: "📩 Dem invite you to '{groupName}'. Reply JOIN.",
+    groupBasketJoined: "✅ You don join '{groupName}'.",
+    groupBasketItemAdded: "➕ Item don add. Total : {total}",
+    groupBasketSplitReady: "📊 Split ready. Each person : {share}",
+    groupBasketPayShare: "💳 Pay your share : {amount}. Reply PAY.",
+    groupBasketSharePaid: "✅ Share paid : {amount}.",
+    groupBasketAllPaid: "🎉 Everybody don pay! Admin fit confirm order now.",
+    groupBasketExecuted: "✅ Group order don execute !",
+    groupBasketDeadlinePassed: "⏰ Time don pass. Dey refund people wey pay.",
+    groupBasketRefunded: "💸 Refund don process : {amount}.",
+    // === END W70 gift-mealplan-group ===
   },
 };
 

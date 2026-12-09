@@ -1021,7 +1021,7 @@ async function processWaWebhookValue(
           // === W68/W69 goal-basket ===
           // Free-text goal intent: "I want to make/cook/buy for…" → goalBasket.start
           // Exclude dispute/support/cart language to avoid intercepting other flows.
-          const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony)\b/i.test(textBody);
+          const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony|gift|meal plan|group order|co-op|coop buying|shared basket|buy together)\b/i.test(textBody);
           const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(textBody);
           if (!handledByMenu && hasGoalIntent && !hasDisputeOrCart) {
             try {
@@ -1029,6 +1029,10 @@ async function processWaWebhookValue(
               const caller = ar.createCaller({ user: null } as any);
               // W69: restock keyword shortcut
               const isRestock = /\b(restock my shop|stock my shop)\b/i.test(textBody);
+              // W70: gift/meal-plan/group keyword shortcuts
+              const isGift = /\b(gift|send a|birthday gift|present for)\b/i.test(textBody);
+              const isMealPlan = /\b(meal plan|weekly food|monthly groceries|cook every week)\b/i.test(textBody);
+              const isGroup = /\b(group order|co-op|coop buying|shared basket|buy together)\b/i.test(textBody);
               let gbResult;
               if (isRestock) {
                 const timingMatch = textBody.match(/\b(week|month|tomorrow|today)\b/i);
@@ -1038,6 +1042,26 @@ async function processWaWebhookValue(
                   timing: timingMatch?.[0],
                   locale: undefined,
                 });
+              } else if (isGift) {
+                gbResult = await caller.goalBasket.startGift({
+                  tenantId,
+                  waPhoneNumber,
+                  goalText: textBody,
+                });
+              } else if (isMealPlan) {
+                gbResult = await caller.goalBasket.startMealPlan({
+                  tenantId,
+                  customerPhone: waPhoneNumber,
+                  goalText: textBody,
+                });
+              } else if (isGroup) {
+                const groupResult = await caller.groupBasket.create({
+                  tenantId,
+                  adminPhone: waPhoneNumber,
+                  groupName: "Group Order",
+                  goalText: textBody,
+                });
+                gbResult = { reply: groupResult.reply, sessionId: groupResult.groupBasketId };
               } else {
                 gbResult = await caller.goalBasket.start({
                   tenantId,

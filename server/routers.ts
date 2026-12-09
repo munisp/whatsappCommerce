@@ -40,6 +40,9 @@ import { orderCrudRouter } from "./routers/orderCrud";
 // === W68 goal-basket ===
 import { goalBasketRouter } from "./routers/goalBasket";
 // === END W68 goal-basket ===
+// === W70 gift-mealplan-group ===
+import { groupBasketRouter } from "./routers/groupBasket";
+// === END W70 gift-mealplan-group ===
 // === W46 uc-money (Coder C) ===
 import { ucMoneyRouter } from "./routers/ucMoney";
 // === END W46 uc-money ===
@@ -239,6 +242,9 @@ export const appRouter = router({
   orderCrud: orderCrudRouter,
   // === W68 goal-basket ===
   goalBasket: goalBasketRouter,
+  // === W70 gift-mealplan-group ===
+  groupBasket: groupBasketRouter,
+  // === END W70 gift-mealplan-group ===
   // === END W68 goal-basket ===
   // === W46 uc-money (Coder C): auctions + tips + donations + amendments ===
   ucMoney: ucMoneyRouter,

@@ -134,6 +134,11 @@ const TENANT_NAV_GROUPS: NavGroup[] = [
       { icon: BarChart3,       label: "Orders",          path: "/orders" },
       // === W68 goal-basket ===
       { icon: ShoppingCart,    label: "Goal Basket",     path: "/goal-basket" },
+      // === W70 gift-mealplan-group ===
+      { icon: ShoppingCart,    label: "Gift Builder",    path: "/gift-builder" },
+      { icon: ShoppingCart,    label: "Meal Plan",       path: "/meal-plan" },
+      { icon: ShoppingCart,    label: "Group Basket",    path: "/group-basket" },
+      // === END W70 gift-mealplan-group ===
       // === END W68 goal-basket ===
       { icon: AlertTriangle,   label: "Disputes",        path: "/disputes" },
       { icon: Truck,           label: "COD & Offline",   path: "/cod" },

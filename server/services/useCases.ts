@@ -1447,6 +1447,12 @@ export async function handleUssdRequest(opts: {
     return ussdWrap(outcome.reply ?? "OK.", !continues);
   }
 
+  // === W70 gift-mealplan-group === USSD redirects (limited support)
+  if (/\b(gift|meal plan|group order|co-op|shared basket|buy together)\b/i.test(lastInput)) {
+    return ussdWrap("Gift Builder, Meal Plans, and Group Orders are available on WhatsApp or web. Please use those channels.", true);
+  }
+  // === END W70 gift-mealplan-group ===
+
   // === W51 PROMOS === USSD "popular items": localized numbered text list
   // ranked featured-pins → 90-day sales (same ranking as the WA/TG cards).
   if (/^(popular|popular items|most ordered|top items)$/i.test(lastInput)) {

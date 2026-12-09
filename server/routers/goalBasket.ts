@@ -221,6 +221,79 @@ export const goalBasketRouter = router({
     }),
   // === END W69 event-restock-voice ===
 
+  // === W70 gift-mealplan-group ===
+  startGift: internalProcedure
+    .input(
+      z.object({
+        tenantId: z.string().min(1),
+        waPhoneNumber: z.string().min(1),
+        goalText: z.string().min(1),
+        locale: z.string().optional(),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+      const { composeGiftBasket } = await import("../services/giftBuilder");
+      const { startGoalBasket } = await import("../services/goalBasket");
+      const startResult = await startGoalBasket(db, input);
+      if (!startResult.needsClarification && startResult.sessionId) {
+        const composed = await composeGiftBasket(db, startResult.sessionId, input.locale);
+        return { sessionId: startResult.sessionId, reply: composed.reply, totalCents: composed.totalCents, overBudget: composed.overBudget };
+      }
+      return { sessionId: startResult.sessionId, reply: startResult.reply, totalCents: 0, overBudget: false };
+    }),
+
+  composeGift: internalProcedure
+    .input(z.object({ sessionId: z.string().uuid(), locale: z.string().optional() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+      const { composeGiftBasket } = await import("../services/giftBuilder");
+      return composeGiftBasket(db, input.sessionId, input.locale);
+    }),
+
+  setGiftCardMessage: internalProcedure
+    .input(z.object({ sessionId: z.string().uuid(), messageText: z.string().min(1).max(1000) }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+      const { createGiftCard } = await import("../services/giftBuilder");
+      const [sess] = await db.select({ tenantId: goalBasketSessions.tenantId }).from(goalBasketSessions).where(eq(goalBasketSessions.id, input.sessionId)).limit(1);
+      if (!sess) throw new TRPCError({ code: "NOT_FOUND", message: "Session not found" });
+      const cardId = await createGiftCard(db, { tenantId: sess.tenantId, sessionId: input.sessionId, messageText: input.messageText });
+      return { cardId };
+    }),
+
+  startMealPlan: internalProcedure
+    .input(
+      z.object({
+        tenantId: z.string().min(1),
+        customerPhone: z.string().min(1),
+        goalText: z.string().min(1),
+        budgetCents: z.number().int().min(0).optional(),
+        dayOfWeek: z.number().int().min(0).max(6).optional(),
+        timeOfDay: z.string().optional(),
+        locale: z.string().optional(),
+      }),
+    )
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+      const { startMealPlan } = await import("../services/mealPlanSubscription");
+      return startMealPlan(db, input);
+    }),
+
+  cancelMealPlan: internalProcedure
+    .input(z.object({ planId: z.string().uuid(), locale: z.string().optional() }))
+    .mutation(async ({ input }) => {
+      const db = await getDb();
+      if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+      const { cancelMealPlan } = await import("../services/mealPlanSubscription");
+      return cancelMealPlan(db, input.planId, input.locale);
+    }),
+  // === END W70 gift-mealplan-group ===
+
   list: protectedProcedure
     .input(
       z.object({
