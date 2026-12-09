@@ -76,7 +76,9 @@ export const agentBankingRouter = router({
     .query(async ({ input, ctx }) => {
       const db = await requireDb();
       assertTenantAccess(ctx.user, input.tenantId);
-      const { floatSummary } = await import("../services/agentBanking");
-      return floatSummary(db, input.tenantId);
+      const { floatSummary, assertAgentBankingEnabled } = await import("../services/agentBanking");
+      // `enabled` lets the page explain up front that a platform admin has to switch agent banking on.
+      const enabled = await assertAgentBankingEnabled(db, input.tenantId).then(() => true, () => false);
+      return { ...(await floatSummary(db, input.tenantId)), enabled };
     }),
 });

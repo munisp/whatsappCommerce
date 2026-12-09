@@ -11,15 +11,52 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import QRCode from "qrcode";
 
 const fmt = (cents: number) => `NGN ${(cents / 100).toLocaleString("en-NG", { minimumFractionDigits: 2 })}`;
+const STATUS_LABEL: Record<string, string> = { awaiting: "Waiting for payment", charged: "Paid", expired: "Expired", failed: "Failed", cancelled: "Cancelled" };
+
+/** One payment session. While it waits, the payer's code and QR stay on screen (they used to flash in a toast). */
+function SessionRow({ s }: { s: any }) {
+  const waiting = s.status === "awaiting" && new Date(s.expiresAt).getTime() > Date.now();
+  const [qr, setQr] = useState<string | null>(null);
+  useEffect(() => {
+    if (!waiting || !s.qrPayload) { setQr(null); return; }
+    QRCode.toDataURL(s.qrPayload, { margin: 1, width: 132 }).then(setQr).catch(() => setQr(null));
+  }, [waiting, s.qrPayload]);
+  return (
+    <div className={`flex flex-wrap items-center gap-4 border-b pb-3 text-sm ${waiting ? "" : "text-muted-foreground"}`}>
+      {qr && <img src={qr} alt={`QR code to pay ${fmt(s.amountCents)}`} className="h-[132px] w-[132px] rounded border bg-white" />}
+      <div className="min-w-0 flex-1 space-y-1">
+        <p className="text-base font-semibold text-foreground">{fmt(s.amountCents)}</p>
+        {s.ussdCode && (
+          <p>
+            Payment code{" "}
+            <span className={`font-mono tracking-widest ${waiting ? "text-2xl font-bold text-foreground" : ""}`}>{s.ussdCode}</span>
+          </p>
+        )}
+        <p className="text-xs">
+          {s.reference}
+          {waiting && <> · expires {new Date(s.expiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</>}
+        </p>
+      </div>
+      {/* Past its expiry the session can no longer be paid, even before the expiry sweep marks it. */}
+      <Badge variant={s.status === "charged" ? "default" : "outline"}>
+        {s.status === "awaiting" && !waiting ? "Expired" : (STATUS_LABEL[s.status] ?? s.status)}
+      </Badge>
+    </div>
+  );
+}
 
 export default function PosTerminals() {
   const { data: myTenant } = trpc.tenantPortal.getMyTenant.useQuery();
   const tenantId = myTenant?.id ?? "";
   const { data: terminals, refetch: refetchTerminals } = trpc.posPayments.listTerminals.useQuery({ tenantId }, { enabled: !!tenantId });
-  const { data: sessions, refetch: refetchSessions } = trpc.posPayments.listSessions.useQuery({ tenantId, limit: 50 }, { enabled: !!tenantId });
+  const { data: sessions, refetch: refetchSessions } = trpc.posPayments.listSessions.useQuery(
+    { tenantId, limit: 50 },
+    { enabled: !!tenantId, refetchInterval: (q) => ((q.state.data as any[] | undefined)?.some((x) => x.status === "awaiting") ? 5000 : false) },
+  );
   const [terminalRef, setTerminalRef] = useState("");
   const [label, setLabel] = useState("");
   const [provider, setProvider] = useState<"paystack" | "flutterwave" | "softpos">("softpos");
@@ -34,7 +71,7 @@ export default function PosTerminals() {
   });
   const createSession = trpc.posPayments.createSession.useMutation({
     onSuccess: (s) => {
-      toast.success(`Session ${s.reference} — USSD code ${s.ussdCode}`);
+      toast.success(`Payment session created. Give the customer code ${s.ussdCode} or let them scan the QR below.`);
       refetchSessions();
     },
     onError: (e) => toast.error(e.message),
@@ -90,13 +127,7 @@ export default function PosTerminals() {
         <Card>
           <CardHeader><CardTitle>Recent sessions</CardTitle></CardHeader>
           <CardContent className="space-y-2">
-            {(sessions ?? []).map((s: any) => (
-              <div key={s.id} className="flex justify-between border-b pb-1 text-sm">
-                <span>{s.reference}</span>
-                <span>{fmt(s.amountCents)} · {s.channel}</span>
-                <Badge variant={s.status === "charged" ? "default" : "outline"}>{s.status}</Badge>
-              </div>
-            ))}
+            {(sessions ?? []).map((s: any) => <SessionRow key={s.id} s={s} />)}
             {(sessions ?? []).length === 0 && <p className="text-sm text-muted-foreground">No sessions yet.</p>}
           </CardContent>
         </Card>

@@ -44,6 +44,14 @@ export default function AgentBanking() {
     <DashboardLayout>
       <div className="space-y-4">
         <h1 className="text-2xl font-semibold">Agent Banking</h1>
+        {summary && summary.enabled === false && (
+          <Card className="border-amber-300 bg-amber-50 dark:bg-amber-950/30">
+            <CardContent className="py-4 text-sm">
+              Agent banking is not switched on for your shop yet. Cash-in and cash-out need approval: ask OAK support to
+              turn it on. You can still see your float below.
+            </CardContent>
+          </Card>
+        )}
         <Card>
           <CardHeader><CardTitle>Float {summary?.lowFloat && <Badge variant="destructive" className="ml-2">LOW FLOAT</Badge>}</CardTitle></CardHeader>
           <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -64,8 +72,8 @@ export default function AgentBanking() {
               <Label htmlFor="w59-cico-amt">Amount (NGN)</Label>
               <Input id="w59-cico-amt" value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" />
             </div>
-            <Button disabled={cashIn.isPending} onClick={() => submit("cash_in")}>Cash in</Button>
-            <Button variant="outline" disabled={cashOut.isPending} onClick={() => submit("cash_out")}>Cash out</Button>
+            <Button disabled={cashIn.isPending || summary?.enabled === false} onClick={() => submit("cash_in")}>Cash in</Button>
+            <Button variant="outline" disabled={cashOut.isPending || summary?.enabled === false} onClick={() => submit("cash_out")}>Cash out</Button>
           </CardContent>
         </Card>
         <Card>

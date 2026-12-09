@@ -155,7 +155,7 @@ export async function createSession(db: Db, input: {
 
   // QR payload string: a self-describing payment URI the softPOS SDK / payer
   // scanner resolves (amount in MAJOR units at the boundary).
-  const qrPayload = `expresspay://pos/pay?ref=${encodeURIComponent(reference)}&amt=${(input.amountCents / 100).toFixed(2)}&cur=NGN&t=${encodeURIComponent(input.tenantId)}`;
+  const qrPayload = posQrPayload(reference, input.amountCents, input.tenantId);
 
   // Terminal push (physical channel) — best-effort adapter; a push failure
   // never fails session creation (payer can still use the USSD code / QR).
@@ -362,9 +362,22 @@ export async function sweepExpiredSessions(db: Db, now = new Date()): Promise<{ 
   return { expired: res.length };
 }
 
+/** The payment URI a payer's scanner / the softPOS SDK resolves (amount in MAJOR units at the boundary). */
+export function posQrPayload(reference: string, amountCents: number, tenantId: string): string {
+  return `expresspay://pos/pay?ref=${encodeURIComponent(reference)}&amt=${(amountCents / 100).toFixed(2)}&cur=NGN&t=${encodeURIComponent(tenantId)}`;
+}
+
+/** The 6-digit short code is the middle part of the reference (POS-<code>-<rand>). */
+export function posUssdCode(reference: string): string | null {
+  const m = /^POS-(\d{6})-/.exec(reference);
+  return m ? m[1] : null;
+}
+
 export async function listSessions(db: Db, tenantId: string, limit = 50) {
-  return db.select().from(posPaymentSessions)
+  const rows = await db.select().from(posPaymentSessions)
     .where(eq(posPaymentSessions.tenantId, tenantId))
     .orderBy(desc(posPaymentSessions.createdAt))
     .limit(Math.min(200, Math.max(1, limit)));
+  // The page keeps showing what the payer needs (code + QR) for as long as the session waits.
+  return rows.map((r: typeof posPaymentSessions.$inferSelect) => ({ ...r, ussdCode: posUssdCode(r.reference), qrPayload: posQrPayload(r.reference, r.amountCents, r.tenantId) }));
 }

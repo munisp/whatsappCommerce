@@ -43,6 +43,7 @@ import {
   PiggyBank, Umbrella, Ticket, Repeat, Crown,
   // === W55 ui-b === (Landmark already imported above — deduped by W56 F3 gate fix)
   Receipt, ArrowRightLeft, FileSpreadsheet,
+  Banknote, TabletSmartphone,
   // === END W55 ui-b ===
   // === W55 ui-c ===
   CalendarClock, HandMetal, ArrowLeftRight,
@@ -216,6 +217,9 @@ export const TENANT_NAV_GROUPS: NavGroup[] = [
       { icon: FileText,        label: "Invoices",        path: "/invoices" },
       { icon: Smartphone,      label: "Mobile Money",    path: "/mobile-money" },
       { icon: Wallet,          label: "Wallet",          path: "/portal/wallet" },
+      // W59 banking-pos: both pages existed but had no menu entry (reachable only by URL)
+      { icon: Banknote,        label: "Agent Banking",   path: "/portal/agent-banking" },
+      { icon: TabletSmartphone, label: "POS Terminals",  path: "/portal/pos-terminals" },
       { icon: Landmark,        label: "Credit & Loans",  path: "/credit" },
       { icon: Calculator,      label: "Bookkeeping",     path: "/portal/bookkeeping" },
       // W55 ui-c
