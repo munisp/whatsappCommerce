@@ -134,6 +134,8 @@ struct ProduceRequest {
 struct ProduceResponse {
     ok: bool,
     error: Option<String>,
+}
+
 // ─── Offset persistence (PERF-SC-12) ─────────────────────────────────────────
 // Offsets were in-memory only — a restart re-consumed from 0 and replayed a
 // duplicate storm into /api/internal/events. Now offsets persist to

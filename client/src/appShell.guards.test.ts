@@ -71,6 +71,7 @@ describe("every routed page has the sidebar, unless it is deliberately public", 
   const PUBLIC = new Set([
     "/", "/track/:token", "/shop/:slug/*?", "/store-preview/:id/*?", "/settings/storefront/builder", "/evidence/:token", "/sla-extension/:token", "/discover", // public / token links
     "/driver", // standalone driver app (own auth, not a tenant dashboard user) — see server/routers/drivers.ts
+    "/deliver/:token", // per-order rider link (PIN + photo hand-over), opened by a rider with no OAK account
     "/portal/login", "/portal/magic-login", "/portal/sso-callback", // sign-in plumbing
     "/404",
   ]);

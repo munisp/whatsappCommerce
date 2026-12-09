@@ -74,12 +74,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the change check below diffs against the PR base, which needs their common ancestor.
+          fetch-depth: 0
 
       - name: Detect visual-inventory changes
         id: cv_changed
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin "${{ github.base_ref }}" --depth=1
+            git fetch origin "${{ github.base_ref }}"
             CHANGED=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
           else
             CHANGED=$(git diff --name-only HEAD~1 HEAD || echo "")

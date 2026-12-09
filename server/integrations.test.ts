@@ -427,6 +427,23 @@ describe("inbound webhook signature", () => {
   });
 });
 
+/**
+ * values() for the fake db: awaitable like a plain insert, and also supports the webhook-dedupe claim
+ * (insert(processed_webhook_events).values(..).onConflictDoNothing().returning(..)), which reports "claimed".
+ */
+function fakeValues(onRecord: (vals: any) => void) {
+  return (vals: any) => {
+    const isDedupeClaim = vals && "processedAt" in vals && !("system" in vals);
+    return {
+      then: (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) => {
+        if (!isDedupeClaim) onRecord(vals);
+        return Promise.resolve(undefined).then(resolve, reject);
+      },
+      onConflictDoNothing: () => ({ returning: async () => [{ id: vals?.id }] }),
+    };
+  };
+}
+
 function makeWebhookDb(config: unknown) {
   const recorded: any[] = [];
   const db: any = {
@@ -435,11 +452,7 @@ function makeWebhookDb(config: unknown) {
         where: () => ({ limit: async () => [{ settings: { integrations: { medusa: config } } }] }),
       }),
     }),
-    insert: () => ({
-      values: async (vals: any) => {
-        recorded.push(vals);
-      },
-    }),
+    insert: () => ({ values: fakeValues((vals) => recorded.push(vals)) }),
     update: () => ({ set: () => ({ where: () => ({ returning: async () => [] }) }) }),
   };
   return { db, recorded };

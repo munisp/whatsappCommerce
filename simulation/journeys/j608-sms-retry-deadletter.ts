@@ -15,7 +15,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { assert, type World, TENANT_ID, ADMIN_PHONE } from "../world";
-import { meta, outbound } from "../metaMock";
+// Aliased: an import named `meta` next to import.meta trips vite-node's SSR transform
+// ("Cannot split a chunk that has already been edited"), so simulation.test.ts failed to load.
+import { meta as metaMock, outbound } from "../metaMock";
 import type { Journey } from "../runner";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -58,7 +60,7 @@ export const journey: Journey = {
     const ids: string[] = [];
     try {
       // ── 1. Retriable failure → backoff ────────────────────────────────
-      meta.hostStatus.set("api.africastalking.com", 500);
+      metaMock.hostStatus.set("api.africastalking.com", 500);
       const a = await insertFailedSms(world, 0); ids.push(a);
       const s1 = await smsRetry.runSmsSendRetries(world.db);
       assert(s1.claimed >= 1 && s1.retried >= 1, `first sweep retried (got ${JSON.stringify(s1)})`);
@@ -67,7 +69,7 @@ export const journey: Journey = {
       assert(new Date(rowA.metadata.nextRetryAt).getTime() > Date.now(), "backoff pushed into the future");
 
       // ── 2. Provider recovers → resend ─────────────────────────────────
-      meta.hostStatus.delete("api.africastalking.com");
+      metaMock.hostStatus.delete("api.africastalking.com");
       await world.db.execute(
         `UPDATE channel_messages SET metadata = metadata || '{"nextRetryAt": "${new Date(Date.now() - 1000).toISOString()}"}'::jsonb WHERE id = '${a}'`,
       );
@@ -77,7 +79,7 @@ export const journey: Journey = {
       assert(rowA.metadata.status === "sent" && rowA.processed === true, "row recovered to sent");
 
       // ── 3. Attempt cap → dead + admin alert ───────────────────────────
-      meta.hostStatus.set("api.africastalking.com", 500);
+      metaMock.hostStatus.set("api.africastalking.com", 500);
       const b = await insertFailedSms(world, 3); ids.push(b);
       const before = outbound.ofType("text", ADMIN_PHONE).length;
       const s3 = await smsRetry.runSmsSendRetries(world.db);
@@ -96,7 +98,7 @@ export const journey: Journey = {
       const scheduler = await import("../../services/scheduler/scheduler.mjs");
       assert(scheduler.SCHEDULE.some((x: { path: string }) => x.path === "/api/scheduled/sms-retry"), "scheduler allowlist entry");
     } finally {
-      meta.hostStatus.delete("api.africastalking.com");
+      metaMock.hostStatus.delete("api.africastalking.com");
       for (const id of ids) await world.db.execute(`DELETE FROM channel_messages WHERE id = '${id}'`).catch(() => {});
       await world.db.execute(`UPDATE tenants SET settings = settings - 'sms' WHERE id = '${TENANT_ID}'`).catch(() => {});
     }

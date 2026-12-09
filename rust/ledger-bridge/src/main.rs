@@ -1817,6 +1817,8 @@ async fn shutdown_signal() {
         _ = terminate => {},
     }
     info!("shutdown signal received — draining and exiting");
+}
+
 // === W60 persistence ===
 /// The in-memory ledger (pending/balances DashMaps) is DEV/SIM ONLY: a restart
 /// loses all balances/reservations — money loss. It is permitted solely when

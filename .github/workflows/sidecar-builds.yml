@@ -37,6 +37,8 @@ jobs:
                    services/hermes-bridge services/event-gateway \
                    services/visual-inventory/go-orchestrator shared/go/otelx; do
             echo "=== $d ==="
+            # A module with no Go source yet (services/crm-adapter is go.mod only) makes `go vet ./...` fail.
+            if [ -z "$(find "$d" -name '*.go' -print -quit)" ]; then echo "no Go source yet, skipped"; continue; fi
             (cd "$d" && go build ./... && go vet ./...)
           done
 
@@ -48,7 +50,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: install cmake (rdkafka cmake-build)
-        run: sudo apt-get update && sudo apt-get install -y cmake build-essential
+        # libcurl headers: rdkafka-sys builds librdkafka from source and needs curl/curl.h.
+        run: sudo apt-get update && sudo apt-get install -y cmake build-essential libcurl4-openssl-dev
       - name: cargo check (all Rust sidecars)
         run: |
           set -e

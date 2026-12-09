@@ -11,7 +11,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { assert, type World, TENANT_ID } from "../world";
-import { meta } from "../metaMock";
+// Aliased: an import named `meta` next to import.meta trips vite-node's SSR transform
+// ("Cannot split a chunk that has already been edited"), so simulation.test.ts failed to load.
+import { meta as metaMock } from "../metaMock";
 import type { Journey } from "../runner";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -46,14 +48,14 @@ export const journey: Journey = {
                  '{"method":"sendMessage","body":{"text":"j607 retry"}}'::jsonb,
                  'failed', 1, now() - interval '1 minute')`,
       );
-      meta.hostStatus.set("api.telegram.org", 200);
+      metaMock.hostStatus.set("api.telegram.org", 200);
       const run = await world.runCron("/api/scheduled/telegram-send-retry");
       assert(run.status === 200, `cron route 200 (got ${run.status}: ${JSON.stringify(run.json)})`);
       assert((run.json?.run?.resent ?? 0) >= 1, `retrier resent via cron route (got ${JSON.stringify(run.json?.run)})`);
       const row = await world.db.execute(`SELECT status FROM telegram_outbox WHERE id = '${id}'`);
       assert(((row.rows ?? row)[0] as any).status === "sent", "outbox row recovered to sent");
     } finally {
-      meta.hostStatus.delete("api.telegram.org");
+      metaMock.hostStatus.delete("api.telegram.org");
       delete process.env.TELEGRAM_ENABLED;
       await world.db.execute(`DELETE FROM telegram_outbox WHERE chat_id = '${CHAT}'`).catch(() => {});
     }

@@ -96,6 +96,23 @@ describe("outbox → captureException", () => {
 
 // ── Inbound webhook ──────────────────────────────────────────────────────────
 
+/**
+ * values() for the fake db: awaitable like a plain insert, and also supports the webhook-dedupe claim
+ * (insert(processed_webhook_events).values(..).onConflictDoNothing().returning(..)), which reports "claimed".
+ */
+function fakeValues(onRecord: (vals: any) => void) {
+  return (vals: any) => {
+    const isDedupeClaim = vals && "processedAt" in vals && !("system" in vals);
+    return {
+      then: (resolve: (v: unknown) => unknown, reject?: (e: unknown) => unknown) => {
+        if (!isDedupeClaim) onRecord(vals);
+        return Promise.resolve(undefined).then(resolve, reject);
+      },
+      onConflictDoNothing: () => ({ returning: async () => [{ id: vals?.id }] }),
+    };
+  };
+}
+
 function makeWebhookDb(config: unknown) {
   const db: any = {
     select: () => ({
@@ -103,7 +120,7 @@ function makeWebhookDb(config: unknown) {
         where: () => ({ limit: async () => [{ settings: { integrations: { medusa: config } } }] }),
       }),
     }),
-    insert: () => ({ values: async () => {} }),
+    insert: () => ({ values: fakeValues(() => {}) }),
     update: () => ({ set: () => ({ where: () => ({ returning: async () => [] }) }) }),
   };
   return db;
