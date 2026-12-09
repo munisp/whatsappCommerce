@@ -48,7 +48,7 @@ beforeEach(() => {
 
 describe("the shared rule", () => {
   it("names each empty field in plain words, blanks count as empty", () => {
-    expect(missingScreeningFields(empty)).toEqual(["registered business name", "registration number", "country"]);
+    expect(missingScreeningFields(empty)).toEqual(["registered business name", "country"]); // registration number optional since 2026-12-08
     expect(missingScreeningFields({ ...complete, businessCountry: "  " })).toEqual(["country"]);
     expect(missingScreeningFields(complete)).toEqual([]);
     expect(listInWords(["a", "b", "c"])).toBe("a, b and c");
@@ -56,16 +56,22 @@ describe("the shared rule", () => {
 });
 
 describe("kyc.submit", () => {
-  it("refuses an application without business name, registration number and country — and says which", async () => {
+  it("refuses an application without business name and country — and says which", async () => {
     app = { ...empty };
     const err = await kycRouter.createCaller(MERCHANT).submit({ applicationId: "app-1" }).catch((e) => e);
     expect(err.code).toBe("PRECONDITION_FAILED");
-    expect(err.message).toBe("Add your registered business name, registration number and country and save your details before submitting.");
+    expect(err.message).toBe("Add your registered business name and country and save your details before submitting.");
     expect(updates).toHaveLength(0); // never reaches the review queue
   });
 
   it("submits a complete application", async () => {
     app = { ...complete };
+    await expect(kycRouter.createCaller(MERCHANT).submit({ applicationId: "app-1" })).resolves.toEqual({ ok: true });
+    expect(updates[0]).toMatchObject({ status: "pending" });
+  });
+
+  it("submits without a registration number (optional since 2026-12-08)", async () => {
+    app = { ...complete, businessRegistrationNumber: "" };
     await expect(kycRouter.createCaller(MERCHANT).submit({ applicationId: "app-1" })).resolves.toEqual({ ok: true });
     expect(updates[0]).toMatchObject({ status: "pending" });
   });
@@ -76,10 +82,18 @@ describe("kyc.review approve", () => {
     app = { ...empty, status: "pending", businessName: "Shop" };
     const err = await kycRouter.createCaller(ADMIN).review({ applicationId: "app-1", decision: "approved" }).catch((e) => e);
     expect(err.code).toBe("PRECONDITION_FAILED");
-    expect(err.message).toContain("has no registration number and country, so screening can't run");
+    expect(err.message).toContain("has no country, so screening can't run");
     expect(err.message).toContain('"Request resubmission"');
     expect(err.message).not.toContain("unavailable");
     expect(runKybChecks).not.toHaveBeenCalled();
     expect(updates).toHaveLength(0);
+  });
+
+  it("approves without a registration number: skips screening and says so in the notes", async () => {
+    app = { ...complete, businessRegistrationNumber: "", status: "pending" };
+    await kycRouter.createCaller(ADMIN).review({ applicationId: "app-1", decision: "approved" }).catch(() => undefined);
+    expect(runKybChecks).not.toHaveBeenCalled();
+    const decided = updates.find((u) => u.status === "approved");
+    expect(decided?.reviewNotes).toContain("[kyb-screen] skipped: no registration number given");
   });
 });

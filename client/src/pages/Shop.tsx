@@ -5,6 +5,8 @@
 import { useLocation, useRoute } from "wouter";
 import { LiveStore, TemplatePreview } from "@/storefront/StoreApp";
 
+
+
 export default function Shop() {
   const [location] = useLocation();
   const [, params] = useRoute("/shop/:slug/*?");

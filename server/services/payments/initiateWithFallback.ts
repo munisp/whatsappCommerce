@@ -33,14 +33,15 @@ import "./providers/custom";
  * unconfigured tenants) so existing tenants keep working unchanged.
  */
 function envDefaultChain(): TenantProviderEntry[] {
+  // Flutterwave first since the 2026-11-19 cutover; Paystack only as a fallback where its key is still set.
   const chain: TenantProviderEntry[] = [];
-  const paystack = getProviderAdapter("paystack");
-  if (paystack && ENV.paystackSecretKey) {
-    chain.push({ provider: paystack, creds: { secretKey: ENV.paystackSecretKey }, config: { priority: 0 } });
-  }
   const flutterwave = getProviderAdapter("flutterwave");
   if (flutterwave && ENV.flwSecretKey) {
-    chain.push({ provider: flutterwave, creds: { secretKey: ENV.flwSecretKey }, config: { priority: -1 } });
+    chain.push({ provider: flutterwave, creds: { secretKey: ENV.flwSecretKey }, config: { priority: 0 } });
+  }
+  const paystack = getProviderAdapter("paystack");
+  if (paystack && ENV.paystackSecretKey) {
+    chain.push({ provider: paystack, creds: { secretKey: ENV.paystackSecretKey }, config: { priority: -1 } });
   }
   return chain;
 }

@@ -198,6 +198,7 @@ export type NewTenantMembership = typeof tenantMemberships.$inferInsert;
 //   - jti = token jti            → that specific token is revoked (logout)
 //   - jti = 'user:' + userId     → revoke-all marker for that user (admin)
 // expiresAt mirrors the token's exp so stale rows can be garbage-collected.
+// W62 F11 WRITER: server/_core/sdk.ts revokeSessionJti/revokeAllSessionsForUser (drizzle, outside services/ scan — W61 audit false positive).
 export const sessionRevocations = pgTable("session_revocations", {
   jti: varchar("jti", { length: 64 }).primaryKey(),
   userId: varchar("userId", { length: 36 }),
@@ -268,6 +269,13 @@ export const products = pgTable("products", {
   // === END W46 privacy-consent ===
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+  // === W69 event-restock-voice ===
+  eventCategories: jsonb("event_categories").default([]),
+  // === END W69 event-restock-voice ===
+  // === W70 gift-mealplan-group ===
+  giftCategories: jsonb("gift_categories").default([]),
+  mealPlanCategories: jsonb("meal_plan_categories").default([]),
+  // === END W70 gift-mealplan-group ===
 }, (t) => [
   index("products_tenant_idx").on(t.tenantId),
   index("products_status_idx").on(t.status),
@@ -460,6 +468,7 @@ export const agentEvents = pgTable("agent_events", {
 ]);
 
 // ─── Webhook Events ───────────────────────────────────────────────────────────
+// W62 F11 DEPRECATED (W62 F11): no writer anywhere — superseded by processed_webhook_events (dedupe ledger), wa_webhook_events (WA DLQ) and raw_webhook_events (W61 PSP landing pad). Kept for additive-only schema; do not write new rows.
 export const webhookEvents = pgTable("webhook_events", {
   id: varchar("id", { length: 36 }).primaryKey(),
   tenantId: varchar("tenantId", { length: 36 }).notNull(),
@@ -476,6 +485,7 @@ export const webhookEvents = pgTable("webhook_events", {
 ]);
 
 // ─── Service Health ───────────────────────────────────────────────────────────
+// W62 F11 WRITER: server/db.ts recordServiceHealth() (db helper, outside services/ scan).
 export const serviceHealth = pgTable("service_health", {
   id: serial("id").primaryKey(),
   serviceName: varchar("serviceName", { length: 100 }).notNull(),
@@ -1569,6 +1579,8 @@ export const walletTxTypeEnum = pgEnum("wallet_tx_type", [
   "wholesale_trade",   // wholesale early-pay debit (buyer) / credit (supplier) legs
   // === W45 money-ledger (additive; never reorder the above) ===
   "fx_refund",         // compensating re-credit when an FX payout delivery aborts (PAY-16)
+  // === W59 banking-pos (additive; never reorder the above) ===
+  "agent_cico",        // agent banking cash-in/cash-out leg on the agent wallet
 ]);
 
 // ─── Escrow Config (platform-level) ──────────────────────────────────────────
@@ -1606,6 +1618,12 @@ export const escrowConfig = pgTable("escrow_config", {
   // each facility fee accrual diverted to provision_fund_ledger). 0 disables.
   provisionFundBps: integer("provision_fund_bps").default(250).notNull(),
   // === END W57 risk-shield ===
+  // === W59 banking-pos === agent cash-in/cash-out commission rate (bps of
+  // the CICO amount, integer cents split) and the agent float low-water mark
+  // (integer cents) that triggers the fail-open low-float WA alert.
+  agentCommissionBps: integer("agent_commission_bps").default(100).notNull(),
+  agentFloatAlertThresholdCents: integer("agent_float_alert_threshold_cents").default(1000000).notNull(),
+  // === END W59 banking-pos ===
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
@@ -1923,6 +1941,7 @@ export const disputeEvidenceTokens = pgTable("dispute_evidence_tokens", {
 export type DisputeEvidenceToken = typeof disputeEvidenceTokens.$inferSelect;
 
 // ─── Dispute Evidence Submissions ────────────────────────────────────────────
+// W62 F11 WRITER: server/routers/evidencePortal.ts.
 export const disputeEvidenceSubmissions = pgTable("dispute_evidence_submissions", {
   id: varchar("id", { length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID()),
   disputeId: varchar("dispute_id", { length: 36 }).notNull(),
@@ -2112,6 +2131,7 @@ export const b2bPurchaseOrders = pgTable("b2b_purchase_orders", {
 // ── Multi-Channel ─────────────────────────────────────────────────────────────
 export const channelEnum = pgEnum("channel", ["whatsapp", "ussd", "sms", "telegram", "instagram", "email"]);
 
+// W62 F11 EXTERNAL (W62 F11): no in-repo writer — reserved for the USSD gateway; /ussd endpoint is currently stateless. Kept (additive-only).
 export const ussdSessions = pgTable("ussd_sessions", {
   id: varchar("id", { length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID()),
   sessionId: varchar("sessionId", { length: 128 }).notNull().unique(),
@@ -2177,6 +2197,7 @@ export const marketplaceSellers = pgTable("marketplace_sellers", {
   index("marketplace_sellers_owner_phone_idx").on(t.ownerPhone),
 ]);
 
+// W62 F11 DEPRECATED (W62 F11): no writer/reader in platform code. Kept (additive-only).
 export const sellerProducts = pgTable("seller_products", {
   id: varchar("id", { length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID()),
   sellerId: varchar("sellerId", { length: 36 }).notNull(),
@@ -2241,6 +2262,7 @@ export const mobileMoneyTransactions = pgTable("mobile_money_transactions", {
   index("mobile_money_order_idx").on(t.orderId),
 ]);
 
+// W62 F11 EXTERNAL (W62 F11): no in-repo writer — reserved for an FX rate feed sidecar; read via raw SQL/views. Kept (additive-only).
 export const forexRates = pgTable("forex_rates", {
   id: varchar("id", { length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID()),
   baseCurrency: varchar("baseCurrency", { length: 3 }).notNull(),
@@ -2292,6 +2314,7 @@ export const appointments = pgTable("appointments", {
   index("appointments_customer_phone_idx").on(t.customerPhone),
 ]);
 
+// W62 F11 DEPRECATED (W62 F11): no writer. Digital-goods roadmap table; superseded by digital_pins/digital_product_purchases flows. Kept (additive-only).
 export const digitalProducts = pgTable("digital_products", {
   id: varchar("id", { length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID()),
   tenantId: varchar("tenantId", { length: 36 }).notNull(),
@@ -2353,6 +2376,7 @@ export const cohortSnapshots = pgTable("cohort_snapshots", {
   calculatedAt: timestamp("calculatedAt").defaultNow().notNull(),
 });
 
+// W62 F11 EXTERNAL (W62 F11): no in-repo writer — written by the ML stack offline scoring job; append-only. Kept (additive-only).
 export const ltvScores = pgTable("ltv_scores", {
   id: varchar("id", { length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID()),
   tenantId: varchar("tenantId", { length: 36 }).notNull(),
@@ -2433,6 +2457,7 @@ export const procurementBids = pgTable("procurement_bids", {
   updatedAt: timestamp("updatedAt").defaultNow().notNull(),
 });
 
+// W62 F11 DEPRECATED (W62 F11): no writer. GovProc roadmap table. Kept (additive-only).
 export const governmentContracts = pgTable("government_contracts", {
   id: varchar("id", { length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID()),
   tenantId: varchar("tenantId", { length: 36 }).notNull(),
@@ -2836,6 +2861,7 @@ export const hermesConfigs = pgTable("hermes_configs", {
 ]);
 export type HermesConfig = typeof hermesConfigs.$inferSelect;
 
+// W62 F11 EXTERNAL (W62 F11): read by server/routers/hermes.ts; rows intended from the Hermes bridge pipeline (currently dormant — see docs/event-topology.md). Kept (additive-only).
 export const hermesEventLog = pgTable("hermes_event_log", {
   id: varchar("id", { length: 36 }).primaryKey().$defaultFn(() => crypto.randomUUID()),
   tenantId: varchar("tenantId", { length: 36 }).notNull(),
@@ -3098,6 +3124,7 @@ export type FluvioEventLog = typeof fluvioEventLog.$inferSelect;
 export const tigerBeetleAccountTypeEnum = pgEnum("tigerbeetle_account_type", [
   "merchant", "escrow", "platform_fee", "float", "suspense",
 ]);
+// W62 F11 WRITER: rust/ledger-bridge sidecar (ledger account mapping; external raw SQL).
 export const tigerBeetleAccounts = pgTable("tigerbeetle_accounts", {
   id:             uuid("id").primaryKey().defaultRandom(),
   tbAccountId:    varchar("tb_account_id", { length: 64 }).notNull().unique(),
@@ -3378,6 +3405,70 @@ export const processedWebhookEvents = pgTable("processed_webhook_events", {
 ]);
 export type ProcessedWebhookEvent = typeof processedWebhookEvents.$inferSelect;
 export type NewProcessedWebhookEvent = typeof processedWebhookEvents.$inferInsert;
+
+// === W61 dataloss ===
+// Raw PSP webhook landing pad (migration 0181). The Paystack-family webhook
+// routes ack 200 immediately (W48 ack-first); this table persists the raw,
+// HMAC-verified payload BEFORE the ack so a crash between ack and the async
+// confirm chain is recoverable — the row carries everything needed to re-run
+// confirmProviderPayment. Rows are marked processed (guarded UPDATE) once the
+// confirm chain settles; unprocessed rows are swept/alerted on by
+// /api/scheduled/fluvio-event-sweep's sibling backlog check. Additive-only.
+export const rawWebhookEvents = pgTable("raw_webhook_events", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  provider: varchar("provider", { length: 32 }).notNull(),
+  eventType: varchar("event_type", { length: 64 }),
+  reference: varchar("reference", { length: 128 }),
+  payload: jsonb("payload").notNull(),
+  processed: boolean("processed").notNull().default(false),
+  processedAt: timestamp("processed_at"),
+  receivedAt: timestamp("received_at").notNull().defaultNow(),
+}, (t) => [
+  index("raw_webhook_events_provider_idx").on(t.provider),
+  index("raw_webhook_events_reference_idx").on(t.reference),
+  index("raw_webhook_events_processed_idx").on(t.processed),
+  index("raw_webhook_events_received_idx").on(t.receivedAt),
+]);
+export type RawWebhookEvent = typeof rawWebhookEvents.$inferSelect;
+export type NewRawWebhookEvent = typeof rawWebhookEvents.$inferInsert;
+// === END W61 dataloss ===
+
+// === W62 findings ===
+// email_outbox (F9, migration 0182): durable transactional-email outbox.
+// W61 audit MEDIUM #9: emails were fire-and-forget (sendEmail swallowed
+// failures and returned false) — the WA ban-circuit admin alert email was
+// the ONLY notification path for a banned sender number and could be lost
+// silently. Callers enqueue a row (unique idempotency_key, ON CONFLICT DO
+// NOTHING); an immediate best-effort send is attempted, and on failure the
+// row goes status='failed' with exponential backoff; /api/scheduled/
+// email-send-retry claims due rows claim-first and dead-letters after
+// WA_RETRY_MAX_ATTEMPTS with a tenant-admin alert. Additive-only.
+export const emailOutbox = pgTable("email_outbox", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenant_id", { length: 36 }),
+  /** Idempotency key: kind + recipient + logical occurrence. Unique. */
+  idempotencyKey: varchar("idempotency_key", { length: 191 }).notNull(),
+  kind: varchar("kind", { length: 48 }).notNull(),
+  toEmail: varchar("to_email", { length: 320 }).notNull(),
+  subject: varchar("subject", { length: 512 }).notNull(),
+  html: text("html").notNull(),
+  textBody: text("text_body"),
+  status: varchar("status", { length: 16 }).notNull().default("pending"),
+  attempts: integer("attempts").default(0).notNull(),
+  nextRetryAt: timestamp("next_retry_at"),
+  lastError: text("last_error"),
+  sentAt: timestamp("sent_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("email_outbox_idempotency_key_uniq").on(t.idempotencyKey),
+  index("email_outbox_retry_idx").on(t.nextRetryAt),
+  index("email_outbox_status_idx").on(t.status),
+  index("email_outbox_tenant_idx").on(t.tenantId),
+]);
+export type EmailOutbox = typeof emailOutbox.$inferSelect;
+export type NewEmailOutbox = typeof emailOutbox.$inferInsert;
+// === END W62 findings ===
 
 // ── Platform ops: usage metering counters ────────────────────────────────────
 // Monthly per-tenant usage counters (period = "yyyymm"). Upsert-incremented by
@@ -3704,6 +3795,7 @@ export type NewGoodsReceipt = typeof goodsReceipts.$inferInsert;
 // === END W45 orders-p0 ===
 
 // ─── w9: media assets (brand studio generated logos / kits) ─────────────────
+// W62 F11 WRITER: server/services/brandStudio/index.ts (insert x2).
 export const mediaAssets = pgTable("media_assets", {
   id:       uuid("id").primaryKey().defaultRandom(),
   tenantId: varchar("tenant_id", { length: 36 }).notNull(),
@@ -5261,6 +5353,7 @@ export const approvalRequests = pgTable("approval_requests", {
 export type ApprovalRequest = typeof approvalRequests.$inferSelect;
 export type NewApprovalRequest = typeof approvalRequests.$inferInsert;
 
+// W62 F11 WRITER: server/routers/approvals.ts.
 export const tenantApprovalPolicies = pgTable("tenant_approval_policies", {
   tenantId: varchar("tenant_id", { length: 36 }).primaryKey(),
   /** 0 = approvals disabled. */
@@ -5613,6 +5706,7 @@ export type NewTelemetryTenantAllowlistEntry = typeof telemetryTenantAllowlist.$
 // Latest honest health snapshot per telemetry component (otel-collector,
 // jaeger, prometheus, grafana, alertmanager, scraped infra targets).
 // tenant_id NULL = platform-scoped component (most are). Migration 0116.
+// W62 F11 EXTERNAL (W62 F11): no in-repo writer — reserved for the telemetry/control-plane status feed. Kept (additive-only).
 export const telemetryComponentStatus = pgTable("telemetry_component_status", {
   id:        serial("id").primaryKey(),
   tenantId:  varchar("tenant_id", { length: 36 }),
@@ -5715,6 +5809,7 @@ export type NewPaymentMismatchQuarantine = typeof paymentMismatchQuarantine.$inf
 // the merchant, the platform must not silently double-spend — a clawback
 // debit record is created against the merchant in the SAME transaction as
 // the refund decision so recovery is explicit and auditable.
+// W62 F11 WRITER: server/services/payments/disputes.ts + server/routers/orderCrud.ts.
 export const merchantClawbacks = pgTable("merchant_clawbacks", {
   id: uuid("id").primaryKey().defaultRandom(),
   tenantId: varchar("tenant_id", { length: 36 }).notNull(),
@@ -5880,6 +5975,7 @@ export type NewCustomerPaymentToken = typeof customerPaymentTokens.$inferInsert;
 // (balance_cents >= amount) in customerWallet.ts, so a concurrent race can
 // never push it below zero. currency is NGN-only this wave (honest doctrine:
 // no multi-currency ledger).
+// W62 F11 WRITER: server/services/customerWallet.ts via raw sql`` (INSERT/UPDATE customer_wallets) — raw SQL not attributed by the W61 scan.
 export const customerWallets = pgTable("customer_wallets", {
   id: uuid("id").primaryKey().defaultRandom(),
   tenantId: varchar("tenant_id", { length: 36 }).notNull(),
@@ -7531,3 +7627,601 @@ export const tenantFeatureOverrides = pgTable("tenant_feature_overrides", {
   index("tenant_feature_override_key_idx").on(t.featureKey),
 ]);
 export type TenantFeatureOverride = typeof tenantFeatureOverrides.$inferSelect;
+// === W59 banking-pos ===
+// Merchant payout accounts (Feature 1): verified multi-account withdrawal
+// destinations per merchant wallet. accountName is populated by fail-closed
+// NIBSS name enquiry BEFORE insert; unique(walletId, provider, accountNumber)
+// makes re-add idempotent; a row-locked single-primary invariant is enforced
+// by services/payoutAccounts.ts setPrimary.
+export const merchantPayoutAccounts = pgTable("merchant_payout_accounts", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenantId", { length: 36 }).notNull(),
+  walletId: varchar("walletId", { length: 36 }).notNull(),
+  bankCode: varchar("bankCode", { length: 10 }).notNull(),
+  accountNumber: varchar("accountNumber", { length: 20 }).notNull(),
+  accountName: varchar("accountName", { length: 255 }).notNull(),
+  provider: varchar("provider", { length: 16 }).notNull(), // 'paystack' | 'flutterwave'
+  label: varchar("label", { length: 64 }),
+  isPrimary: boolean("isPrimary").default(false).notNull(),
+  verifiedAt: timestamp("verifiedAt").notNull().defaultNow(),
+  status: varchar("status", { length: 16 }).default("active").notNull(), // 'active' | 'disabled'
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("merchant_payout_accounts_wallet_provider_account_uniq").on(t.walletId, t.provider, t.accountNumber),
+  index("merchant_payout_accounts_tenant_idx").on(t.tenantId, t.status),
+  index("merchant_payout_accounts_wallet_idx").on(t.walletId, t.isPrimary),
+]);
+export type MerchantPayoutAccountRow = typeof merchantPayoutAccounts.$inferSelect;
+export type NewMerchantPayoutAccountRow = typeof merchantPayoutAccounts.$inferInsert;
+
+// Agent banking cash-in/cash-out ledger (Feature 2): one row per CICO
+// transaction; integer cents only; reference is the unique idempotency key
+// (`cico:<kind>:<agentTenantId>:<clientRef>`). Exact split documented in
+// services/agentBanking.ts: amountCents = net customer movement, feeCents
+// charged on top, commissionCents = floor(amountCents * bps / 10000).
+export const agentCicoTransactions = pgTable("agent_cico_transactions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  agentTenantId: varchar("agentTenantId", { length: 36 }).notNull(),
+  customerPhone: varchar("customerPhone", { length: 32 }).notNull(),
+  kind: varchar("kind", { length: 16 }).notNull(), // 'cash_in' | 'cash_out'
+  amountCents: integer("amountCents").notNull(),
+  feeCents: integer("feeCents").default(0).notNull(),
+  commissionCents: integer("commissionCents").default(0).notNull(),
+  status: varchar("status", { length: 16 }).default("pending").notNull(), // 'pending' | 'completed' | 'failed'
+  reference: varchar("reference", { length: 64 }).notNull(),
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("agent_cico_transactions_ref_uniq").on(t.reference),
+  index("agent_cico_transactions_agent_idx").on(t.agentTenantId, t.createdAt),
+]);
+export type AgentCicoTransactionRow = typeof agentCicoTransactions.$inferSelect;
+export type NewAgentCicoTransactionRow = typeof agentCicoTransactions.$inferInsert;
+
+// Merchant POS terminal registry (Feature 3): provider terminals (physical,
+// softpos, ussd_ref channel) registered per tenant; terminalRef unique per
+// (tenantId, provider) for idempotent re-registration.
+export const merchantPosTerminals = pgTable("merchant_pos_terminals", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenantId", { length: 36 }).notNull(),
+  provider: varchar("provider", { length: 16 }).notNull(), // 'paystack' | 'flutterwave' | 'softpos'
+  terminalRef: varchar("terminalRef", { length: 64 }).notNull(),
+  label: varchar("label", { length: 64 }),
+  storeLocation: varchar("storeLocation", { length: 255 }),
+  status: varchar("status", { length: 16 }).default("active").notNull(), // 'active' | 'disabled'
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("merchant_pos_terminals_ref_uniq").on(t.tenantId, t.provider, t.terminalRef),
+  index("merchant_pos_terminals_tenant_idx").on(t.tenantId, t.status),
+]);
+export type MerchantPosTerminalRow = typeof merchantPosTerminals.$inferSelect;
+export type NewMerchantPosTerminalRow = typeof merchantPosTerminals.$inferInsert;
+
+// POS payment sessions (Feature 3): short-lived charge intents surfaced as a
+// USSD short code + QR payload and pushed to a terminal; settled claim-first
+// by the provider webhook on the unique reference; expiry sweep releases
+// awaiting sessions. No PAN ever touches the platform (softPOS SDK does NFC).
+export const posPaymentSessions = pgTable("pos_payment_sessions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenantId", { length: 36 }).notNull(),
+  orderId: varchar("orderId", { length: 36 }),
+  amountCents: integer("amountCents").notNull(),
+  reference: varchar("reference", { length: 64 }).notNull(),
+  status: varchar("status", { length: 16 }).default("awaiting").notNull(), // 'awaiting' | 'charged' | 'failed' | 'expired'
+  channel: varchar("channel", { length: 16 }).notNull(), // 'physical' | 'softpos' | 'ussd_ref'
+  terminalId: uuid("terminalId"),
+  expiresAt: timestamp("expiresAt").notNull(),
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("pos_payment_sessions_ref_uniq").on(t.reference),
+  index("pos_payment_sessions_tenant_idx").on(t.tenantId, t.createdAt),
+  index("pos_payment_sessions_expiry_idx").on(t.status, t.expiresAt),
+]);
+export type PosPaymentSessionRow = typeof posPaymentSessions.$inferSelect;
+export type NewPosPaymentSessionRow = typeof posPaymentSessions.$inferInsert;
+// === END W59 banking-pos ===
+
+// === W60 persistence ===
+// Pending two-step CICO intents (W60-A CRITICAL #1): durable replacement for
+// the bankingChat pendingCico Map. Exactly-once atomic claim via
+// DELETE ... WHERE key AND "expiresAt" > now() RETURNING * (restart- and
+// multi-instance-safe); insert is idempotent (ON CONFLICT DO NOTHING).
+export const pendingCicoIntents = pgTable("pending_cico_intents", {
+  key: text("key").primaryKey(),
+  tenantId: varchar("tenantId", { length: 36 }).notNull(),
+  agentIdentity: varchar("agentIdentity", { length: 64 }),
+  kind: varchar("kind", { length: 16 }).notNull(), // 'cash_in' | 'cash_out'
+  phone: varchar("phone", { length: 32 }).notNull(),
+  amountCents: integer("amountCents").notNull(),
+  payload: jsonb("payload"),
+  expiresAt: timestamp("expiresAt").notNull(),
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+}, (t) => [
+  index("pending_cico_intents_expiry_idx").on(t.expiresAt),
+]);
+export type PendingCicoIntentRow = typeof pendingCicoIntents.$inferSelect;
+export type NewPendingCicoIntentRow = typeof pendingCicoIntents.$inferInsert;
+
+// Medusa promo outbox (W60-A CRITICAL #2): durable retry queue for Medusa
+// promo upsert/delete pushes (was the medusaPromoSync pendingQueue array).
+// Swept by /api/scheduled/medusa-promo-outbox with bounded retry/backoff;
+// dedupe key (tenantId, promoCode, op) — latest write wins via upsert.
+export const medusaPromoOutbox = pgTable("medusa_promo_outbox", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenantId", { length: 36 }).notNull(),
+  promoCode: varchar("promoCode", { length: 64 }).notNull(),
+  op: varchar("op", { length: 16 }).notNull(), // 'upsert' | 'delete'
+  payload: jsonb("payload").notNull(), // Promo & PromoMedusaFields snapshot
+  status: varchar("status", { length: 16 }).default("pending").notNull(), // 'pending' | 'sent' | 'failed'
+  attempts: integer("attempts").default(0).notNull(),
+  lastError: text("lastError"),
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt").notNull().defaultNow(),
+}, (t) => [
+  uniqueIndex("medusa_promo_outbox_dedupe_uniq").on(t.tenantId, t.promoCode, t.op),
+  index("medusa_promo_outbox_status_idx").on(t.status, t.updatedAt),
+]);
+export type MedusaPromoOutboxRow = typeof medusaPromoOutbox.$inferSelect;
+export type NewMedusaPromoOutboxRow = typeof medusaPromoOutbox.$inferInsert;
+// === END W60 persistence ===
+
+// === W64 intelligence ===
+// R1 recsys: nightly-refreshed co-purchase pairs derived from order_items
+// co-occurrence (services/recsService.ts). One row per (tenant, product,
+// pair); upserted by the refresh sweep. Additive-only.
+export const copurchasePairs = pgTable("copurchase_pairs", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  productId: varchar("product_id", { length: 36 }).notNull(),
+  pairProductId: varchar("pair_product_id", { length: 36 }).notNull(),
+  /** Number of distinct orders containing BOTH products. */
+  coCount: integer("co_count").notNull().default(0),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("copurchase_pairs_uniq").on(t.tenantId, t.productId, t.pairProductId),
+  index("copurchase_pairs_product_idx").on(t.tenantId, t.productId),
+]);
+export type CopurchasePair = typeof copurchasePairs.$inferSelect;
+export type NewCopurchasePair = typeof copurchasePairs.$inferInsert;
+
+// R5 clickstream: lightweight UI event capture (page/action/dwell) from the
+// shared beacon hook (client + ui/* apps). Fire-and-forget, fail-open;
+// telemetry only — NEVER money-path.
+export const uiEvents = pgTable("ui_events", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenant_id", { length: 36 }),
+  userId: varchar("user_id", { length: 64 }),
+  sessionId: varchar("session_id", { length: 64 }),
+  app: varchar("app", { length: 32 }),
+  page: varchar("page", { length: 255 }).notNull(),
+  action: varchar("action", { length: 64 }).notNull(),
+  dwellMs: integer("dwell_ms"),
+  metadata: jsonb("metadata"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (t) => [
+  index("ui_events_tenant_created_idx").on(t.tenantId, t.createdAt),
+  index("ui_events_page_idx").on(t.page),
+]);
+export type UiEvent = typeof uiEvents.$inferSelect;
+export type NewUiEvent = typeof uiEvents.$inferInsert;
+
+// R5 search logging: every search query (chat + web) with a zero-result
+// flag; feeds the admin friction dashboard + catalog-gap signals.
+export const searchQueries = pgTable("search_queries", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenant_id", { length: 36 }),
+  userId: varchar("user_id", { length: 64 }),
+  channel: varchar("channel", { length: 16 }),
+  query: varchar("query", { length: 512 }).notNull(),
+  resultsCount: integer("results_count"),
+  zeroResult: boolean("zero_result").notNull().default(false),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (t) => [
+  index("search_queries_tenant_created_idx").on(t.tenantId, t.createdAt),
+  index("search_queries_zero_idx").on(t.zeroResult),
+]);
+export type SearchQuery = typeof searchQueries.$inferSelect;
+export type NewSearchQuery = typeof searchQueries.$inferInsert;
+
+// R9 proactive push ops: durable per-(tenant,type,subject,day) idempotency
+// record so a sweep re-run never double-nudges. Claim-first INSERT .. ON
+// CONFLICT DO NOTHING (services/proactive.ts).
+export const proactiveNudges = pgTable("proactive_nudges", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  nudgeType: varchar("nudge_type", { length: 32 }).notNull(),
+  subjectId: varchar("subject_id", { length: 128 }).notNull(),
+  /** UTC day bucket YYYY-MM-DD — at most one nudge per day+type+subject. */
+  day: varchar("day", { length: 10 }).notNull(),
+  channel: varchar("channel", { length: 16 }),
+  status: varchar("status", { length: 16 }).notNull().default("sent"),
+  detail: jsonb("detail"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("proactive_nudges_idem_uniq").on(t.tenantId, t.nudgeType, t.subjectId, t.day),
+  index("proactive_nudges_tenant_idx").on(t.tenantId),
+]);
+export type ProactiveNudge = typeof proactiveNudges.$inferSelect;
+export type NewProactiveNudge = typeof proactiveNudges.$inferInsert;
+// === END W64 intelligence ===
+
+
+// === W66 learning ===
+// R8 intent-miss loop: low-confidence / unmatched NLP messages land here for
+// admin review; approved corrections are appended to the in-repo few-shot
+// examples file consumed by nlp prompts (activeLearning → Label Studio
+// pattern, kept in-repo).
+export const intentMisses = pgTable("intent_misses", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  sessionId: varchar("session_id", { length: 64 }),
+  channel: varchar("channel", { length: 16 }),
+  message: text("message").notNull(),
+  /** Intent the classifier returned ("unknown" on fallback). */
+  detectedIntent: varchar("detected_intent", { length: 64 }),
+  confidence: real("confidence"),
+  language: varchar("language", { length: 16 }),
+  /** pending | approved | rejected — review workflow status. */
+  status: varchar("status", { length: 16 }).notNull().default("pending"),
+  /** Reviewer correction: the intent this message SHOULD have matched. */
+  correctedIntent: varchar("corrected_intent", { length: 64 }),
+  reviewerNotes: text("reviewer_notes"),
+  reviewedBy: varchar("reviewed_by", { length: 128 }),
+  reviewedAt: timestamp("reviewed_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("intent_misses_tenant_status_idx").on(t.tenantId, t.status),
+  index("intent_misses_created_idx").on(t.createdAt),
+]);
+export type IntentMiss = typeof intentMisses.$inferSelect;
+export type NewIntentMiss = typeof intentMisses.$inferInsert;
+
+// R8 dispute outcomes → risk features: one additive feature row per resolved
+// dispute, consumed by creditScoring / antiGaming as an extra signal.
+export const disputeOutcomeFeatures = pgTable("dispute_outcome_features", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  disputeId: varchar("dispute_id", { length: 64 }).notNull(),
+  orderId: varchar("order_id", { length: 64 }),
+  escrowTxId: varchar("escrow_tx_id", { length: 64 }),
+  raisedBy: varchar("raised_by", { length: 16 }),
+  reason: varchar("reason", { length: 64 }),
+  resolution: varchar("resolution", { length: 40 }),
+  /** resolved_merchant | resolved_buyer */
+  outcome: varchar("outcome", { length: 24 }),
+  /** Integer cents (fail-closed money discipline). */
+  escrowAmountCents: bigint("escrow_amount_cents", { mode: "number" }),
+  refundAmountCents: bigint("refund_amount_cents", { mode: "number" }),
+  /** Whole days from raise to resolution. */
+  daysToResolve: integer("days_to_resolve"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("dispute_outcome_features_dispute_uniq").on(t.disputeId),
+  index("dispute_outcome_features_tenant_idx").on(t.tenantId),
+]);
+export type DisputeOutcomeFeature = typeof disputeOutcomeFeatures.$inferSelect;
+export type NewDisputeOutcomeFeature = typeof disputeOutcomeFeatures.$inferInsert;
+
+// R8 lakehouse broadening: per-table incremental export watermark (max
+// updated_at exported) so scheduled exports are incremental + idempotent.
+export const lakehouseExportWatermarks = pgTable("lakehouse_export_watermarks", {
+  tableName: varchar("table_name", { length: 64 }).primaryKey(),
+  watermark: timestamp("watermark").notNull(),
+  rowsExported: integer("rows_exported").notNull().default(0),
+  lastRunAt: timestamp("last_run_at").defaultNow().notNull(),
+});
+export type LakehouseExportWatermark = typeof lakehouseExportWatermarks.$inferSelect;
+
+// === W68 goal-basket ===
+export const goalBasketSessions = pgTable("goal_basket_sessions", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  waPhoneNumber: varchar("wa_phone_number", { length: 64 }).notNull(),
+  state: varchar("state", { length: 32 }).notNull().default("draft"),
+  goalText: text("goal_text").notNull(),
+  parsedGoal: jsonb("parsed_goal").notNull().default({}),
+  needs: jsonb("needs").notNull().default([]),
+  matchedItems: jsonb("matched_items").notNull().default([]),
+  unmatchedItems: jsonb("unmatched_items").notNull().default([]),
+  addons: jsonb("addons").notNull().default([]),
+  services: jsonb("services").notNull().default({ chef: false, shopper: false, delivery: false }),
+  confirmToken: varchar("confirm_token", { length: 64 }),
+  tokenExpiresAt: timestamp("token_expires_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("goal_basket_sessions_tenant_phone_idx").on(t.tenantId, t.waPhoneNumber),
+  index("goal_basket_sessions_state_idx").on(t.state),
+  index("goal_basket_sessions_token_idx").on(t.confirmToken),
+  uniqueIndex("goal_basket_sessions_token_uq").on(t.confirmToken),
+]);
+export type GoalBasketSession = typeof goalBasketSessions.$inferSelect;
+export type NewGoalBasketSession = typeof goalBasketSessions.$inferInsert;
+// === END W68 goal-basket ===
+
+// === W69 event-restock-voice ===
+export const eventServiceListings = pgTable("event_service_listings", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  providerTenantId: varchar("provider_tenant_id", { length: 36 }).notNull(),
+  serviceType: varchar("service_type", { length: 32 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  basePriceCents: bigint("base_price_cents", { mode: "number" }).notNull().default(0),
+  perGuestPriceCents: bigint("per_guest_price_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  locationCoverage: jsonb("location_coverage").default([]).notNull(),
+  minGuests: integer("min_guests"),
+  maxGuests: integer("max_guests"),
+  leadTimeHours: integer("lead_time_hours").notNull().default(48),
+  status: varchar("status", { length: 20 }).notNull().default("active"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("event_service_listings_tenant_idx").on(t.tenantId),
+  index("event_service_listings_provider_idx").on(t.providerTenantId),
+  index("event_service_listings_type_status_idx").on(t.serviceType, t.status),
+]);
+export type EventServiceListing = typeof eventServiceListings.$inferSelect;
+export type NewEventServiceListing = typeof eventServiceListings.$inferInsert;
+
+export const eventServiceBookings = pgTable("event_service_bookings", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  sessionId: uuid("session_id").notNull().references(() => goalBasketSessions.id),
+  listingId: uuid("listing_id").notNull().references(() => eventServiceListings.id),
+  providerTenantId: varchar("provider_tenant_id", { length: 36 }).notNull(),
+  eventDate: timestamp("event_date").notNull(),
+  guestCount: integer("guest_count").notNull(),
+  location: varchar("location", { length: 255 }).notNull(),
+  totalPriceCents: bigint("total_price_cents", { mode: "number" }).notNull(),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  status: varchar("status", { length: 20 }).notNull().default("pending_confirmation"),
+  deliverySlotId: uuid("delivery_slot_id"),
+  metadata: jsonb("metadata").default({}),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("event_service_bookings_session_idx").on(t.sessionId),
+  index("event_service_bookings_provider_idx").on(t.providerTenantId, t.status),
+]);
+export type EventServiceBooking = typeof eventServiceBookings.$inferSelect;
+export type NewEventServiceBooking = typeof eventServiceBookings.$inferInsert;
+// === END W69 event-restock-voice ===
+
+// === END W66 learning ===
+
+// === W70 gift-mealplan-group ===
+
+export const giftWrappingRequests = pgTable("gift_wrapping_requests", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  sessionId: uuid("session_id").notNull().references(() => goalBasketSessions.id),
+  orderId: varchar("order_id", { length: 36 }),
+  wrapStyle: varchar("wrap_style", { length: 64 }).notNull().default("standard"),
+  wrapFeeCents: bigint("wrap_fee_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  status: varchar("status", { length: 20 }).notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("gift_wrapping_requests_session_idx").on(t.sessionId),
+  index("gift_wrapping_requests_tenant_idx").on(t.tenantId),
+]);
+export type GiftWrappingRequest = typeof giftWrappingRequests.$inferSelect;
+export type NewGiftWrappingRequest = typeof giftWrappingRequests.$inferInsert;
+
+export const giftBuilderCards = pgTable("gift_builder_cards", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  sessionId: uuid("session_id").notNull().references(() => goalBasketSessions.id),
+  orderId: varchar("order_id", { length: 36 }),
+  recipientPhone: varchar("recipient_phone", { length: 64 }),
+  messageText: text("message_text").notNull(),
+  deliveryMethod: varchar("delivery_method", { length: 20 }).notNull().default("whatsapp"),
+  status: varchar("status", { length: 20 }).notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("gift_builder_cards_session_idx").on(t.sessionId),
+  index("gift_builder_cards_tenant_idx").on(t.tenantId),
+]);
+export type GiftBuilderCard = typeof giftBuilderCards.$inferSelect;
+export type NewGiftBuilderCard = typeof giftBuilderCards.$inferInsert;
+
+export const mealPlanSessions = pgTable("meal_plan_sessions", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  customerPhone: varchar("customer_phone", { length: 64 }).notNull(),
+  goalBasketSessionId: uuid("goal_basket_session_id").references(() => goalBasketSessions.id),
+  state: varchar("state", { length: 32 }).notNull().default("draft"),
+  planName: varchar("plan_name", { length: 255 }).notNull(),
+  frequency: varchar("frequency", { length: 20 }).notNull().default("weekly"),
+  budgetCents: bigint("budget_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  dayOfWeek: integer("day_of_week").notNull().default(1),
+  timeOfDay: varchar("time_of_day", { length: 10 }).notNull().default("09:00"),
+  nextRunAt: timestamp("next_run_at"),
+  lastRunAt: timestamp("last_run_at"),
+  matchedItems: jsonb("matched_items").notNull().default([]),
+  mandateId: uuid("mandate_id").references(() => paymentMandates.id),
+  totalRuns: integer("total_runs").notNull().default(0),
+  cancelledAt: timestamp("cancelled_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("meal_plan_sessions_tenant_phone_idx").on(t.tenantId, t.customerPhone),
+  index("meal_plan_sessions_state_idx").on(t.state),
+  index("meal_plan_sessions_next_run_idx").on(t.nextRunAt),
+]);
+export type MealPlanSession = typeof mealPlanSessions.$inferSelect;
+export type NewMealPlanSession = typeof mealPlanSessions.$inferInsert;
+
+export const groupBaskets = pgTable("group_baskets", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  adminPhone: varchar("admin_phone", { length: 64 }).notNull(),
+  groupName: varchar("group_name", { length: 255 }).notNull(),
+  goalBasketSessionId: uuid("goal_basket_session_id").references(() => goalBasketSessions.id),
+  status: varchar("status", { length: 20 }).notNull().default("collecting"),
+  splitType: varchar("split_type", { length: 20 }).notNull().default("equal"),
+  deadlineAt: timestamp("deadline_at"),
+  totalCents: bigint("total_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("group_baskets_tenant_admin_idx").on(t.tenantId, t.adminPhone),
+  index("group_baskets_status_idx").on(t.status),
+]);
+export type GroupBasket = typeof groupBaskets.$inferSelect;
+export type NewGroupBasket = typeof groupBaskets.$inferInsert;
+
+export const groupBasketMembers = pgTable("group_basket_members", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  groupBasketId: uuid("group_basket_id").notNull().references(() => groupBaskets.id),
+  memberPhone: varchar("member_phone", { length: 64 }).notNull(),
+  shareCents: bigint("share_cents", { mode: "number" }).notNull().default(0),
+  paidCents: bigint("paid_cents", { mode: "number" }).notNull().default(0),
+  status: varchar("status", { length: 20 }).notNull().default("invited"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("group_basket_members_basket_idx").on(t.groupBasketId),
+  unique("group_basket_members_basket_phone_uniq").on(t.groupBasketId, t.memberPhone),
+]);
+export type GroupBasketMember = typeof groupBasketMembers.$inferSelect;
+export type NewGroupBasketMember = typeof groupBasketMembers.$inferInsert;
+
+export const groupBasketEscrow = pgTable("group_basket_escrow", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  groupBasketId: uuid("group_basket_id").notNull().references(() => groupBaskets.id),
+  escrowTransactionId: varchar("escrow_transaction_id", { length: 36 }).notNull().references(() => escrowTransactions.id),
+  memberPhone: varchar("member_phone", { length: 64 }).notNull(),
+  amountCents: bigint("amount_cents", { mode: "number" }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (t) => [
+  index("group_basket_escrow_basket_idx").on(t.groupBasketId),
+]);
+export type GroupBasketEscrow = typeof groupBasketEscrow.$inferSelect;
+export type NewGroupBasketEscrow = typeof groupBasketEscrow.$inferInsert;
+
+// === END W70 gift-mealplan-group ===
+
+// === W71 budget-lock ===
+export const buyerBudgetLocks = pgTable("buyer_budget_locks", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  customerPhone: varchar("customer_phone", { length: 64 }).notNull(),
+  budgetCents: bigint("budget_cents", { mode: "number" }).notNull(),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  categoryScope: jsonb("category_scope").default(["groceries","beverages","household"]).notNull(),
+  period: varchar("period", { length: 20 }).notNull().default("monthly"),
+  warningThreshold: integer("warning_threshold").notNull().default(80),
+  status: varchar("status", { length: 20 }).notNull().default("active"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("buyer_budget_locks_tenant_phone_period_idx").on(t.tenantId, t.customerPhone, t.period),
+  index("buyer_budget_locks_tenant_phone_idx").on(t.tenantId, t.customerPhone),
+]);
+export type BuyerBudgetLock = typeof buyerBudgetLocks.$inferSelect;
+export type NewBuyerBudgetLock = typeof buyerBudgetLocks.$inferInsert;
+
+export const buyerBudgetSpend = pgTable("buyer_budget_spend", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  customerPhone: varchar("customer_phone", { length: 64 }).notNull(),
+  periodStart: date("period_start").notNull(),
+  periodEnd: date("period_end").notNull(),
+  spentCents: bigint("spent_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("buyer_budget_spend_tenant_phone_period_idx").on(t.tenantId, t.customerPhone, t.periodStart),
+  index("buyer_budget_spend_tenant_phone_period_idx2").on(t.tenantId, t.customerPhone, t.periodStart),
+]);
+export type BuyerBudgetSpend = typeof buyerBudgetSpend.$inferSelect;
+export type NewBuyerBudgetSpend = typeof buyerBudgetSpend.$inferInsert;
+// === END W71 budget-lock ===
+
+// === W71 merchant-goal-mode ===
+export const promoCampaigns = pgTable("promo_campaigns", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  merchantId: varchar("merchant_id", { length: 36 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  productId: varchar("product_id", { length: 36 }).notNull(),
+  targetUnits: integer("target_units").notNull(),
+  remainingUnits: integer("remaining_units").notNull(),
+  discountBps: integer("discount_bps").notNull().default(0),
+  bundleProductId: varchar("bundle_product_id", { length: 36 }),
+  bundleDiscountBps: integer("bundle_discount_bps").default(0),
+  deadlineAt: timestamp("deadline_at"),
+  status: varchar("status", { length: 20 }).notNull().default("draft"),
+  nudgeMessageTemplate: text("nudge_message_template"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("promo_campaigns_merchant_idx").on(t.merchantId, t.status),
+  index("promo_campaigns_product_idx").on(t.productId, t.status),
+]);
+export type PromoCampaign = typeof promoCampaigns.$inferSelect;
+export type NewPromoCampaign = typeof promoCampaigns.$inferInsert;
+
+export const promoCampaignTargets = pgTable("promo_campaign_targets", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  campaignId: uuid("campaign_id").notNull().references(() => promoCampaigns.id),
+  customerPhone: varchar("customer_phone", { length: 64 }).notNull(),
+  nudgeSentAt: timestamp("nudge_sent_at"),
+  orderPlacedAt: timestamp("order_placed_at"),
+  unitsBought: integer("units_bought").default(0),
+}, (t) => [
+  uniqueIndex("promo_targets_campaign_phone_idx").on(t.campaignId, t.customerPhone),
+  index("promo_targets_campaign_idx").on(t.campaignId),
+]);
+export type PromoCampaignTarget = typeof promoCampaignTargets.$inferSelect;
+export type NewPromoCampaignTarget = typeof promoCampaignTargets.$inferInsert;
+// === END W71 merchant-goal-mode ===
+
+// === W71 life-event-playbooks ===
+export const lifeEventPlaybooks = pgTable("life_event_playbooks", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }),
+  eventType: varchar("event_type", { length: 32 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  templateNeeds: jsonb("template_needs").default([]).notNull(),
+  serviceTypes: jsonb("service_types").default([]),
+  source: varchar("source", { length: 20 }).notNull().default("platform"),
+  confidenceScore: real("confidence_score").default(0),
+  usageCount: integer("usage_count").notNull().default(0),
+  status: varchar("status", { length: 20 }).notNull().default("active"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("life_event_playbooks_tenant_type_source_idx").on(t.tenantId, t.eventType, t.source),
+  index("life_event_playbooks_tenant_type_idx").on(t.tenantId, t.eventType, t.status),
+]);
+export type LifeEventPlaybook = typeof lifeEventPlaybooks.$inferSelect;
+export type NewLifeEventPlaybook = typeof lifeEventPlaybooks.$inferInsert;
+
+export const confirmedPlaybookLearnings = pgTable("confirmed_playbook_learnings", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  eventType: varchar("event_type", { length: 32 }).notNull(),
+  goalBasketSessionId: uuid("goal_basket_session_id").references(() => goalBasketSessions.id),
+  basketSnapshot: jsonb("basket_snapshot").notNull(),
+  totalCents: bigint("total_cents", { mode: "number" }).notNull(),
+  headcount: integer("headcount"),
+  location: varchar("location", { length: 255 }),
+  timing: varchar("timing", { length: 255 }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (t) => [
+  index("confirmed_playbook_learnings_event_idx").on(t.eventType, t.tenantId),
+]);
+export type ConfirmedPlaybookLearning = typeof confirmedPlaybookLearnings.$inferSelect;
+export type NewConfirmedPlaybookLearning = typeof confirmedPlaybookLearnings.$inferInsert;
+// === END W71 life-event-playbooks ===

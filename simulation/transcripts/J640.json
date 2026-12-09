@@ -1,0 +1,35 @@
+{
+  "id": "J640",
+  "title": "Event-in-a-Box WA intent + TG parity",
+  "feature": "W69 Event-in-a-Box chat channels",
+  "pass": true,
+  "businessName": "Simply Green (simulated tenant)",
+  "messages": [
+    {
+      "dir": "in",
+      "phone": "2348000000640",
+      "profileName": "Sim User 0640",
+      "inboundId": "wamid.sim.in.text.00001",
+      "at": 1796759869276,
+      "kind": "text",
+      "text": "I want to plan a naming ceremony in Ibadan for 80 guests"
+    },
+    {
+      "dir": "out",
+      "kind": "read_receipt",
+      "wamid": "wamid.sim.in.text.00001",
+      "at": 1796759869286
+    },
+    {
+      "dir": "out",
+      "phone": "2348000000640",
+      "wamid": "wamid.sim.000001",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796759869324,
+      "kind": "text",
+      "body": "🎉 Event-in-a-Box — tell me your event type, location, and guest count, and I'll build the package."
+    }
+  ]
+}

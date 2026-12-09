@@ -54,6 +54,123 @@ export interface LocalePack {
   /** === W47 crosscutting (ONB-I18N-1): age-gate attestation prompt
    *  ({age} = required age, {items} = optional parenthesised product list). === */
   ageGatePrompt: string;
+  /** === W65 conversational === R7 command bar + R10 smart defaults copy. */
+  cmdUnknown: string;
+  cmdConfirmPrompt: string;
+  cmdExecuted: string;
+  cmdFailed: string;
+  cmdMissingFields: string;
+  cmdAdminOnly: string;
+  defaultSuggested: string;
+  defaultCorrectionThanks: string;
+  // === W68 goal-basket ===
+  goalBasketWelcome: string;
+  goalBasketClarify: string;
+  goalBasketDecomposed: string;
+  goalBasketMatched: string;
+  goalBasketUnmatched: string;
+  goalBasketAddons: string;
+  goalBasketServices: string;
+  goalBasketConfirm: string;
+  goalBasketConfirmed: string;
+  goalBasketCancelled: string;
+  goalBasketDoubleConfirm: string;
+  goalBasketNeedHeadcount: string;
+  goalBasketNeedTiming: string;
+  goalBasketLLMDown: string;
+
+  // === W69 event-restock-voice ===
+  eventBoxWelcome: string;
+  eventBoxClarifyLocation: string;
+  eventBoxClarifyGuestCount: string;
+  eventBoxClarifyDate: string;
+  eventBoxServicesMatched: string;
+  eventBoxServiceUnmatched: string;
+  eventBoxConfirm: string;
+  eventBoxConfirmed: string;
+  eventBoxSetupService: string;
+  eventBoxCleanupService: string;
+  restockWelcome: string;
+  restockComposed: string;
+  restockLowCover: string;
+  restockDemandSignal: string;
+  restockCreditCap: string;
+  restockConfirm: string;
+  restockConfirmed: string;
+  restockNoSignals: string;
+  voiceOrderFailed: string;
+  voiceOrderTranscribed: string;
+
+  // === W70 gift-mealplan-group ===
+  // Gift Builder (9)
+  giftBasketWelcome: string;
+  giftBasketMatched: string;
+  giftBasketUnmatched: string;
+  giftBasketAddons: string;
+  giftBasketOverBudget: string;
+  giftBasketUnderBudget: string;
+  giftBasketCardPrompt: string;
+  giftBasketConfirm: string;
+  giftBasketCardSet: string;
+  // Meal Plan (9)
+  mealPlanWelcome: string;
+  mealPlanComposed: string;
+  mealPlanSweepExecuted: string;
+  mealPlanSweepSkipped: string;
+  mealPlanCancelled: string;
+  mealPlanConfirm: string;
+  mealPlanConfirmed: string;
+  mealPlanOverBudget: string;
+  mealPlanEditBlocked: string;
+  // Group Basket (11)
+  groupBasketWelcome: string;
+  groupBasketInvite: string;
+  groupBasketJoined: string;
+  groupBasketItemAdded: string;
+  groupBasketSplitReady: string;
+  groupBasketPayShare: string;
+  groupBasketSharePaid: string;
+  groupBasketAllPaid: string;
+  groupBasketExecuted: string;
+  groupBasketDeadlinePassed: string;
+  groupBasketRefunded: string;
+  // === END W70 gift-mealplan-group ===
+
+  // === W71 photo-budget-merchant-lifeevent ===
+  // Fridge Vision (6)
+  fridgeVisionWelcome: string;
+  fridgeVisionAnalyzed: string;
+  fridgeVisionLowStock: string;
+  fridgeVisionEmptyStock: string;
+  fridgeVisionBuildBasket: string;
+  fridgeVisionNoItemsFound: string;
+  // Budget Lock (8)
+  budgetLockSet: string;
+  budgetLockWarning: string;
+  budgetLockBlocked: string;
+  budgetLockSubstitutions: string;
+  budgetLockCreditOffer: string;
+  budgetLockPaused: string;
+  budgetLockCancelled: string;
+  budgetLockStatus: string;
+  // Merchant Goal (7)
+  merchantGoalWelcome: string;
+  merchantGoalDraftReady: string;
+  merchantGoalConfirm: string;
+  merchantGoalNudgeSent: string;
+  merchantGoalProgress: string;
+  merchantGoalCompleted: string;
+  merchantGoalExpired: string;
+  // Life Event Playbooks (7)
+  playbookWelcome: string;
+  playbookList: string;
+  playbookSelected: string;
+  playbookCustomized: string;
+  playbookLearned: string;
+  playbookConfirm: string;
+  playbookConfirmed: string;
+  // === END W71 photo-budget-merchant-lifeevent ===
+
 }
 
 /**
@@ -133,8 +250,125 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "Paid via credit — due {dueDate}. Repay by the due date to keep ordering.",
     imageProcessingFailed: "Sorry — I couldn't process that photo. Try sending it again, or type what you're looking for. 📷",
     ageGatePrompt: "🔞 One or more items in your cart{items} are age-restricted. Please confirm you are {age} years or older by replying \"YES {age}+\" to complete your order.",
+    // === W65 conversational === R7 command bar + R10 smart defaults
+    cmdUnknown: "🤔 I couldn't map that to a command — try 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "Confirm this action? {summary}",
+    cmdExecuted: "✅ Done: {summary}",
+    cmdFailed: "❌ Couldn't complete: {summary} ({error})",
+    cmdMissingFields: "I still need: {fields}.",
+    cmdAdminOnly: "🔒 That command is admin-only.",
+    defaultSuggested: "💡 Suggested: {value} — {basis}.",
+    defaultCorrectionThanks: "Noted — thanks, I'll learn from that.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Goal Basket — tell me what you're making or buying for, and I'll build the basket.",
+    goalBasketClarify: "🤔 I need a little more info: {question}",
+    goalBasketDecomposed: "📋 Here's what you'll need:\n{needs}",
+    goalBasketMatched: "✅ Matched items:\n{items}\n\nTotal: {total}",
+    goalBasketUnmatched: "⚠️ We couldn't find: {items}\nLet me know if you'd like something else.",
+    goalBasketAddons: "💡 Suggested add-ons:\n{addons}",
+    goalBasketServices: "👨‍🍳 Services: Chef {chef} | Shopper {shopper} | Delivery {delivery}",
+    goalBasketConfirm: "🛒 Ready to order? Reply CONFIRM to place orders with {merchantCount} merchant(s).",
+    goalBasketConfirmed: "✅ Orders placed!\n{orders}",
+    goalBasketCancelled: "❌ Goal basket cancelled. Start again anytime.",
+    goalBasketDoubleConfirm: "⚠️ These orders were already confirmed. No duplicates created.",
+    goalBasketNeedHeadcount: "How many people is this for?",
+    goalBasketNeedTiming: "When do you need this? (e.g., tomorrow evening, Saturday morning)",
+    goalBasketLLMDown: "🤖 Our smart assistant is resting. Here's a standard basket for {goal}:\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Event-in-a-Box — tell me your event type, location, and guest count, and I'll build the package.",
+    eventBoxClarifyLocation: "Where is the event? (city or area)",
+    eventBoxClarifyGuestCount: "How many guests?",
+    eventBoxClarifyDate: "When is the event?",
+    eventBoxServicesMatched: "🎪 Matched services:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ No service found for: {items}",
+    eventBoxConfirm: "🛒 Ready to book? Reply CONFIRM to place orders and book services.",
+    eventBoxConfirmed: "✅ Event services booked: {count} provider(s) notified.",
+    eventBoxSetupService: "Setup service",
+    eventBoxCleanupService: "Cleanup service",
+    restockWelcome: "📦 Restock-my-Shop — I'll check your stock levels and demand signals.",
+    restockComposed: "📋 Restock suggestions:",
+    restockLowCover: "Low stock",
+    restockDemandSignal: "High demand",
+    restockCreditCap: "💳 Credit limit: NGN {limit} | Available: NGN {available}",
+    restockConfirm: "Reply CONFIRM to draft purchase orders.",
+    restockConfirmed: "✅ Restock POs drafted. Review in Procurement Hub.",
+    restockNoSignals: "No restock signals right now — your stock looks good!",
+    voiceOrderFailed: "Sorry, I couldn't understand that voice note. Please type your order instead.",
+    voiceOrderTranscribed: "🎤 I heard: \"{transcript}\" — building your basket now.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Gift Basket for {occasion} — building a bundle for {recipient}.",
+    giftBasketMatched: "✅ Matched gifts:\n{items}\n\nTotal: {total}",
+    giftBasketUnmatched: "⚠️ Couldn't find: {items}",
+    giftBasketAddons: "💡 Add-ons:\n{addons}",
+    giftBasketOverBudget: "⚠️ Over budget by {total} (budget: {budget}). Remove items or increase budget.",
+    giftBasketUnderBudget: "✅ Within budget. Remaining: {remaining}",
+    giftBasketCardPrompt: "💌 Want to add a greeting card? Reply with your message.",
+    giftBasketConfirm: "🛒 Reply CONFIRM to place the gift order.",
+    giftBasketCardSet: "💌 Card message saved.",
+    mealPlanWelcome: "🍽️ Meal Plan: {planName} — weekly total {total}.",
+    mealPlanComposed: "📋 Meal plan composed:\n{items}",
+    mealPlanSweepExecuted: "✅ Weekly meal plan executed. Order placed.",
+    mealPlanSweepSkipped: "⏭️ Meal plan skipped (edited after cutoff).",
+    mealPlanCancelled: "❌ Meal plan cancelled.",
+    mealPlanConfirm: "🛒 Reply CONFIRM to start this meal plan.",
+    mealPlanConfirmed: "✅ Meal plan confirmed. First delivery: {date}.",
+    mealPlanOverBudget: "⚠️ Meal plan over budget: {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Edit blocked: sweep already started for this cycle.",
+    groupBasketWelcome: "👥 Group Basket '{groupName}' — collecting items until {deadline}.",
+    groupBasketInvite: "📩 You've been invited to group basket '{groupName}'. Reply JOIN to participate.",
+    groupBasketJoined: "✅ You joined '{groupName}'. Add items by typing their names.",
+    groupBasketItemAdded: "➕ Item added. Current total: {total}",
+    groupBasketSplitReady: "📊 Split ready. Each member pays: {share}",
+    groupBasketPayShare: "💳 Pay your share: {amount}. Reply PAY to confirm.",
+    groupBasketSharePaid: "✅ Share paid: {amount}.",
+    groupBasketAllPaid: "🎉 All members paid! Admin can now confirm the order.",
+    groupBasketExecuted: "✅ Group order executed!",
+    groupBasketDeadlinePassed: "⏰ Deadline passed. Refunding paid members.",
+    groupBasketRefunded: "💸 Refund processed: {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — snap a photo of your fridge or pantry and I'll build a restock basket.",
+    fridgeVisionAnalyzed: "🔍 Found {count} items in your photo.",
+    fridgeVisionLowStock: "⚠️ Low stock: {items}",
+    fridgeVisionEmptyStock: "🚫 Empty: {items}",
+    fridgeVisionBuildBasket: "🛒 Reply COMPOSE to build your basket from these items.",
+    fridgeVisionNoItemsFound: "😕 I couldn't identify any items in that photo. Try again with better lighting.",
+    budgetLockSet: "🔒 Budget lock set: NGN {budget} per {period}.",
+    budgetLockWarning: "⚠️ You're at {pct}% of your budget. Remaining: NGN {remaining}.",
+    budgetLockBlocked: "🚫 Over budget by NGN {overspend}. Consider substitutions or credit.",
+    budgetLockSubstitutions: "💡 Cheaper alternatives: {suggestions}",
+    budgetLockCreditOffer: "💳 Pay the difference via credit? Reply CREDIT to use your trade credit.",
+    budgetLockPaused: "⏸️ Budget lock paused.",
+    budgetLockCancelled: "❌ Budget lock cancelled.",
+    budgetLockStatus: "📊 Budget: NGN {budget} | Spent: NGN {spent} | Remaining: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Merchant Goal Mode — set a sales target and we'll run a promo campaign.",
+    merchantGoalDraftReady: "📋 Promo draft ready: {title} — target {units} units, {buyers} buyers identified.",
+    merchantGoalConfirm: "✅ Reply CONFIRM to activate the promo campaign.",
+    merchantGoalNudgeSent: "📩 Nudge sent to {count} buyers.",
+    merchantGoalProgress: "📈 Progress: {sold}/{target} units sold.",
+    merchantGoalCompleted: "🎉 Goal completed! All {target} units cleared.",
+    merchantGoalExpired: "⏰ Campaign expired.",
+    playbookWelcome: "📖 Life Event Playbooks — pick an event and we'll load a pre-built template.",
+    playbookList: "📋 Available playbooks: {list}",
+    playbookSelected: "✅ Selected: {title} — {itemCount} items loaded.",
+    playbookCustomized: "✏️ Playbook customized. Reply CONFIRM to proceed.",
+    playbookLearned: "🧠 New learned template available for {eventType} from community data.",
+    playbookConfirm: "🛒 Reply CONFIRM to place orders from this playbook.",
+    playbookConfirmed: "✅ Playbook orders placed!",
+    // === END W71 photo-budget-merchant-lifeevent ===
+    // === END W70 gift-mealplan-group ===
   },
   fr: {
+    cmdUnknown: "🤔 Je n'ai pas compris — essayez « créer facture », « solde », « statut commande ».",
+    cmdConfirmPrompt: "Confirmer cette action ? {summary}",
+    cmdExecuted: "✅ Terminé : {summary}",
+    cmdFailed: "❌ Échec : {summary} ({error})",
+    cmdMissingFields: "Il me manque : {fields}.",
+    cmdAdminOnly: "🔒 Commande réservée aux administrateurs.",
+    defaultSuggested: "💡 Suggestion : {value} — {basis}.",
+    defaultCorrectionThanks: "C'est noté — merci, j'en tiendrai compte.",
     greeting: "Bonjour ! Bienvenue chez {businessName}. Comment pouvons-nous vous aider ?",
     menuLabels: {
       shop: "Acheter / passer une commande",
@@ -162,8 +396,116 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "Payé à crédit — échéance {dueDate}. Remboursez avant l'échéance pour continuer à commander.",
     imageProcessingFailed: "Désolé — je n'ai pas pu traiter cette photo. Renvoyez-la ou tapez ce que vous cherchez. 📷",
     ageGatePrompt: "🔞 Un ou plusieurs articles de votre panier{items} sont réservés aux adultes. Confirmez que vous avez {age} ans ou plus en répondant \"OUI {age}+\" pour terminer votre commande.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Panier Objectif — dites-moi pour quoi vous préparez ou achetez, et je construirai le panier.",
+    goalBasketClarify: "🤔 J'ai besoin de plus d'infos : {question}",
+    goalBasketDecomposed: "📋 Voici ce dont vous aurez besoin :\n{needs}",
+    goalBasketMatched: "✅ Articles trouvés :\n{items}\n\nTotal : {total}",
+    goalBasketUnmatched: "⚠️ Introuvables : {items}\nDites-moi si vous préférez autre chose.",
+    goalBasketAddons: "💡 Suggestions complémentaires :\n{addons}",
+    goalBasketServices: "👨‍🍳 Services : Chef {chef} | Acheteur {shopper} | Livraison {delivery}",
+    goalBasketConfirm: "🛒 Prêt à commander ? Répondez CONFIRMER pour passer les commandes chez {merchantCount} commerçant(s).",
+    goalBasketConfirmed: "✅ Commandes passées !\n{orders}",
+    goalBasketCancelled: "❌ Panier annulé. Recommencez quand vous voulez.",
+    goalBasketDoubleConfirm: "⚠️ Ces commandes ont déjà été confirmées. Aucun doublon créé.",
+    goalBasketNeedHeadcount: "Pour combien de personnes est-ce ?",
+    goalBasketNeedTiming: "Quand en avez-vous besoin ? (ex. demain soir, samedi matin)",
+    goalBasketLLMDown: "🤖 Notre assistant intelligent repose. Voici un panier standard pour {goal} :\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Événement clé-en-main — dites-moi le type, le lieu et le nombre d'invités.",
+    eventBoxClarifyLocation: "Où se déroule l'événement ? (ville ou zone)",
+    eventBoxClarifyGuestCount: "Combien d'invités ?",
+    eventBoxClarifyDate: "Quand est l'événement ?",
+    eventBoxServicesMatched: "🎪 Services trouvés :\n{services}",
+    eventBoxServiceUnmatched: "⚠️ Aucun service trouvé pour : {items}",
+    eventBoxConfirm: "🛒 Prêt à réserver ? Répondez CONFIRMER.",
+    eventBoxConfirmed: "✅ Services réservés : {count} prestataire(s) notifié(s).",
+    eventBoxSetupService: "Service d'installation",
+    eventBoxCleanupService: "Service de nettoyage",
+    restockWelcome: "📦 Réapprovisionnement — je vérifie vos stocks et la demande.",
+    restockComposed: "📋 Suggestions de réappro :",
+    restockLowCover: "Stock faible",
+    restockDemandSignal: "Forte demande",
+    restockCreditCap: "💳 Limite crédit : {limit} NGN | Dispo : {available} NGN",
+    restockConfirm: "Répondez CONFIRMER pour créer les bons de commande.",
+    restockConfirmed: "✅ Bons de commande créés. Vérifiez dans Procurement Hub.",
+    restockNoSignals: "Pas de signaux de réappro pour l'instant — vos stocks vont bien !",
+    voiceOrderFailed: "Désolé, je n'ai pas compris cette note vocale — veuillez taper votre commande.",
+    voiceOrderTranscribed: "🎤 J'ai entendu : \"{transcript}\" — je construis votre panier.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Panier cadeau pour {occasion} — préparation pour {recipient}.",
+    giftBasketMatched: "✅ Cadeaux trouvés :\n{items}\n\nTotal : {total}",
+    giftBasketUnmatched: "⚠️ Introuvable : {items}",
+    giftBasketAddons: "💡 Suggestions :\n{addons}",
+    giftBasketOverBudget: "⚠️ Dépassé le budget de {total} (budget : {budget}).",
+    giftBasketUnderBudget: "✅ Dans le budget. Reste : {remaining}",
+    giftBasketCardPrompt: "💌 Ajouter une carte ? Répondez avec votre message.",
+    giftBasketConfirm: "🛒 Répondez CONFIRM pour commander.",
+    giftBasketCardSet: "💌 Message de carte enregistré.",
+    mealPlanWelcome: "🍽️ Plan repas : {planName} — total hebdo {total}.",
+    mealPlanComposed: "📋 Plan repas composé :\n{items}",
+    mealPlanSweepExecuted: "✅ Plan hebdo exécuté. Commande passée.",
+    mealPlanSweepSkipped: "⏭️ Plan sauté (modifié après limite).",
+    mealPlanCancelled: "❌ Plan repas annulé.",
+    mealPlanConfirm: "🛒 Répondez CONFIRM pour démarrer.",
+    mealPlanConfirmed: "✅ Plan confirmé. Première livraison : {date}.",
+    mealPlanOverBudget: "⚠️ Plan dépasse le budget : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Modif bloquée : sweep déjà commencé.",
+    groupBasketWelcome: "👥 Panier groupe '{groupName}' — collecte jusqu'à {deadline}.",
+    groupBasketInvite: "📩 Invitation au panier '{groupName}'. Répondez JOIN.",
+    groupBasketJoined: "✅ Vous avez rejoint '{groupName}'.",
+    groupBasketItemAdded: "➕ Article ajouté. Total : {total}",
+    groupBasketSplitReady: "📊 Part prête. Chacun paie : {share}",
+    groupBasketPayShare: "💳 Payez votre part : {amount}. Répondez PAY.",
+    groupBasketSharePaid: "✅ Part payée : {amount}.",
+    groupBasketAllPaid: "🎉 Tous ont payé ! L'admin peut confirmer.",
+    groupBasketExecuted: "✅ Commande groupe exécutée !",
+    groupBasketDeadlinePassed: "⏰ Délai dépassé. Remboursement en cours.",
+    groupBasketRefunded: "💸 Remboursé : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — prenez une photo de votre frigo et je construirai un panier.",
+    fridgeVisionAnalyzed: "🔍 {count} articles trouvés.",
+    fridgeVisionLowStock: "⚠️ Stock faible : {items}",
+    fridgeVisionEmptyStock: "🚫 Vide : {items}",
+    fridgeVisionBuildBasket: "🛒 Répondez COMPOSE pour construire le panier.",
+    fridgeVisionNoItemsFound: "😕 Aucun article identifié. Réessayez avec plus de lumière.",
+    budgetLockSet: "🔒 Budget verrouillé : {budget} NGN par {period}.",
+    budgetLockWarning: "⚠️ {pct}% du budget utilisé. Reste : {remaining} NGN.",
+    budgetLockBlocked: "🚫 Dépassement de {overspend} NGN. Essayez des substitutions.",
+    budgetLockSubstitutions: "💡 Alternatives moins chères : {suggestions}",
+    budgetLockCreditOffer: "💳 Payer la différence par crédit ? Répondez CREDIT.",
+    budgetLockPaused: "⏸️ Budget suspendu.",
+    budgetLockCancelled: "❌ Budget annulé.",
+    budgetLockStatus: "📊 Budget : {budget} | Dépensé : {spent} | Reste : {remaining}.",
+    merchantGoalWelcome: "🎯 Mode Objectif Marchand — définissez une cible de vente.",
+    merchantGoalDraftReady: "📋 Brouillon promo prêt : {title} — cible {units} unités.",
+    merchantGoalConfirm: "✅ Répondez CONFIRM pour activer.",
+    merchantGoalNudgeSent: "📩 Nudge envoyé à {count} acheteurs.",
+    merchantGoalProgress: "📈 Progrès : {sold}/{target} unités vendues.",
+    merchantGoalCompleted: "🎉 Objectif atteint ! {target} unités vendues.",
+    merchantGoalExpired: "⏰ Campagne expirée.",
+    playbookWelcome: "📖 Playbooks Événements — choisissez un événement.",
+    playbookList: "📋 Playbooks disponibles : {list}",
+    playbookSelected: "✅ Sélectionné : {title} — {itemCount} articles.",
+    playbookCustomized: "✏️ Personnalisé. Répondez CONFIRM.",
+    playbookLearned: "🧠 Nouveau template appris pour {eventType}.",
+    playbookConfirm: "🛒 Répondez CONFIRM pour commander.",
+    playbookConfirmed: "✅ Commandes playbook passées !",
+    // === END W71 photo-budget-merchant-lifeevent ===
+    // === END W70 gift-mealplan-group ===
   },
   ha: {
+    cmdUnknown: "🤔 Ban fahimci umarnin ba — gwada 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "Tabbatar da wannan aikin? {summary}",
+    cmdExecuted: "✅ An gama: {summary}",
+    cmdFailed: "❌ Ba a iya kammala ba: {summary} ({error})",
+    cmdMissingFields: "Ina bukatar: {fields}.",
+    cmdAdminOnly: "🔒 Wannan umarni na admin ne kawai.",
+    defaultSuggested: "💡 Shawara: {value} — {basis}.",
+    defaultCorrectionThanks: "An lura — na gode, zan koya daga gare shi.",
     greeting: "Sannu da zuwa {businessName}! Yaya za mu iya taimaka maka yau?",
     menuLabels: {
       shop: "Sayayya / aika oda",
@@ -189,8 +531,116 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "An biya ta bashi — ranar biya {dueDate}. Biya kafin ranar don ci gaba da oda.",
     imageProcessingFailed: "Yi hakuri — ban iya sarrafa wannan hoton ba. Aika shi kuma, ko rubuta abin da kake nema. 📷",
     ageGatePrompt: "🔞 Akwai abubuwa a cikin kwandonka{items} da ke buƙatar shekara. Tabbitar da cewa kana da shekara {age} ko fiye ta amsa \"EE {age}+\" don kammala odar ka.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Kwando Burin — faɗa mini abin da kake ƙera ko saya don, zan gina kwandon.",
+    goalBasketClarify: "🤔 Ina buƙatar ƙarin bayani: {question}",
+    goalBasketDecomposed: "📋 Ga abubuwan da ke buƙata:\n{needs}",
+    goalBasketMatched: "✅ Samun kayayyaki:\n{items}\n\nJimla: {total}",
+    goalBasketUnmatched: "⚠️ Ba mu same su ba: {items}\nFaɗa mini idan kana so wani abu.",
+    goalBasketAddons: "💡 Shawarwarin ƙari:\n{addons}",
+    goalBasketServices: "👨‍🍳 Ayyuka: Chef {chef} | Mai saye {shopper} | Isarwa {delivery}",
+    goalBasketConfirm: "🛒 Shirin oda? Amsa CONFIRM don sanya oda tare da mai sayarwa {merchantCount}.",
+    goalBasketConfirmed: "✅ An sanya oda!\n{orders}",
+    goalBasketCancelled: "❌ An soke kwandon. Fara daga farko kowane lokaci.",
+    goalBasketDoubleConfirm: "⚠️ An riga an tabbatar da waɗannan oda. Babu kwaf.",
+    goalBasketNeedHeadcount: "Ga mutane nawa wannan ya shafi?",
+    goalBasketNeedTiming: "Yaushe kuke buƙatar wannan? (misali, gobe da maraice, Asabar da safe)",
+    goalBasketLLMDown: "🤖 Mai taimakonmu yana hutu. Ga kwando na yau da kullum don {goal}:\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Bukukuwan-bangare — faɗa mini irin bikin, wurin, da yawan baƙi.",
+    eventBoxClarifyLocation: "A ina bikin yake? (birni ko yanki)",
+    eventBoxClarifyGuestCount: "Baƙi nawa?",
+    eventBoxClarifyDate: "Yaushe bikin yake?",
+    eventBoxServicesMatched: "🎪 Ayyukan da aka samu:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ Ba a samu aiki ba don: {items}",
+    eventBoxConfirm: "🛒 Shirin yin oda? Amsa CONFIRM.",
+    eventBoxConfirmed: "✅ An yi ajiyar aiki: {count} mai sabis ya samu sanarwa.",
+    eventBoxSetupService: "Aikin shirya",
+    eventBoxCleanupService: "Aikin tsaftace",
+    restockWelcome: "📦 Sabunta kaya — ina duba yawan kaya da buƙatu.",
+    restockComposed: "📋 Shawarwarin sabunta kaya:",
+    restockLowCover: "Kaya ya ƙare",
+    restockDemandSignal: "Bukata mai yawa",
+    restockCreditCap: "💳 Iyakar bashi: NGN {limit} | Yana: NGN {available}",
+    restockConfirm: "Amsa CONFIRM don rubuta odar saye.",
+    restockConfirmed: "✅ An rubuta odar saye. Duba a Procurement Hub.",
+    restockNoSignals: "Babu alamar sabunta kaya yanzu — kuyanku ya yi kyau!",
+    voiceOrderFailed: "Yi hakuri, ban fahimci saƙon murya ba — don Allah rubuta odarku.",
+    voiceOrderTranscribed: "🎤 Na ji: \"{transcript}\" — ina gina kwandonku.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Kyauta don {occasion} — mu na gina kayan {recipient}.",
+    giftBasketMatched: "✅ Abubuwan da aka dace :\n{items}\n\nJimla : {total}",
+    giftBasketUnmatched: "⚠️ Ba a samu : {items}",
+    giftBasketAddons: "💡 Ƙarin shawarwari :\n{addons}",
+    giftBasketOverBudget: "⚠️ Ya wuce kasafin kuɗi na {total} (kasafin : {budget}).",
+    giftBasketUnderBudget: "✅ Yana cikin kasafin. Ragowar : {remaining}",
+    giftBasketCardPrompt: "💌 Kana so ka ƙara katiba? Amsa da saƙonku.",
+    giftBasketConfirm: "🛒 Amsa CONFIRM don yin odar.",
+    giftBasketCardSet: "💌 Saƙon katibar an adana shi.",
+    mealPlanWelcome: "🍽️ Tsarin abinci : {planName} — jimlar mako {total}.",
+    mealPlanComposed: "📋 An gudanar da tsarin abinci :\n{items}",
+    mealPlanSweepExecuted: "✅ An gudanar da tsarin mako. An yi odar.",
+    mealPlanSweepSkipped: "⏭️ An tsallake (an gyara bayan iyaka).",
+    mealPlanCancelled: "❌ An soke tsarin abinci.",
+    mealPlanConfirm: "🛒 Amsa CONFIRM don fara.",
+    mealPlanConfirmed: "✅ An tabbatar da tsari. Farkon isarwa : {date}.",
+    mealPlanOverBudget: "⚠️ Tsarin ya wuce kasafin : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Gyara an hana : sweep ya fara.",
+    groupBasketWelcome: "👥 Kayan rumbuna '{groupName}' — tara har {deadline}.",
+    groupBasketInvite: "📩 An gayyace ku zuwa '{groupName}'. Amsa JOIN.",
+    groupBasketJoined: "✅ Kun shiga '{groupName}'.",
+    groupBasketItemAdded: "➕ An ƙara abu. Jimla : {total}",
+    groupBasketSplitReady: "📊 Rarraba tayar. Kowane mutum : {share}",
+    groupBasketPayShare: "💳 Biya kuɗin ku : {amount}. Amsa PAY.",
+    groupBasketSharePaid: "✅ An biya : {amount}.",
+    groupBasketAllPaid: "🎉 Duk sun biya! Admin zai iya tabbatar da odar.",
+    groupBasketExecuted: "✅ An gudanar da odar rumbuna !",
+    groupBasketDeadlinePassed: "⏰ Lokaci ya kure. Ana dawo da kuɗi.",
+    groupBasketRefunded: "💸 An dawo da kuɗi : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — ɗauki hoton firji mu gina kaya.",
+    fridgeVisionAnalyzed: "🔍 Samu abubuwa {count} a cikin hoton.",
+    fridgeVisionLowStock: "⚠️ Kaya kaɗan: {items}",
+    fridgeVisionEmptyStock: "🚫 Koma baya: {items}",
+    fridgeVisionBuildBasket: "🛒 Amsa COMPOSE don gina kaya.",
+    fridgeVisionNoItemsFound: "😕 Ba mu gani abu ba. Sake gwadawa.",
+    budgetLockSet: "🔒 An saita budget: NGN {budget} kowane {period}.",
+    budgetLockWarning: "⚠️ Kai {pct}% na budget. Ragowa: NGN {remaining}.",
+    budgetLockBlocked: "🚫 Budget ya wuce da NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Mafi sauki: {suggestions}",
+    budgetLockCreditOffer: "💳 Biya baki ta hanyar kredi? Amsa CREDIT.",
+    budgetLockPaused: "⏸️ An tsayar da budget.",
+    budgetLockCancelled: "❌ An soke budget.",
+    budgetLockStatus: "📊 Budget: NGN {budget} | Kudin da aka yi: NGN {spent} | Ragowa: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Manufar Mai Sayarwa — saita burin sayarwa.",
+    merchantGoalDraftReady: "📋 An shirya promo: {title} — burin {units}.",
+    merchantGoalConfirm: "✅ Amsa CONFIRM don kunna.",
+    merchantGoalNudgeSent: "📩 An aika saƙo zuwa {count} masu saye.",
+    merchantGoalProgress: "📈 Ci gaba: {sold}/{target} an sayar.",
+    merchantGoalCompleted: "🎉 An cika burin! An sayar duka {target}.",
+    merchantGoalExpired: "⏰ Lokacin ya kure.",
+    playbookWelcome: "📖 Litattafan abubuwa — zaɓi lamari.",
+    playbookList: "📋 Litattafan da ke nan: {list}",
+    playbookSelected: "✅ An zaɓi: {title} — abubuwa {itemCount}.",
+    playbookCustomized: "✏️ An daidaita. Amsa CONFIRM.",
+    playbookLearned: "🧠 Sabuwar koyo don {eventType}.",
+    playbookConfirm: "🛒 Amsa CONFIRM don siya.",
+    playbookConfirmed: "✅ An gaya oda daga littafi!",
+    // === END W71 photo-budget-merchant-lifeevent ===
+    // === END W70 gift-mealplan-group ===
   },
   yo: {
+    cmdUnknown: "🤔 N kò lòye àṣẹ náà — gbìyànjú 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "Jẹ́ kí n ṣe ìdánimọ̀? {summary}",
+    cmdExecuted: "✅ Ṣe é: {summary}",
+    cmdFailed: "❌ Kò ṣe é: {summary} ({error})",
+    cmdMissingFields: "Mo ṣì nílò: {fields}.",
+    cmdAdminOnly: "🔒 Àṣẹ yìí fún admin nìkan.",
+    defaultSuggested: "💡 Àbá: {value} — {basis}.",
+    defaultCorrectionThanks: "Mo ti kọ ọ́ sílẹ̀ — ẹ ṣeun, ma a kọ́ lọ́gbọ́n.",
     greeting: "Ẹ káàbọ̀ sí {businessName}! Báwo la ṣe lè ràn wọ́ lọ́wọ́ lónìí?",
     menuLabels: {
       shop: "Ra ọjà / fi àṣẹ ránṣẹ́",
@@ -216,8 +666,116 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "A sanwó ní gbèsè — ojọ́ ìsanwó {dueDate}. San ṣáájú ojọ́ náà láti tẹ̀síwájú pẹ̀lú ìbéèrè.",
     imageProcessingFailed: "Ma binu — mi o le ṣe àtúnṣe fọ́tò yìí. Tún rán ǹṣe, tàbí kílò ohun tí o ń wá. 📷",
     ageGatePrompt: "🔞 Ohun kan tàbí síwájú nínú àpò rẹ{items} ní ìdíwọ́ ọjọ́-ori. Jẹ́rìíṣí pé o ti pé dí {age} nípa fìdáhùn \"BẸẸNI {age}+\" láti parí àṣẹ rẹ.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Apo Afojusun — sọ fún mi ohun tí o ń ṣe tàbí tí o ń ra fún, èmi yóò kọ apo naa.",
+    goalBasketClarify: "🤔 Mo nílò àlàyé díẹ̀ síi: {question}",
+    goalBasketDecomposed: "📋 Àwọn ohun tí o nílò:\n{needs}",
+    goalBasketMatched: "✅ Àwọn ohun tí a rí:\n{items}\n\nLapapọ̀: {total}",
+    goalBasketUnmatched: "⚠️ A kò rí: {items}\nJẹ́ kí n mọ̀ bí o bá fẹ́ ohun mìíràn.",
+    goalBasketAddons: "💡 Àwọn ohun tí a ṣàpẹẹrẹ:\n{addons}",
+    goalBasketServices: "👨‍🍳 Àwọn iṣẹ́: Chef {chef} | Olùra {shopper} | Ìfiránsẹ́ {delivery}",
+    goalBasketConfirm: "🛒 Ṣé ó yára láti fi ẹ̀bú sílẹ̀? Dáhùn CONFIRM láti fi ẹ̀bú sílẹ̀ pẹ̀lú oníṣòwò {merchantCount}.",
+    goalBasketConfirmed: "✅ Àwọn ẹ̀bú ti wà!\n{orders}",
+    goalBasketCancelled: "❌ A fagbé apo afojusun. Bẹ̀rẹ̀ látì ìbẹ̀rẹ̀ nígbàkúgbà.",
+    goalBasketDoubleConfirm: "⚠️ Ti ṣe ìmúdájú àwọn ẹ̀bú wọ̀nyí tẹ́lẹ̀. Kò sí àwọn ẹ̀bú ìdá.",
+    goalBasketNeedHeadcount: "Fún àwọn ènìyàn mélòó ni ìyí?",
+    goalBasketNeedTiming: "Nígbà wo ni o nílò èyí? (àpẹẹrẹ, òla alẹ́, ọjọ́ Sátọ̀dé ọ̀sán)",
+    goalBasketLLMDown: "🤒 Olùrànlọ́wọ́ ọgbọ́n wa ń sinmi. Èyí ni apo àkókò fún {goal}:\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Àyẹyẹ-pàpò — sọ fún mi irú àyẹyẹ, ibi, àti iye àlejò.",
+    eventBoxClarifyLocation: "Ibo ni àyẹyẹ wà? (ilú tàbí agbègbè)",
+    eventBoxClarifyGuestCount: "Àlejò mélòó?",
+    eventBoxClarifyDate: "Nígbà wo ni àyẹyẹ?",
+    eventBoxServicesMatched: "🎪 Àwọn iṣẹ́ tó yẹ:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ A kò rí iṣẹ́ fún: {items}",
+    eventBoxConfirm: "🛒 Ṣé ó yára láti fi ẹ̀bú sílẹ̀? Dáhùn CONFIRM.",
+    eventBoxConfirmed: "✅ A ti book iṣẹ́: {count} olùpèsè ti gba ìròyìn.",
+    eventBoxSetupService: "Iṣẹ́ ìṣètò",
+    eventBoxCleanupService: "Iṣẹ́ ìwẹ̀nù",
+    restockWelcome: "📦 Ṣe àtòpò ọjà — mo ń ṣàyẹ̀wò iye ọjà àti ìbéèrè.",
+    restockComposed: "📋 Àwọn ìmọràn àtòpò ọjà:",
+    restockLowCover: "Ọjà kù",
+    restockDemandSignal: "Ìbéèrè púpọ̀",
+    restockCreditCap: "💳 Òpin gbèsè: NGN {limit} | Tó wà: NGN {available}",
+    restockConfirm: "Dáhùn CONFIRM láti kọ àwọn odar rà.",
+    restockConfirmed: "✅ A ti kọ àwọn odar rà. Ṣàyẹ̀wò nínú Procurement Hub.",
+    restockNoSignals: "Kò sí àmì àtòpò ọjà láti ìgbà yìí — ọjà rẹ dára!",
+    voiceOrderFailed: "Ẹ pèlẹ́, mi ò lóye ohùn yẹn — jọ̀wọ́ kọ ìfiranṣẹ́ rẹ.",
+    voiceOrderTranscribed: "🎤 Mo gbọ́: \"{transcript}\" — èmi ń kọ apo rẹ.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Ẹbun fun {occasion} — a n ṣe apo fun {recipient}.",
+    giftBasketMatched: "✅ Awọn nkan ti o yẹ :\n{items}\n\nLapapọ : {total}",
+    giftBasketUnmatched: "⚠️ A ko ri : {items}",
+    giftBasketAddons: "💡 Awọn afikun :\n{addons}",
+    giftBasketOverBudget: "⚠️ Koja inawo nipa {total} (inawo : {budget}).",
+    giftBasketUnderBudget: "✅ Laarin inawo. Ti ku : {remaining}",
+    giftBasketCardPrompt: "💌 Fe fi kaadi kun? Dahun pẹlu ifiranṣẹ rẹ.",
+    giftBasketConfirm: "🛒 Dahun CONFIRM lati fi ibere silẹ.",
+    giftBasketCardSet: "💌 Ifiranṣẹ kaadi ti a fipamọ.",
+    mealPlanWelcome: "🍽️ Eto ounje : {planName} — lapapọ ọsẹ {total}.",
+    mealPlanComposed: "📋 Eto ounje ti a ṣe :\n{items}",
+    mealPlanSweepExecuted: "✅ Eto ọsẹ ti a ṣe. Ibere ti a fi silẹ.",
+    mealPlanSweepSkipped: "⏭️ A fo kọja (a ṣatunkọ lẹhin iye).",
+    mealPlanCancelled: "❌ A fagile eto ounje.",
+    mealPlanConfirm: "🛒 Dahun CONFIRM lati bẹrẹ.",
+    mealPlanConfirmed: "✅ Eto ti jẹrisi. Ifijiṣẹ akọkọ : {date}.",
+    mealPlanOverBudget: "⚠️ Eto koja inawo : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ A ti dina ṣatunkọ : sweep ti bẹrẹ.",
+    groupBasketWelcome: "👥 Apo ẹgbẹ '{groupName}' — gbigba titi di {deadline}.",
+    groupBasketInvite: "📩 A pe yin si '{groupName}'. Dahun JOIN.",
+    groupBasketJoined: "✅ O ti wọle '{groupName}'.",
+    groupBasketItemAdded: "➕ A fi ohun kan kun. Lapapọ : {total}",
+    groupBasketSplitReady: "📊 Ipin ti o yẹ. Eni kọọkan : {share}",
+    groupBasketPayShare: "💳 Sanwo ipin rẹ : {amount}. Dahun PAY.",
+    groupBasketSharePaid: "✅ A sanwo ipin : {amount}.",
+    groupBasketAllPaid: "🎉 Gbogbo ẹniyan ti sanwo! Oluṣeto le jẹrisi.",
+    groupBasketExecuted: "✅ A ṣe ibere ẹgbẹ !",
+    groupBasketDeadlinePassed: "⏰ Aaja ti kọja. A n pada awọn owo.",
+    groupBasketRefunded: "💸 A ti pada owo : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — fa aṣẹ àwòrán friji wa yóò kọ ẹ̀bùn.",
+    fridgeVisionAnalyzed: "🔍 Wá nǹkan {count} nínú àwòrán náà.",
+    fridgeVisionLowStock: "⚠️ Ònpò kéré: {items}",
+    fridgeVisionEmptyStock: "🚫 Ó parun: {items}",
+    fridgeVisionBuildBasket: "🛒 Fèsì COMPOSE láti kọ ẹ̀bùn.",
+    fridgeVisionNoItemsFound: "😕 N kò rí nǹkan kan nínú àwòrán náà. Tún gbìyànjú.",
+    budgetLockSet: "🔒 Aṣẹ bajúmọ̀: NGN {budget} fún {period}.",
+    budgetLockWarning: "⚠️ O wà ní {pct}% ti bajúmọ̀ rẹ. Ó kù: NGN {remaining}.",
+    budgetLockBlocked: "🚫 O ti kọja bajúmọ̀ ní NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Àwọn àyànfé tó dára: {suggestions}",
+    budgetLockCreditOffer: "💳 San ìyàtọ̀ pẹ̀lú kirediti? Fèsì CREDIT.",
+    budgetLockPaused: "⏸️ A dá àṣẹ bajúmọ̀ dúró.",
+    budgetLockCancelled: "❌ A fagilé àṣẹ bajúmọ̀.",
+    budgetLockStatus: "📊 Bajúmọ̀: NGN {budget} | Ti lo: NGN {spent} | Ó kù: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Ìpò Àfikún Oníṣòwò — ṣe àfikún àfojúsùn títà.",
+    merchantGoalDraftReady: "📋 Ìpilẹ̀ṣẹ̀ promo ti ṣetán: {title} — àfojúsùn {units}.",
+    merchantGoalConfirm: "✅ Fèsì CONFIRM láti ṣiṣẹ́.",
+    merchantGoalNudgeSent: "📩 A ti rán ìfiránsẹ́ sí àwọn oníbàárà {count}.",
+    merchantGoalProgress: "📈 Ìlọsíwájú: {sold}/{target} ti tà.",
+    merchantGoalCompleted: "🎉 A parí àfojúsùn! {target} ti tà tan.",
+    merchantGoalExpired: "⏰ Ìpolongo parí.",
+    playbookWelcome: "📖 Àwọn Ìwé Ìròyìn — yàn ìròyìn kan.",
+    playbookList: "📋 Àwọn ìwé tó wà: {list}",
+    playbookSelected: "✅ A yàn: {title} — {itemCount} nǹkan.",
+    playbookCustomized: "✏️ A ti ṣàtúnṣe. Fèsì CONFIRM.",
+    playbookLearned: "🧠 Ìmọ̀ tuntun fún {eventType}.",
+    playbookConfirm: "🛒 Fèsì CONFIRM láti ra.",
+    playbookConfirmed: "✅ A ti fi ìbẹ̀rẹ̀ ṣe!",
+    // === END W71 photo-budget-merchant-lifeevent ===
+    // === END W70 gift-mealplan-group ===
   },
   ig: {
+    cmdUnknown: "🤔 Aghọtaghị m iwu ahụ — nwalee 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "Kwenye omume a? {summary}",
+    cmdExecuted: "✅ Emechara: {summary}",
+    cmdFailed: "❌ Enweghị ike imezu: {summary} ({error})",
+    cmdMissingFields: "Ka m chọrọ: {fields}.",
+    cmdAdminOnly: "🔒 Iwu a bụ nke admin naanị.",
+    defaultSuggested: "💡 Atụmatụ: {value} — {basis}.",
+    defaultCorrectionThanks: "Edetoola — daalụ, aga m amụta ya.",
     greeting: "Nnọọ na {businessName}! Kedu ka anyị ga-esi nyere gị aka taa?",
     menuLabels: {
       shop: "Zụta / zipu ihe ị chọrọ",
@@ -243,9 +801,116 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "A kwụrụ site na kredit — ụbọchị akwụ ụgwọ {dueDate}. Kwụọ tupu ụbọchị ahụ ka ị gaa n'ihu ịtụ ihe.",
     imageProcessingFailed: "Ndo — enweghị m ike ịhazi foto ahụ. Zipu ya ọzọ, ma ọ bụ dee ihe ị na-achọ. 📷",
     ageGatePrompt: "🔞 Otu ihe ma ọ bụ karịa n'ụgbọ ahịa gị{items} nwere oke afọ. Gosi na ị ruru afọ {age} ma ọ bụ karịa site na ịza \"EẸ {age}+\" iji mezue ọrụ gị.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Akpa Ebumnuche — gwam ihe ị na-eme ma ọ bụ na-azụta maka ya, aga m akụọ akpa ahụ.",
+    goalBasketClarify: "🤔 Achọrọ m ụfọdụ ozi: {question}",
+    goalBasketDecomposed: "📋 Ihe ị chọrọ:\n{needs}",
+    goalBasketMatched: "✅ Ihe achọtara:\n{items}\n\nMkpokọta: {total}",
+    goalBasketUnmatched: "⚠️ Anyị ahụghị: {items}\nKwuom nu ma ị chọrọ ihe ọzọ.",
+    goalBasketAddons: "💡 Atụmatụ mgbakwunye:\n{addons}",
+    goalBasketServices: "👨‍🍳 ọrụ: Chef {chef} | Onye azụta {shopper} | Nnyefe {delivery}",
+    goalBasketConfirm: "🛒 Nwere ike ịtụ ihe? Zaa CONFIRM iji tinye ihe na onye na-ere {merchantCount}.",
+    goalBasketConfirmed: "✅ Etinyela ihe!\n{orders}",
+    goalBasketCancelled: "❌ Akpa ebumnuche agaghị akpọ. Malite ọzọ n'oge ọ bụla.",
+    goalBasketDoubleConfirm: "⚠️ Etinyela ihe ndị a tụrụ ahụhụ. Enweghị ihe mebiri emebi.",
+    goalBasketNeedHeadcount: "Maka ụmụ mmadụ ole ka nke a bụ?",
+    goalBasketNeedTiming: "Gịnị mere ị chọrọ nke a? (dị ka, echi abalị, Satọde ụtụtụ)",
+    goalBasketLLMDown: "🤖 Onye nkwado anyị na-arahu. Nke a bụ akpa akwa maka {goal}:\n{needs}",
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Ihe-na-akwàkọ — gwam ụdị ihe-eme, ebe, na ọnụọgụ ọbịa.",
+    eventBoxClarifyLocation: "Ebee ka ihe-eme a? (obodo ma ọ bụ mpaghara)",
+    eventBoxClarifyGuestCount: "Ọbịa ole?",
+    eventBoxClarifyDate: "Mgbe ka ihe-eme a?",
+    eventBoxServicesMatched: "🎪 Ọrụ ndị dabara:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ Anyị ahụghị ọrụ maka: {items}",
+    eventBoxConfirm: "🛒 Ị dị njikere ịkwanye ihe? Zaa CONFIRM.",
+    eventBoxConfirmed: "✅ E kwenyela ọrụ: {count} onye na-enye ọrụ nwetara ozi.",
+    eventBoxSetupService: "Ọrụ nhazi",
+    eventBoxCleanupService: "Ọrụ nchịkwa",
+    restockWelcome: "📦 Mgbakwunye ngwaahịa — enyocha m ọnụego ngwaahịa na ịrịrị.",
+    restockComposed: "📋 Ntụle mgbakwunye ngwaahịa:",
+    restockLowCover: "Ngwaahịa dị obere",
+    restockDemandSignal: "Ịrịrị dị elu",
+    restockCreditCap: "💳 Oke ùgwù: NGN {limit} | Dị: NGN {available}",
+    restockConfirm: "Zaa CONFIRM ka m dee ihe ịtụ.",
+    restockConfirmed: "✅ E dere ihe ịtụ. Lelee ya n'ime Procurement Hub.",
+    restockNoSignals: "Enweghị akara mgbakwunye ugbu a — ngwaahịa gị dị mma!",
+    voiceOrderFailed: "Ndo, enweghị m ike ịghọta ozi olu ahụ — biko dee ihe ị chọrọ.",
+    voiceOrderTranscribed: "🎤 Anụ m: \"{transcript}\" — eji m arụ akpa gị.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Onyinye maka {occasion} — anyị na-ewu nchịkọta maka {recipient}.",
+    giftBasketMatched: "✅ Ihe ndị kwekọrọ :\n{items}\n\nMkpokọta : {total}",
+    giftBasketUnmatched: "⚠️ Achọtaghị : {items}",
+    giftBasketAddons: "💡 Ncheta ndị ọzọ :\n{addons}",
+    giftBasketOverBudget: "⚠ị Gafere ndelete nke {total} (ndelete : {budget}).",
+    giftBasketUnderBudget: "✅ N'ime ndelete. Fọdụrụ : {remaining}",
+    giftBasketCardPrompt: "💌 Ị chọrọ itinye kaadị? Zaa ozi gị.",
+    giftBasketConfirm: "🛒 Zaa CONFIRM iji tinye ihe ị chọrọ.",
+    giftBasketCardSet: "💌 E chekwara ozi kaadị.",
+    mealPlanWelcome: "🍽️ Atụmatụ nri : {planName} — mkpokọta izuụka {total}.",
+    mealPlanComposed: "📋 Atụmatụ nri e wughachiri :\n{items}",
+    mealPlanSweepExecuted: "✅ Atụmatụ izuụka rụrụ arụ. E tinyere ihe.",
+    mealPlanSweepSkipped: "⏭ị E gafere (rụchara mgbe oge gachara).",
+    mealPlanCancelled: "❌ Atụmatụ nri kàgburù.",
+    mealPlanConfirm: "🛒 Zaa CONFIRM iji malite.",
+    mealPlanConfirmed: "✅ E kwenyesịrị atụmatụ. Nnyefe mbụ : {date}.",
+    mealPlanOverBudget: "⚠ị Atụmatụ gafere ndelete : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸ị Gbochiri mgbanwe : sweep amalitela.",
+    groupBasketWelcome: "👥 Nchịkọta òtù '{groupName}' — na-anabata ruo {deadline}.",
+    groupBasketInvite: "📩 Ọ kporo gị '{groupName}'. Zaa JOIN.",
+    groupBasketJoined: "✅ Ị banyere '{groupName}'.",
+    groupBasketItemAdded: "➕ Etinyere ihe. Mkpokọta : {total}",
+    groupBasketSplitReady: "📊 Kekọrịta dịla. Onye ọ bụla : {share}",
+    groupBasketPayShare: "💳 Kwụọ ụgwọ gị : {amount}. Zaa PAY.",
+    groupBasketSharePaid: "✅ E kwụọ ụgwọ : {amount}.",
+    groupBasketAllPaid: "🎉 Ọ bụla akwụọla ụgwọ! Onye nchịkwa nwere ike kwenye.",
+    groupBasketExecuted: "✅ E rụrụ ihe òtù !",
+    groupBasketDeadlinePassed: "⏰ Oge gachara. Na-eweghachi ụgwọ.",
+    groupBasketRefunded: "💸 E weghachila : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — se foto friji anyị ga-ewu ụbọ.",
+    fridgeVisionAnalyzed: "🔍 Hụrụ ihe {count} n'ime foto ahụ.",
+    fridgeVisionLowStock: "⚠️ Nke dị ntakịrị: {items}",
+    fridgeVisionEmptyStock: "🚫 Efuru: {items}",
+    fridgeVisionBuildBasket: "🛒 Zaghachi COMPOSE iji wu ụbọ.",
+    fridgeVisionNoItemsFound: "😕 Ahụghị ihe ọ bụla n'ime foto ahụ. Nwaa ọzọ.",
+    budgetLockSet: "🔒 E dere budjet: NGN {budget} kwa {period}.",
+    budgetLockWarning: "⚠️ Ị nọ na {pct}% nke budjet gị. Fọdụrụ: NGN {remaining}.",
+    budgetLockBlocked: "🚫 ị gafere budjet site na NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Nhọrọ dị ọnụ ala: {suggestions}",
+    budgetLockCreditOffer: "💳 Ịkwụ ụdị site na kredit? Zaghachi CREDIT.",
+    budgetLockPaused: "⏸️ E kwụsịtụrụ budjet.",
+    budgetLockCancelled: "❌ E kagburu budjet.",
+    budgetLockStatus: "📊 Budjet: NGN {budget} | E mefuru: NGN {spent} | Fọdụrụ: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Ọnọdụ Ọchịchị Onye Ahịa — dee ebumnuche ire ahịa.",
+    merchantGoalDraftReady: "📋 Draft promo ọma: {title} — ebumnuche {units}.",
+    merchantGoalConfirm: "✅ Zaghachi CONFIRM iji malite.",
+    merchantGoalNudgeSent: "📩 E zigara ozi {count} ndị ụlọ ahịa.",
+    merchantGoalProgress: "📍 Ọganihu: {sold}/{target} ereela.",
+    merchantGoalCompleted: "🎉 E mechaala ebumnuche! {target} ereela nile.",
+    merchantGoalExpired: "⏰ Promọchịn gwụchara.",
+    playbookWelcome: "📖 Akwụkwọ Mmemme — họrọ mmemme.",
+    playbookList: "📋 Akwụkwọ dị: {list}",
+    playbookSelected: "✅ Họrọ: {title} — ihe {itemCount}.",
+    playbookCustomized: "✏️ A rụzuru. Zaghachi CONFIRM.",
+    playbookLearned: "🧠 Ịmụtara ọhụrụ maka {eventType}.",
+    playbookConfirm: "🛒 Zaghachi CONFIRM iji zụta.",
+    playbookConfirmed: "✅ E kwụsịtụrụ akwụkwọ ozi!",
+    // === END W71 photo-budget-merchant-lifeevent ===
+    // === END W70 gift-mealplan-group ===
   },
   // W27: Swahili + Amharic packs (locales extended from 5 → 7).
   sw: {
+    cmdUnknown: "🤔 Sikuelewi amri hiyo — jaribu 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "Thibitisha kitendo hiki? {summary}",
+    cmdExecuted: "✅ Imekamilika: {summary}",
+    cmdFailed: "❌ Imeshindwa: {summary} ({error})",
+    cmdMissingFields: "Bado ninahitaji: {fields}.",
+    cmdAdminOnly: "🔒 Amri hii ni ya msimamizi pekee.",
+    defaultSuggested: "💡 Pendekezo: {value} — {basis}.",
+    defaultCorrectionThanks: "Nimekurekodisha — asante, nitajifunza.",
     greeting: "Karibu {businessName}! Tunaweza kukusaidia vipi leo?",
     menuLabels: {
       shop: "Nunua bidhaa",
@@ -273,8 +938,115 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "Imelipwa kwa mkopo — tarehe ya mwisho {dueDate}. Lipa kabla ya tarehe hiyo kuendelea kuagiza.",
     imageProcessingFailed: "Samahani — sikuweza kuchakata picha hiyo. Tuma tena, au andika unachotafuta. 📷",
     ageGatePrompt: "🔞 Bidhaa moja au zaidi kwenye mkoba wako{items} zina kikomo cha umri. Thibitisha kuwa una miaka {age} au zaidi kwa kujibu \"NDIYO {age}+\" ili kukamilisha agizo lako.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Kikapu cha Lengo — niambie unachotengeneza au kununulia nini, nitanjengea kikapu.",
+    goalBasketClarify: "🤔 Nahitaji habari zaidi: {question}",
+    goalBasketDecomposed: "📋 Haya ndiyo utakayohitaji:\n{needs}",
+    goalBasketMatched: "✅ Vitu vilivyopatikana:\n{items}\n\nJumla: {total}",
+    goalBasketUnmatched: "⚠️ Hatukuweza kupata: {items}\nNijuue ikiwa unataka kitu kingine.",
+    goalBasketAddons: "💡 Mapendekezo ya ziada:\n{addons}",
+    goalBasketServices: "👨‍🍳 Huduma: Mpishi {chef} | Mnunuzi {shopper} | Usafirishaji {delivery}",
+    goalBasketConfirm: "🛒 Tayari kuagiza? Jibu CONFIRM kuweka maagizo na mchuuzi {merchantCount}.",
+    goalBasketConfirmed: "✅ Maagizo yamewekwa!\n{orders}",
+    goalBasketCancelled: "❌ Kikapu cha lengo kimeghairiwa. Anza tena wakati wowote.",
+    goalBasketDoubleConfirm: "⚠️ Maagizo haya yalithibitishwa tayari. Hakuna nakala zilizoundwa.",
+    goalBasketNeedHeadcount: "Ni kwa watu wangapi hili?",
+    goalBasketNeedTiming: "Unahitaji lini hili? (mfano, kesho jioni, Jumamosi asubuhi)",
+    goalBasketLLMDown: "🤒 Msaidizi wetu wa akili anapumzika. Hiki ni kikapu cha kawaida cha {goal}:\n{needs}",
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Tukio-katika-Sanduku — niambie aina ya tukio, mahali, na idadi ya wageni.",
+    eventBoxClarifyLocation: "Tukio liko wapi? (mji au eneo)",
+    eventBoxClarifyGuestCount: "Wageni wangapi?",
+    eventBoxClarifyDate: "Tukio linapotokea lini?",
+    eventBoxServicesMatched: "🎪 Huduma zinazolingana:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ Hatukuweza kupata huduma ya: {items}",
+    eventBoxConfirm: "🛒 Tayari kuweka? Jibu CONFIRM.",
+    eventBoxConfirmed: "✅ Huduma zimewekwa: {count} mtoa huduma amepokea taarifa.",
+    eventBoxSetupService: "Huduma ya usanidi",
+    eventBoxCleanupService: "Huduma ya usafi",
+    restockWelcome: "📦 Jaza Stoo — ninakagua hisa na ishara za mahitaji.",
+    restockComposed: "📋 Mapendekezo ya kujaza stoo:",
+    restockLowCover: "Hisa chini",
+    restockDemandSignal: "Mahitaji makubwa",
+    restockCreditCap: "💳 Kikomo cha mkopo: NGN {limit} | Ipo: NGN {available}",
+    restockConfirm: "Jibu CONFIRM niandike maagizo ya ununuzi.",
+    restockConfirmed: "✅ Maagizo ya kujaza stoo yameandikwa. Yacheki Procurement Hub.",
+    restockNoSignals: "Hakuna ishara za kujaza stoo kwa sasa — hisa zako ni nzuri!",
+    voiceOrderFailed: "Samahani, sikuweza kuelewa ujumbe wa sauti — tafadhali andika maagizo yako.",
+    voiceOrderTranscribed: "🎤 Nimesikia: \"{transcript}\" — ninajenga kikapu chako.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Zawadi kwa {occasion} — tukoanza kukusanya kwa {recipient}.",
+    giftBasketMatched: "✅ Vitu vilivyo patikana :\n{items}\n\nJumla : {total}",
+    giftBasketUnmatched: "⚠️ Hakuna : {items}",
+    giftBasketAddons: "💡 Mapendekezo ya ziada :\n{addons}",
+    giftBasketOverBudget: "⚠️ Imepita bajeti ya {total} (bajeti : {budget}).",
+    giftBasketUnderBudget: "✅ Ndani ya bajeti. Ilibaki : {remaining}",
+    giftBasketCardPrompt: "💌 Unataka kuongeza kadi? Jibu na ujumbe wako.",
+    giftBasketConfirm: "🛒 Jibu CONFIRM kuweka oda.",
+    giftBasketCardSet: "💌 Ujumbe wa kadi umehifadhiwa.",
+    mealPlanWelcome: "🍽️ Mpango wa chakula : {planName} — jumla ya wiki {total}.",
+    mealPlanComposed: "📋 Mpango wa chakula umeandaliwa :\n{items}",
+    mealPlanSweepExecuted: "✅ Mpango wa wiki umetekelezwa. Oda imewekwa.",
+    mealPlanSweepSkipped: "⏭️ Umerukwa (ilichinwa baada ya muda).",
+    mealPlanCancelled: "❌ Mpango wa chakula umeghairiwa.",
+    mealPlanConfirm: "🛒 Jibu CONFIRM kuanza.",
+    mealPlanConfirmed: "✅ Mpango umethibitishwa. Uwasilishaji wa kwanza : {date}.",
+    mealPlanOverBudget: "⚠️ Mpango umezidi bajeti : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Kuhariri kimezuiwa : sweep imeanza.",
+    groupBasketWelcome: "👥 Kikapu cha kikundi '{groupName}' — kukusanya hadi {deadline}.",
+    groupBasketInvite: "📩 Umealikwa '{groupName}'. Jibu JOIN.",
+    groupBasketJoined: "✅ Umejiunga '{groupName}'.",
+    groupBasketItemAdded: "➕ Kimeongezwa. Jumla : {total}",
+    groupBasketSplitReady: "📊 Mgawanyo tayari. Kila mtu : {share}",
+    groupBasketPayShare: "💳 Lipa fungu lako : {amount}. Jibu PAY.",
+    groupBasketSharePaid: "✅ Fungu limelipwa : {amount}.",
+    groupBasketAllPaid: "🎉 Wote wamelipa! Msimamizi anaweza kuthibitisha.",
+    groupBasketExecuted: "✅ Oda ya kikundi imetekelezwa !",
+    groupBasketDeadlinePassed: "⏰ Muda umepita. Kurudisha fedha.",
+    groupBasketRefunded: "💸 Imerejeshwa : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — piga picha ya friji nami nita chakula.",
+    fridgeVisionAnalyzed: "🔍 Vipengele {count} vilivyoonekana.",
+    fridgeVisionLowStock: "⚠️ Stock kidogo: {items}",
+    fridgeVisionEmptyStock: "🚫 Hakuna: {items}",
+    fridgeVisionBuildBasket: "🛒 Jibu COMPOSE kuunda kikapu.",
+    fridgeVisionNoItemsFound: "😕 Sikuweza kutambua chochote. Jaribu tena.",
+    budgetLockSet: "🔒 Bajeti imewekwa: NGN {budget} kwa {period}.",
+    budgetLockWarning: "⚠️ Uko {pct}% ya bajeti yako. Iliyobaki: NGN {remaining}.",
+    budgetLockBlocked: "🚫 Umezidi bajeti kwa NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Mbadala rahisi: {suggestions}",
+    budgetLockCreditOffer: "💳 Lipa tofauti kwa mkopo? Jibu CREDIT.",
+    budgetLockPaused: "⏸️ Bajeti imesitishwa.",
+    budgetLockCancelled: "❌ Bajeti imeghairiwa.",
+    budgetLockStatus: "📊 Bajeti: NGN {budget} | Iliyotumika: NGN {spent} | Iliyobaki: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Lengo la Mwuzaji — weka lengo la mauzo.",
+    merchantGoalDraftReady: "📋 Rasimu ya promo tayari: {title} — lengo {units}.",
+    merchantGoalConfirm: "✅ Jibu CONFIRM kuwezesha.",
+    merchantGoalNudgeSent: "📩 Ujumbe umetumwa kwa wanunuzi {count}.",
+    merchantGoalProgress: "📈 Maendeleo: {sold}/{target} vimeuzwa.",
+    merchantGoalCompleted: "🎉 Lengo limekamilika! {target} vimeuzwa vyote.",
+    merchantGoalExpired: "⏰ Kampeni imekwisha.",
+    playbookWelcome: "📖 Vitabu vya Matukio — chagua tukio.",
+    playbookList: "📋 Vitabu vilivyopo: {list}",
+    playbookSelected: "✅ Umechagua: {title} — vipengele {itemCount}.",
+    playbookCustomized: "✏️ Umebadilisha. Jibu CONFIRM.",
+    playbookLearned: "🧠 Kiolezo kipya kimejifunza kwa {eventType}.",
+    playbookConfirm: "🛒 Jibu CONFIRM kuagiza.",
+    playbookConfirmed: "✅ Maagizo ya kitabu yamefanywa!",
+    // === END W71 photo-budget-merchant-lifeevent ===
+    // === END W70 gift-mealplan-group ===
   },
   am: {
+    cmdUnknown: "🤔 ያን ትእዛዝ አልገባኝም — 'create invoice'፣ 'wallet balance'፣ 'order status' ይሞክሩ።",
+    cmdConfirmPrompt: "ይህን እርምጃ አረጋግጥ? {summary}",
+    cmdExecuted: "✅ ተጠናቋል: {summary}",
+    cmdFailed: "❌ አልተሳካም: {summary} ({error})",
+    cmdMissingFields: "አሁንም ያስፈልገኛል: {fields}.",
+    cmdAdminOnly: "🔒 ይህ ትእዛዝ ለአስተዳዳሪ ብቻ ነው።",
+    defaultSuggested: "💡 ምክር: {value} — {basis}.",
+    defaultCorrectionThanks: "ተመዝግቧል — አመሰግናለሁ፣ እማራለሁ።",
     greeting: "እንኳን ወደ {businessName} በደህና መጡ! ዛሬ እንዴት ልንረዳዎት እንችላለን?",
     menuLabels: {
       shop: "ምርቶችን ይግዙ",
@@ -302,12 +1074,119 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "በብድር ተከፍሏል — የክፍያ ቀን {dueDate}። ማዘዝዎን ለመቀጠል እስከ ቀኑ ይክፈሉ።",
     imageProcessingFailed: "ይቅርታ — ያንን ፎቶ ማስራት አልቻልኩም። እንደገና ይላኩት፣ ወይም የሚፈልጉትን ይጻፉ። 📷",
     ageGatePrompt: "🔞 በጋሪዎ ውስጥ ያሉ አንድ ወይም ተጨማሪ ዕቃዎች{items} የዕድሜ ገደብ አላቸው። ትእዛዝዎን ለማጠናቀቅ {age} ዓመት ወይም ከዚያ በላይ መሆንዎን \"አዎ {age}+\" ብለው ይምለሱ።",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 ዒላማ ባስኬት — ምን እንደምትሰሩ ወይም ለምን እንደምትገዙኝ ንገረኝ፣ ባስኬቱን እሰራለሁ።",
+    goalBasketClarify: "🤔 ትንሽ ተጨማሪ መረጃ ያስፈልገኛል: {question}",
+    goalBasketDecomposed: "📋 የሚያስፈልጉዎት ነገሮች:\n{needs}",
+    goalBasketMatched: "✅ የተገኙ ዕቃዎች:\n{items}\n\nጠቅላላ: {total}",
+    goalBasketUnmatched: "⚠️ ማግኘት አልቻልንም: {items}\nሌላ ነገር ቢፈልጉ ንገሩኝ።",
+    goalBasketAddons: "💡 የተጠቆሙ ተጨማሪዎች:\n{addons}",
+    goalBasketServices: "👨‍🍳 አገልግሎቶች: ሼፍ {chef} | ገዢ {shopper} | አድራሻ {delivery}",
+    goalBasketConfirm: "🛒 ትእዛዝ ለመስጠት ዝግጁ ነዎት? አረጋግጥ በማለት ምላሽ ይስጡ ለ {merchantCount} ነጋዴዎች።",
+    goalBasketConfirmed: "✅ ትእዛዞች ተሰጥተዋል!\n{orders}",
+    goalBasketCancelled: "❌ የዒላማ ባስኬት ተሰርዟል። በማንኛውም ጊዜ እንደገና ይጀምሩ።",
+    goalBasketDoubleConfirm: "⚠️ እነዚህ ትእዛዞች ቀደም ሲል ተረጋግጠዋል። ድግግሞቶች አልተፈጠሩም።",
+    goalBasketNeedHeadcount: "ለስንት ሰዎች ነው ይህ?",
+    goalBasketNeedTiming: "ይህን የት ጊዜ ያስፈልግዎታል? (ምሳሌ፣ ነገ ማታ፣ ቅዳሜ ጠዋት)",
+    goalBasketLLMDown: "🤖 ብልህ ረዳታችን እያረፈ ነው። ለ {goal} መደበኛ ባስኬት:\n{needs}",
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 ክስተት-በ-ሳጥን — የክስተቱን ዓይነት፣ ቦታ፣ እና የእንግዶች ብዛት ንገረኝ።",
+    eventBoxClarifyLocation: "ክስተቱ የት ነው? (ከተማ ወይም አካባቢ)",
+    eventBoxClarifyGuestCount: "ስንት እንግዶች?",
+    eventBoxClarifyDate: "ክስተቱ መቼ ነው?",
+    eventBoxServicesMatched: "🎪 የሚስማሙ አገልግሎቶች:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ አገልግሎት አላገኘንም: {items}",
+    eventBoxConfirm: "🛒 ለማስተዋወቅ ዝግጁ ነዎት? CONFIRM በማለት ይመልሱ።",
+    eventBoxConfirmed: "✅ አገልግሎቶች ተይዘዋል: {count} አቅራቢዎች ዜናውን ሰምተዋል።",
+    eventBoxSetupService: "የማዋቀር አገልግሎት",
+    eventBoxCleanupService: "የጽዳት አገልግሎት",
+    restockWelcome: "📦 ሱቅ ሙላ — ምርቶችን እና ፍላጎቶችን እየተመረመርሁ ነው።",
+    restockComposed: "📋 የሱቅ ሙላ አስተያየቶች:",
+    restockLowCover: "ዝቅተኛ ምርት",
+    restockDemandSignal: "ከፍተኛ ፍላጎት",
+    restockCreditCap: "💳 የብድር ወሰን: NGN {limit} | ያለ: NGN {available}",
+    restockConfirm: "CONFIRM በማለት ግዢ ትዕዛዞችን ለማዘጋጀት ይመልሱ።",
+    restockConfirmed: "✅ ግዢ ትዕዛዞች ተዘጋጅተዋል። በProcurement Hub ይመልከቱ።",
+    restockNoSignals: "አሁን የሱቅ ሙላ ምልክቶች የሉም — ምርቶችዎ በቂ ናቸው!",
+    voiceOrderFailed: "ይቅርታ፣ ያንን የድምጽ ማስታወሻ ማስተናገድ አልቻልኩም — እባክዎ ትዕዛዝዎን ይጻፉ።",
+    voiceOrderTranscribed: "🎤 ሰምቻለሁ: \"{transcript}\" — ባስኬትዎን እያዘጋጀሁ ነው።",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 ስጦታ ለ {occasion} — ለ {recipient} ጥቅል እየገነባን ነው።",
+    giftBasketMatched: "✅ የተዛመዱ ስጦታዎች :\n{items}\n\nጠቅላላ : {total}",
+    giftBasketUnmatched: "⚠️ አልተገኙም : {items}",
+    giftBasketAddons: "💡 ተጨማሪዎች :\n{addons}",
+    giftBasketOverBudget: "⚠️ በ {total} በጀትን አልፏል (በጀት : {budget}).",
+    giftBasketUnderBudget: "✅ በውስጥ በጀት። የቀረ : {remaining}",
+    giftBasketCardPrompt: "💌 የሰላምታ ካርድ መጨመር ትፈልጋለህ? በመልእክትህ መልስ።",
+    giftBasketConfirm: "🛒 ለማዘዝ CONFIRM በማለት መልስ።",
+    giftBasketCardSet: "💌 የካርድ መልእክት ተቀምጧል።",
+    mealPlanWelcome: "🍽️ የምግብ እቅድ : {planName} — የሳምንቱ ጠቅላላ {total}.",
+    mealPlanComposed: "📋 የምግብ እቅድ ተዘጋጅቷል :\n{items}",
+    mealPlanSweepExecuted: "✅ የሳምንቱ እቅድ ተፈጽሟል። ትዕዛዝ ተሰጥቷል።",
+    mealPlanSweepSkipped: "⏭️ ተዘላልፏል (ከጊዜው በኋላ ተስተካክሏል).",
+    mealPlanCancelled: "❌ የምግብ እቅድ ተሰርዟል።",
+    mealPlanConfirm: "🛒 ለመጀመር CONFIRM በማለት መልስ።",
+    mealPlanConfirmed: "✅ እቅድ ተፅድቋል። መጀመሪያ አቅርቦት : {date}.",
+    mealPlanOverBudget: "⚠️ እቅድ በጀትን አልፏል : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ ማስተካከል ታግዷል : sweep ጀምሯል።",
+    groupBasketWelcome: "👥 የቡድን ዕቃዎች '{groupName}' — እስከ {deadline} ድረስ እየሰበሰብን ነው።",
+    groupBasketInvite: "📩 ወደ '{groupName}' ተጋብዘዋል። ለመግባት JOIN በማለት መልስ።",
+    groupBasketJoined: "✅ '{groupName}' ገብተዋል።",
+    groupBasketItemAdded: "➕ ዕቃ ታክሏል። ጠቅላላ : {total}",
+    groupBasketSplitReady: "📊 ክፍፍል ዝግጁ። እያንዳንዱ : {share}",
+    groupBasketPayShare: "💳 የእርስዎን ክፍል ይክፈሉ : {amount}. ለማረጋገጥ PAY በማለት መልስ።",
+    groupBasketSharePaid: "✅ ክፍል ተከፍሏል : {amount}.",
+    groupBasketAllPaid: "🎉 ሁሉም ከፈሉ! አስተዳዳሪ አሁን ትዕዛዝ መፍረም ይችላል።",
+    groupBasketExecuted: "✅ የቡድን ትዕዛዝ ተፈጽሟል !",
+    groupBasketDeadlinePassed: "⏰ ጊዜው አልፏል። የከፈሉትን ገንዘብ በመመለስ ላይ።",
+    groupBasketRefunded: "💸 ተመላሽ ተደርጓል : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — የፍሪጅዎን ፎቶ ይውሰዱ እና እኔ ቅሪተ ዕቃ እገነባለሁ.",
+    fridgeVisionAnalyzed: "🔍 በፎቶው ውስጥ {count} እቃዎች ተገኝተዋል.",
+    fridgeVisionLowStock: "⚠️ ዝቅተኛ ምርት: {items}",
+    fridgeVisionEmptyStock: "🚫 ባዶ: {items}",
+    fridgeVisionBuildBasket: "🛒 ቅሪተ ዕቃ ለመገንባት COMPOSE ይመልሱ.",
+    fridgeVisionNoItemsFound: "😕 በፎቶው ውስጥ ምንም አላገኘሁም. እንደገና ይሞክሩ.",
+    budgetLockSet: "🔒 በጀት ተቆልፏል: NGN {budget} በ{period}.",
+    budgetLockWarning: "⚠️ የእርስዎ በጀት {pct}% ጥቅም ላይ ውሏል. የቀረ: NGN {remaining}.",
+    budgetLockBlocked: "🚫 በ NGN {overspend} በጀቱን አልፈዋል.",
+    budgetLockSubstitutions: "💡 በቂ ዋጋ ያላቸው ምትክዎች: {suggestions}",
+    budgetLockCreditOffer: "💳 ልዩነቱን በብድር መክፈል ይፈልጋሉ? CREDIT ይመልሱ.",
+    budgetLockPaused: "⏸️ በጀቱ ተቆራርጧል.",
+    budgetLockCancelled: "❌ በጀቱ ተሰርዟል.",
+    budgetLockStatus: "📊 በጀት: NGN {budget} | የተጠቀሙት: NGN {spent} | የቀረ: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 የነጋዴ ግብ — የሽያጭ ግብ ያዘጋጁ.",
+    merchantGoalDraftReady: "📋 የማስተዋወቂያ ድርድር ተዘጋጅቷል: {title} — ግብ {units}.",
+    merchantGoalConfirm: "✅ ለማንቃት CONFIRM ይመልሱ.",
+    merchantGoalNudgeSent: "📩 ለ {count} ገበያተኞች መልእክት ተልኳል.",
+    merchantGoalProgress: "📈 እድገት: {sold}/{target} ተሸጧል.",
+    merchantGoalCompleted: "🎉 ግብ ተሳክቷል! {target} ሁሉ ተሸጧል.",
+    merchantGoalExpired: "⏰ ዘመቻው አልቋል.",
+    playbookWelcome: "📖 የኅልውና ዝርዝሮች — ክስተት ይምረጡ.",
+    playbookList: "📋 ያሉ ዝርዝሮች: {list}",
+    playbookSelected: "✅ ተመርጧል: {title} — {itemCount} እቃዎች.",
+    playbookCustomized: "✏️ ተስተካክሏል. CONFIRM ይመልሱ.",
+    playbookLearned: "🧠 ለ {eventType} አዲስ ካላቀረበ ትምህርት.",
+    playbookConfirm: "🛒 ለማዘዝ CONFIRM ይመልሱ.",
+    playbookConfirmed: "✅ የዝርዝር ትዕዛዞች ተሰርተዋል!",
+    // === END W71 photo-budget-merchant-lifeevent ===
+    // === END W70 gift-mealplan-group ===
   },
   // === W49 I18N-PCM === Nigerian Pidgin pack. Tone follows the onboarding
   // copilot pcm pack (onboardingCopilot/language.ts). consentPrompt MUST keep
   // the literal word "WhatsApp" — telegramInbound does a WhatsApp→Telegram
   // string swap on it (I18N-8).
   pcm: {
+    cmdUnknown: "🤔 I no grab dat command — try 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "You confirm dis action? {summary}",
+    cmdExecuted: "✅ Done: {summary}",
+    cmdFailed: "❌ E no work: {summary} ({error})",
+    cmdMissingFields: "I still need: {fields}.",
+    cmdAdminOnly: "🔒 Na admin only fit run dat one.",
+    defaultSuggested: "💡 Suggestion: {value} — {basis}.",
+    defaultCorrectionThanks: "I don note am — thanks, I go learn from am.",
     greeting: "How far! Welcome to {businessName}! Wetin you need today?",
     menuLabels: {
       shop: "Buy tins / see products",
@@ -336,6 +1215,106 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     paidViaCredit: "Paid via credit — e due {dueDate}. Pay before the due date make you fit dey order.",
     imageProcessingFailed: "Sorry — I no fit process dat photo. Send am again, or type wetin you dey find. 📷",
     ageGatePrompt: "🔞 Some items for your cart{items} na for adults only. Confirm say you don reach {age} years by replying \"YES {age}+\" make you complete your order.",
+    // === W68 goal-basket ===
+    goalBasketWelcome: "🎯 Goal Basket — tell me wetin you dey make or buy for, I go build the basket.",
+    goalBasketClarify: "🤔 I need small more info: {question}",
+    goalBasketDecomposed: "📋 Here wetin you go need:\n{needs}",
+    goalBasketMatched: "✅ Matched items:\n{items}\n\nTotal: {total}",
+    goalBasketUnmatched: "⚠️ We no fit find: {items}\nLet me know if you want something else.",
+    goalBasketAddons: "💡 Suggested add-ons:\n{addons}",
+    goalBasketServices: "👨‍🍳 Services: Chef {chef} | Shopper {shopper} | Delivery {delivery}",
+    goalBasketConfirm: "🛒 Ready to order? Reply CONFIRM make you place orders with {merchantCount} merchant(s).",
+    goalBasketConfirmed: "✅ Orders don land!\n{orders}",
+    goalBasketCancelled: "❌ Goal basket cancelled. Start again anytime.",
+    goalBasketDoubleConfirm: "⚠️ These orders don confirm already. No duplicates created.",
+    goalBasketNeedHeadcount: "How many people dis wan dey for?",
+    goalBasketNeedTiming: "When you need dis one? (e.g., tomorrow evening, Saturday morning)",
+    goalBasketLLMDown: "🤖 Our smart assistant dey rest. Here na standard basket for {goal}:\n{needs}",
+
+    // === W69 event-restock-voice ===
+    eventBoxWelcome: "🎉 Event-in-a-Box — tell me wetin you dey celebrate, where, and how many people.",
+    eventBoxClarifyLocation: "Where the event dey? (city or area)",
+    eventBoxClarifyGuestCount: "How many guests?",
+    eventBoxClarifyDate: "When the event dey?",
+    eventBoxServicesMatched: "🎪 Services wey match:\n{services}",
+    eventBoxServiceUnmatched: "⚠️ We no find service for: {items}",
+    eventBoxConfirm: "🛒 Ready to book? Reply CONFIRM.",
+    eventBoxConfirmed: "✅ Event services don book: {count} provider(s) don hear.",
+    eventBoxSetupService: "Setup service",
+    eventBoxCleanupService: "Cleanup service",
+    restockWelcome: "📦 Restock-my-Shop — I dey check your stock and demand signals.",
+    restockComposed: "📋 Restock suggestions:",
+    restockLowCover: "Low stock",
+    restockDemandSignal: "High demand",
+    restockCreditCap: "💳 Credit limit: NGN {limit} | Available: NGN {available}",
+    restockConfirm: "Reply CONFIRM make I draft purchase orders.",
+    restockConfirmed: "✅ Restock POs don draft. Check am for Procurement Hub.",
+    restockNoSignals: "No restock signals right now — your stock dey okay!",
+    voiceOrderFailed: "Sorry, I no fit understand that voice note — abeg type your order.",
+    voiceOrderTranscribed: "🎤 I hear: \"{transcript}\" — I dey build your basket now.",
+
+    // === W70 gift-mealplan-group ===
+    giftBasketWelcome: "🎁 Gift for {occasion} — I dey build bundle for {recipient}.",
+    giftBasketMatched: "✅ We don find :\n{items}\n\nTotal : {total}",
+    giftBasketUnmatched: "⚠️ We no see : {items}",
+    giftBasketAddons: "💡 Suggested add-ons :\n{addons}",
+    giftBasketOverBudget: "⚠️ Done pass budget by {total} (budget : {budget}).",
+    giftBasketUnderBudget: "✅ Inside budget. Remaining : {remaining}",
+    giftBasketCardPrompt: "💌 You wan add greeting card? Reply with your message.",
+    giftBasketConfirm: "🛒 Reply CONFIRM to place order.",
+    giftBasketCardSet: "💌 Card message don save.",
+    mealPlanWelcome: "🍽️ Meal Plan : {planName} — weekly total {total}.",
+    mealPlanComposed: "📋 Meal plan don arrange :\n{items}",
+    mealPlanSweepExecuted: "✅ Weekly meal plan don execute. Order don place.",
+    mealPlanSweepSkipped: "⏭️ We skip am (dem edit after cutoff).",
+    mealPlanCancelled: "❌ Meal plan don cancel.",
+    mealPlanConfirm: "🛒 Reply CONFIRM to start.",
+    mealPlanConfirmed: "✅ Meal plan confirmed. First delivery : {date}.",
+    mealPlanOverBudget: "⚠️ Meal plan pass budget : {total} > {budget}.",
+    mealPlanEditBlocked: "⏸️ Edit blocked : sweep don start.",
+    groupBasketWelcome: "👥 Group Basket '{groupName}' — dey collect items till {deadline}.",
+    groupBasketInvite: "📩 Dem invite you to '{groupName}'. Reply JOIN.",
+    groupBasketJoined: "✅ You don join '{groupName}'.",
+    groupBasketItemAdded: "➕ Item don add. Total : {total}",
+    groupBasketSplitReady: "📊 Split ready. Each person : {share}",
+    groupBasketPayShare: "💳 Pay your share : {amount}. Reply PAY.",
+    groupBasketSharePaid: "✅ Share paid : {amount}.",
+    groupBasketAllPaid: "🎉 Everybody don pay! Admin fit confirm order now.",
+    groupBasketExecuted: "✅ Group order don execute !",
+    groupBasketDeadlinePassed: "⏰ Time don pass. Dey refund people wey pay.",
+    groupBasketRefunded: "💸 Refund don process : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — snap foto of your fridge make I build basket for you.",
+    fridgeVisionAnalyzed: "🔍 I see {count} items for the photo.",
+    fridgeVisionLowStock: "⚠️ Things don dey finish: {items}",
+    fridgeVisionEmptyStock: "🚫 Done finish: {items}",
+    fridgeVisionBuildBasket: "🛒 Reply COMPOSE make I build basket.",
+    fridgeVisionNoItemsFound: "😕 I no fit see anything for the photo. Try again with better light.",
+    budgetLockSet: "🔒 Budget don lock: NGN {budget} per {period}.",
+    budgetLockWarning: "⚠️ You don reach {pct}% of your budget. Remaining: NGN {remaining}.",
+    budgetLockBlocked: "🚫 You don pass budget by NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Cheaper options: {suggestions}",
+    budgetLockCreditOffer: "💳 You wan pay the rest with credit? Reply CREDIT.",
+    budgetLockPaused: "⏸️ Budget don pause.",
+    budgetLockCancelled: "❌ Budget don cancel.",
+    budgetLockStatus: "📊 Budget: NGN {budget} | Spent: NGN {spent} | Remaining: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Merchant Goal Mode — set target make we run promo.",
+    merchantGoalDraftReady: "📋 Promo draft ready: {title} — target {units} units.",
+    merchantGoalConfirm: "✅ Reply CONFIRM to start the promo.",
+    merchantGoalNudgeSent: "📩 We don send message to {count} buyers.",
+    merchantGoalProgress: "📈 Progress: {sold}/{target} units sold.",
+    merchantGoalCompleted: "🎉 Goal don complete! All {target} units don sell.",
+    merchantGoalExpired: "⏰ Campaign don expire.",
+    playbookWelcome: "📖 Life Event Playbooks — pick event wey you dey plan.",
+    playbookList: "📋 Playbooks wey dey: {list}",
+    playbookSelected: "✅ You pick: {title} — {itemCount} items loaded.",
+    playbookCustomized: "✏️ You don customize am. Reply CONFIRM.",
+    playbookLearned: "🧠 New template don learn for {eventType}.",
+    playbookConfirm: "🛒 Reply CONFIRM to place order.",
+    playbookConfirmed: "✅ Playbook orders don place!",
+    // === END W71 photo-budget-merchant-lifeevent ===
+    // === END W70 gift-mealplan-group ===
   },
 };
 
@@ -441,7 +1420,12 @@ function scoreLocales(lower: string): Record<Locale, number> {
       // to terminate the token), misdetecting a customer's FIRST message as
       // Hausa and persisting the wrong locale for 30 days. Mirrors the copilot
       // detector (services/onboardingCopilot/language.ts).
-      const re = new RegExp(`(^|[^a-zà-ỹ'])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-zà-ỹ']|$)`, "i");
+      // === W60 VERIFY (J533 flake): digits are word chars too — random
+      // referral codes like "REF-EH7JPQ" put ha "eh" / yo "ra" / pcm "na" at
+      // a digit "boundary" and mis-detected a weak locale, so the MSG-23
+      // low-confidence picker hijacked the DEAL/REF inbound grammar. Same
+      // root cause as the W55 J545 fix in routers/nlp.ts detectLanguage. ===
+      const re = new RegExp(`(^|[^a-zà-ỹ'0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-zà-ỹ'0-9]|$)`, "i");
       if (re.test(lower)) scores[lang] += w.includes(" ") ? 2 : 1.5;
     }
   }
@@ -793,6 +1777,19 @@ export type MessageKey =
   // (WA+TG+SMS keyword + USSD read-only balance query)
   | "walletBalanceLine" | "walletBalanceNone" | "walletLedgerHeader"
   | "walletLedgerEntry"
+  // === W58 statements === merchant "statement" keyword (WA+TG, admin-phone)
+  | "walletStatementReady" | "walletStatementNoWallet" | "walletStatementBadMonth"
+  | "walletStatementFailed"
+  // === END W58 statements ===
+  // === W59 banking-pos === merchant banking keywords (WA+TG, admin-phone)
+  // + low-float alert + POS charge receipt
+  | "bankAccountsNone" | "bankAccountsHeader" | "bankAccountLine"
+  | "cicoUsage" | "cicoStarted" | "cicoConfirmed" | "cicoNotFound" | "cicoFailed"
+  | "floatLine" | "floatLowFlag"
+  | "posUsage" | "posSessionReady" | "posChargeReceipt"
+  | "posUssdNotFound" | "posUssdInsufficient" | "posUssdRetry" | "posUssdPaid" | "posUssdMerchantOnly"
+  | "agentLowFloatAlert" | "agentBankingDisabled"
+  // === END W59 banking-pos ===
   // === W56 credit === merchant credit-intelligence chat keywords (WA+TG)
   | "creditScoreLine" | "creditScoreNotFound" | "creditScoreUsage"
   | "bureauConsentPrompt" | "bureauConsentRecorded" | "bureauConsentRequired"
@@ -803,7 +1800,17 @@ export type MessageKey =
   | "bureauPullSummary" | "bureauPullFailed"
   // === W56 credit (Feature 3) === servicing notices (fee adjust /
   // reschedule / grace period) — buyer-facing, WA+TG parity, fail-open
-  | "creditFeeAdjusted" | "creditRescheduled" | "creditGraceExtended";
+  | "creditFeeAdjusted" | "creditRescheduled" | "creditGraceExtended"
+  // === W64 intelligence === R1 chat recs + R9 proactive nudges (WA+TG)
+  | "alsoBoughtHeader" | "alsoBoughtLine" | "reorderAgainHeader"
+  | "nudgeLowStock" | "nudgeOrderAging" | "nudgePaymentDue" | "nudgeCreditOffer"
+  // === W65 conversational === R7 command bar + R10 smart defaults (web + WA/TG-ready)
+  | "cmdUnknown" | "cmdConfirmPrompt" | "cmdExecuted" | "cmdFailed"
+  | "cmdMissingFields" | "cmdAdminOnly"
+  | "defaultSuggested" | "defaultCorrectionThanks"
+  // === W66 learning === R6 restock drafts + buyer reorder nudges, R8(d)
+  // zero-result demand digest (WA+TG parity, weekly-idempotent)
+  | "restockDraftNudge" | "reorderNudge" | "demandDigest";
 
 export type MessageCatalog = Record<MessageKey, string>;
 
@@ -922,6 +1929,34 @@ const EN_CATALOG: MessageCatalog = {
   walletBalanceNone: "👛 You don't have a wallet with this store yet — refunds and store credit land here.",
   walletLedgerHeader: "Recent wallet activity:",
   walletLedgerEntry: "{sign}{amount} — {reason} ({date})",
+  // === W58 statements ===
+  walletStatementReady: "📄 Wallet statement {period}: opening {opening}, closing {closing}. The PDF is on its way as a document.",
+  walletStatementNoWallet: "📄 No merchant wallet found for this store yet — a wallet is created when your first order is processed.",
+  walletStatementBadMonth: "📄 Which month? Reply e.g. STATEMENT 2025-08 or STATEMENT AUGUST.",
+  walletStatementFailed: "📄 I could not generate that statement right now — please try again in a moment.",
+  // === W59 banking-pos ===
+  bankAccountsNone: "🏦 No payout accounts yet — add one from the Merchant Wallet page (verified by bank name enquiry).",
+  bankAccountsHeader: "🏦 Payout accounts:",
+  bankAccountLine: "{primary} {label} — {number} ({name})",
+  cicoUsage: "💵 Usage: CASH IN <phone> <amount> or CASH OUT <phone> <amount>, then CONFIRM CICO-<ref>.",
+  cicoStarted: "💵 {amount} for {phone} parked. Reply CONFIRM {ref} within 10 minutes to execute.",
+  cicoConfirmed: "✅ {ref} completed: {amount}. Commission {commission}. Float now {float}.",
+  cicoNotFound: "❌ No pending transaction found (it may have expired) — start again with CASH IN/OUT.",
+  cicoFailed: "❌ Transaction failed: {reason}. No money moved.",
+  floatLine: "🏪 Float: {float}. Today: in {in}, out {out}, commission {commission}.{low}",
+  floatLowFlag: " ⚠️ LOW FLOAT — top up soon.",
+  posUsage: "💳 Usage: PAY BY POS <amount> — e.g. PAY BY POS 5000.",
+  posSessionReady: "💳 POS session ready: {amount} — code *{code}* (ref {ref}). Customer pays by card/USSD within 15 minutes.",
+  posChargeReceipt: "💳 POS payment received: {amount} (ref {ref}).",
+  posUssdNotFound: "No pending POS payment with that code. Check the 6-digit code and try again.",
+  posUssdInsufficient: "Insufficient wallet balance for this POS payment.",
+  posUssdRetry: "Payment could not be completed right now — please dial again (you will not be charged twice).",
+  posUssdPaid: "✅ Paid {amount} (ref {ref}). Thank you!",
+  posUssdMerchantOnly: "Only the merchant can create a POS session. Ask the store to generate a code.",
+  agentLowFloatAlert: "⚠️ Agent float is low: {float} (threshold {threshold}). Please top up your float wallet.",
+  agentBankingDisabled: "💵 Agent banking is not enabled for this store.",
+  // === END W59 banking-pos ===📄 I could not generate that statement right now — please try again in a moment.",
+  // === END W58 statements ===
   // === W56 credit ===
   creditScoreLine: "📊 Credit score for {subject}: {score}/1000 (grade {grade}).",
   creditScoreNotFound: "I couldn't find a customer matching {ref} for this store.",
@@ -941,6 +1976,29 @@ const EN_CATALOG: MessageCatalog = {
   creditFeeAdjusted: "📉 Your credit facility fee changed from {oldBps} to {newBps} bps — applies to future draws only. Reason: {reason}",
   creditRescheduled: "📅 Your installment plan was rescheduled: {count} future payment(s) updated (fee change {delta}). Reason: {reason}",
   creditGraceExtended: "⏳ Your credit due dates were extended by {days} day(s) on {count} open draw(s). Reason: {reason}",
+  // === W64 intelligence ===
+  alsoBoughtHeader: "🛒 Customers also bought:",
+  alsoBoughtLine: "{n}. {name} — {price}",
+  reorderAgainHeader: "🔁 Order again from your history:",
+  nudgeLowStock: "⚠️ Low stock: *{product}* — {stock} unit(s) left. One-tap restock draft: {url}",
+  nudgeOrderAging: "⏰ Order {orderNumber} has been pending for {hours}h — please confirm or cancel it.",
+  nudgePaymentDue: "💳 Reminder: {amount} {currency} for order {orderNumber} is due on {date}.",
+  nudgeCreditOffer: "💎 You're pre-approved for credit up to {amount} {currency} at this store — reply CREDIT to apply.",
+  // === END W64 intelligence ===
+  // === W65 conversational ===
+  cmdUnknown: "🤔 I couldn't map that to a command — try 'create invoice', 'wallet balance', 'order status'.",
+  cmdConfirmPrompt: "Confirm this action? {summary}",
+  cmdExecuted: "✅ Done: {summary}",
+  cmdFailed: "❌ Couldn't complete: {summary} ({error})",
+  cmdMissingFields: "I still need: {fields}.",
+  cmdAdminOnly: "🔒 That command is admin-only.",
+  defaultSuggested: "💡 Suggested: {value} — {basis}.",
+  defaultCorrectionThanks: "Noted — thanks, I'll learn from that.",
+  // === W66 learning ===
+  restockDraftNudge: "📦 *{product}* — stock runs out in ~{days} day(s). I drafted a PO for {qty} units. Confirm: {url}",
+  reorderNudge: "🔁 Running low on *{product}*? Reply REORDER and I'll rebuild your cart from your last order.",
+  demandDigest: "📈 Demand signals this week: buyers searched {count} time(s) and found nothing. Top: {queries}. Stock them if you can.",
+  // === END W65 conversational ===
 };
 
 /** Partial translations per locale — any missing key falls back to English. */
@@ -979,6 +2037,19 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     paymentReceived: "✅ Paiement reçu — merci ! Votre commande est en préparation.",
     paymentFailed: "❌ Le paiement n'a pas abouti — réessayez ou choisissez un autre moyen.",
     paymentPending: "Votre paiement est en cours de confirmation — nous vous informerons bientôt.",
+    // === W65 conversational === R7 command bar + R10 smart defaults
+    cmdUnknown: "🤔 Je n'ai pas compris — essayez « créer facture », « solde », « statut commande ».",
+    cmdConfirmPrompt: "Confirmer cette action ? {summary}",
+    cmdExecuted: "✅ Terminé : {summary}",
+    cmdFailed: "❌ Échec : {summary} ({error})",
+    cmdMissingFields: "Il me manque : {fields}.",
+    cmdAdminOnly: "🔒 Commande réservée aux administrateurs.",
+    defaultSuggested: "💡 Suggestion : {value} — {basis}.",
+    defaultCorrectionThanks: "C'est noté — merci, j'en tiendrai compte.",
+    // === W66 learning ===
+    restockDraftNudge: "📦 *{product}* — rupture dans ~{days} jour(s). J'ai préparé un brouillon de BC de {qty}. Confirmez : {url}",
+    reorderNudge: "🔁 *{product}* bientôt épuisé ? Répondez REORDER et je reconstruis votre panier depuis votre dernière commande.",
+    demandDigest: "📈 Signaux de demande cette semaine : {count} recherche(s) sans résultat. Top : {queries}. Stockez-les si possible.",
     // === W51 PROMOS ===
     promoSpotlightBody: "🔥 {title} — {discount} avec le code {code}",
     promoShopNow: "🛍️ Acheter",
@@ -1073,9 +2144,46 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     creditFeeAdjusted: "📉 Les frais de votre facilité de crédit passent de {oldBps} à {newBps} bps — uniquement pour les futurs tirages. Motif : {reason}",
     creditRescheduled: "📅 Votre plan d'échéances a été rééchelonné : {count} paiement(s) futur(s) mis à jour (variation de frais {delta}). Motif : {reason}",
     creditGraceExtended: "⏳ Vos échéances de crédit ont été prolongées de {days} jour(s) sur {count} tirage(s) ouvert(s). Motif : {reason}",
+    // === W64 intelligence ===
+    alsoBoughtHeader: "🛒 Les clients ont aussi acheté :",
+    alsoBoughtLine: "{n}. {name} — {price}",
+    reorderAgainHeader: "🔁 Recommandez depuis votre historique :",
+    nudgeLowStock: "⚠️ Stock bas : *{product}* — {stock} unité(s) restante(s). Brouillon de réassort en un geste : {url}",
+    nudgeOrderAging: "⏰ La commande {orderNumber} est en attente depuis {hours} h — veuillez la confirmer ou l'annuler.",
+    nudgePaymentDue: "💳 Rappel : {amount} {currency} pour la commande {orderNumber} arrive à échéance le {date}.",
+    nudgeCreditOffer: "💎 Vous êtes pré-approuvé pour un crédit jusqu'à {amount} {currency} dans cette boutique — répondez CREDIT pour postuler.",
+    // === END W64 intelligence ===
     walletBalanceNone: "👛 Vous n'avez pas encore de portefeuille dans cette boutique — les remboursements et avoirs arrivent ici.",
     walletLedgerHeader: "Activité récente du portefeuille :",
     walletLedgerEntry: "{sign}{amount} — {reason} ({date})",
+    // === W58 statements ===
+    walletStatementReady: "📄 Relevé de portefeuille {period} : ouverture {opening}, clôture {closing}. Le PDF arrive en document.",
+    walletStatementNoWallet: "📄 Aucun portefeuille marchand pour cette boutique — il est créé à la première commande.",
+    walletStatementBadMonth: "📄 Quel mois ? Répondez p. ex. STATEMENT 2025-08 ou STATEMENT AOUT.",
+    walletStatementFailed: "📄 Impossible de générer ce relevé pour le moment — réessayez dans un instant.",
+    // === W59 banking-pos ===
+    bankAccountsNone: "🏦 Aucun compte de paiement — ajoutez-en un depuis la page Portefeuille marchand (vérifié par la banque).",
+    bankAccountsHeader: "🏦 Comptes de paiement :",
+    bankAccountLine: "{primary} {label} — {number} ({name})",
+    cicoUsage: "💵 Usage : CASH IN <téléphone> <montant> ou CASH OUT <téléphone> <montant>, puis CONFIRM CICO-<ref>.",
+    cicoStarted: "💵 {amount} pour {phone} en attente. Répondez CONFIRM {ref} sous 10 minutes pour exécuter.",
+    cicoConfirmed: "✅ {ref} terminé : {amount}. Commission {commission}. Flotte : {float}.",
+    cicoNotFound: "❌ Aucune transaction en attente trouvée (expirée ?) — recommencez avec CASH IN/OUT.",
+    cicoFailed: "❌ Transaction échouée : {reason}. Aucun argent déplacé.",
+    floatLine: "🏪 Flotte : {float}. Aujourd'hui : entrées {in}, sorties {out}, commission {commission}.{low}",
+    floatLowFlag: " ⚠️ FLOTTE FAIBLE — rechargez bientôt.",
+    posUsage: "💳 Usage : PAY BY POS <montant> — ex. PAY BY POS 5000.",
+    posSessionReady: "💳 Session POS prête : {amount} — code *{code}* (réf {ref}). Le client paie par carte/USSD sous 15 minutes.",
+    posChargeReceipt: "💳 Paiement POS reçu : {amount} (réf {ref}).",
+    posUssdNotFound: "Aucun paiement POS en attente avec ce code. Vérifiez le code à 6 chiffres.",
+    posUssdInsufficient: "Solde de portefeuille insuffisant pour ce paiement POS.",
+    posUssdRetry: "Le paiement n'a pas abouti — recomposez (vous ne serez pas débité deux fois).",
+    posUssdPaid: "✅ Payé {amount} (réf {ref}). Merci !",
+    posUssdMerchantOnly: "Seul le marchand peut créer une session POS. Demandez un code à la boutique.",
+    agentLowFloatAlert: "⚠️ Flotte agent faible : {float} (seuil {threshold}). Veuillez recharger votre flotte.",
+    agentBankingDisabled: "💵 Les services bancaires d'agent ne sont pas activés pour cette boutique.",
+    // === END W59 banking-pos ===📄 Impossible de générer ce relevé pour le moment — réessayez dans un instant.",
+    // === END W58 statements ===
   },
   ha: {
     languageMenuPrompt: "🌐 Zaɓi harshenka:",
@@ -1110,6 +2218,19 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     paymentReceived: "✅ An karɓi biya — na gode! Ana shirin odarka.",
     paymentFailed: "❌ Biya bai yi nasara ba — sake gwadawa ko zaɓi wani hanya.",
     paymentPending: "Ana tabbatar da biyarka — za mu sanar da kai nan ba da jimawa ba.",
+    // === W65 conversational === R7 command bar + R10 smart defaults
+    cmdUnknown: "🤔 Ban fahimci umarnin ba — gwada 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "Tabbatar da wannan aikin? {summary}",
+    cmdExecuted: "✅ An gama: {summary}",
+    cmdFailed: "❌ Ba a iya kammala ba: {summary} ({error})",
+    cmdMissingFields: "Ina bukatar: {fields}.",
+    cmdAdminOnly: "🔒 Wannan umarni na admin ne kawai.",
+    defaultSuggested: "💡 Shawara: {value} — {basis}.",
+    defaultCorrectionThanks: "An lura — na gode, zan koya daga gare shi.",
+    // === W66 learning ===
+    restockDraftNudge: "📦 *{product}* — kayayyaki zai ƙare cikin kwana {days}. Na shirya daftarin PO na {qty}. Tabbatar: {url}",
+    reorderNudge: "🔁 *{product}* yana ƙarewa? Amsa REORDER in sake ginawa kwandonka daga oda ta ƙarshe.",
+    demandDigest: "📈 Alamun buƙata na wannan mako: masu saye sun nema {count} sau ba tare da samun komai ba. Manyan: {queries}. Sayi idan kana da shi.",
     // === W51 PROMOS ===
     promoSpotlightBody: "🔥 {title} — {discount} da lambar {code}",
     promoShopNow: "🛍️ Yi sayayya",
@@ -1204,9 +2325,46 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     creditFeeAdjusted: "📉 Kuɗin facilotin kiredit ɗinka ya sauya daga {oldBps} zuwa {newBps} bps — kan sababbin ja da gaba kawai. Dalili: {reason}",
     creditRescheduled: "📅 An sake tsara shirin biya ɗinka: an sabunta biya {count} na gaba (sauyin kuɗi {delta}). Dalili: {reason}",
     creditGraceExtended: "⏳ An tsawaita ranar biyan bashinka da kwana {days} a kan ja {count} da suka buɗe. Dalili: {reason}",
+    // === W64 intelligence ===
+    alsoBoughtHeader: "🛒 Abokan ciniki sun kuma saya:",
+    alsoBoughtLine: "{n}. {name} — {price}",
+    reorderAgainHeader: "🔁 Sake oda daga tarihinka:",
+    nudgeLowStock: "⚠️ Kayayyaki sun rage: *{product}* — {stock} kawai suka rage. Shirin sake cikewa da danna ɗaya: {url}",
+    nudgeOrderAging: "⏰ Oda {orderNumber} na jira tsawon awanni {hours} — don Allah tabbatar ko soke ta.",
+    nudgePaymentDue: "💳 Tunatarwa: {amount} {currency} na oda {orderNumber} yana cika a ranar {date}.",
+    nudgeCreditOffer: "💎 An amince maka da bashi har {amount} {currency} a wannan shagon — aza CREDIT don nema.",
+    // === END W64 intelligence ===
     walletBalanceNone: "👛 Ba ku da walat a wannan kantin tukuna — maida kuɗi da bashin kantin suna zuwa nan.",
     walletLedgerHeader: "Ayyukan walat na baya-bayan nan:",
     walletLedgerEntry: "{sign}{amount} — {reason} ({date})",
+    // === W58 statements ===
+    walletStatementReady: "📄 Bayanin walat {period}: buɗe {opening}, rufe {closing}. PDF na zuwa a matsayin takarda.",
+    walletStatementNoWallet: "📄 Babu walat ɗin ɗan kasuwa ga wannan kanti tukuna — ana ƙirƙirar shi da oda ta farko.",
+    walletStatementBadMonth: "📄 Wanne wata? Amsa misali STATEMENT 2025-08 ko STATEMENT AUGUSTA.",
+    walletStatementFailed: "📄 Ba a iya samar da bayanin yanzu — sake gwadawa an jima.",
+    // === W59 banking-pos ===
+    bankAccountsNone: "🏦 Babu asusun biya tukuna — ƙara ɗaya daga shafin Merchant Wallet (an tabbatar ta sunan banki).",
+    bankAccountsHeader: "🏦 Asusun biya:",
+    bankAccountLine: "{primary} {label} — {number} ({name})",
+    cicoUsage: "💵 Amfani: CASH IN <waya> <adadi> ko CASH OUT <waya> <adadi>, sannan CONFIRM CICO-<ref>.",
+    cicoStarted: "💵 An ajiye {amount} don {phone}. Amsa CONFIRM {ref} cikin minti 10 don aiwatarwa.",
+    cicoConfirmed: "✅ {ref} ya cika: {amount}. Kwamishina {commission}. Float yanzu {float}.",
+    cicoNotFound: "❌ Babu ma'amala da ke jira (wataƙila ta ƙare) — fara sake da CASH IN/OUT.",
+    cicoFailed: "❌ Ma'amala ta gaza: {reason}. Babu kuɗi da ya motsa.",
+    floatLine: "🏪 Float: {float}. Yau: shiga {in}, fita {out}, kwamishina {commission}.{low}",
+    floatLowFlag: " ⚠️ FLOAT YA ƊANƊANA — cika nan da nan.",
+    posUsage: "💳 Amfani: PAY BY POS <adadi> — misali PAY BY POS 5000.",
+    posSessionReady: "💳 Zagon POS yana a shirye: {amount} — lamba *{code}* (ref {ref}). Abokin ciniki yana biya ta kati/USSD cikin minti 15.",
+    posChargeReceipt: "💳 An karɓi biyan POS: {amount} (ref {ref}).",
+    posUssdNotFound: "Babu biyan POS da ke jira da wannan lamba. Duba lambar 6 kuma sake gwadawa.",
+    posUssdInsufficient: "Balans ɗin walat bai isa don wannan biyan POS ba.",
+    posUssdRetry: "Biyan bai cika ba yanzu — sake dailawa (ba za a caje ka sau biyu ba).",
+    posUssdPaid: "✅ An biya {amount} (ref {ref}). Na gode!",
+    posUssdMerchantOnly: "Kawai ɗan kanti zai iya ƙirƙirar zagon POS. Nemi lamba daga kanti.",
+    agentLowFloatAlert: "⚠️ Float na wakili ya ƙanƙana: {float} (iyaka {threshold}). Don Allah cika walat ɗin float.",
+    agentBankingDisabled: "💵 Ba a kunna bankin wakili don wannan kanti ba.",
+    // === END W59 banking-pos ===📄 Ba a iya samar da bayanin yanzu — sake gwadawa an jima.",
+    // === END W58 statements ===
   },
   yo: {
     languageMenuPrompt: "🌐 Yan èdè rẹ:",
@@ -1241,6 +2399,19 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     paymentReceived: "✅ A ti gba owó — ẹ ṣeun! A ń ṣe àṣẹ rẹ.",
     paymentFailed: "❌ Owó kò lọ — gbìyànjú lẹ́ẹ̀kansi tàbí yan ọ̀nà míì.",
     paymentPending: "A ń jẹ́rìí sí owó rẹ — a ó sọ fún ọ láìpẹ́.",
+    // === W65 conversational === R7 command bar + R10 smart defaults
+    cmdUnknown: "🤔 N kò lòye àṣẹ náà — gbìyànjú 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "Jẹ́ kí n ṣe ìdánimọ̀? {summary}",
+    cmdExecuted: "✅ Ṣe é: {summary}",
+    cmdFailed: "❌ Kò ṣe é: {summary} ({error})",
+    cmdMissingFields: "Mo ṣì nílò: {fields}.",
+    cmdAdminOnly: "🔒 Àṣẹ yìí fún admin nìkan.",
+    defaultSuggested: "💡 Àbá: {value} — {basis}.",
+    defaultCorrectionThanks: "Mo ti kọ ọ́ sílẹ̀ — ẹ ṣeun, ma a kọ́ lọ́gbọ́n.",
+    // === W66 learning ===
+    restockDraftNudge: "📦 *{product}* — ẹ̀rọjà yóò parí nínú ọjọ́ {days}. Mo ti kọ àkópọ̀ PO fún {qty}. Jẹ́ kí ó fìdí múlẹ̀: {url}",
+    reorderNudge: "🔁 Ṣe *{product}* ń kù díẹ̀? Dáhùn REORDER kí n tún àpò rẹ ṣe láti àṣẹ tó kẹ́yìn.",
+    demandDigest: "📈 Àmì ìbéèrè ọ̀sẹ̀ yìí: àwọn olùra wá {count} ìgbà láìrí ohun kankan. Àwọn tó ga: {queries}. Ṣọ̀ọ́kì rẹ tí o bá níí.",
     // === W51 PROMOS ===
     promoSpotlightBody: "🔥 {title} — {discount} pẹ̀lú kóòdù {code}",
     promoShopNow: "🛍️ Ra níṣìí",
@@ -1335,9 +2506,46 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     creditFeeAdjusted: "📉 Ètò kírédìtì rẹ yí padà láti {oldBps} sí {newBps} bps — fún àwọn yíyà ọ̀la nìkan. Ìdí: {reason}",
     creditRescheduled: "📅 Àtòjọ̀ ìsanwó rẹ ti yí padà: ìsanwó {count} ọ̀la ti ṣe àtúnṣe (àyípadà ètò {delta}). Ìdí: {reason}",
     creditGraceExtended: "⏳ Ọjọ́ ìsanwó kírédìtì rẹ ti fẹ̀ sí ọjọ́ {days} lórí yíyà {count} tó ṣì í ṣílẹ̀. Ìdí: {reason}",
+    // === W64 intelligence ===
+    alsoBoughtHeader: "🛒 Àwọn oníbàárá tún ra àwọn wọ̀nyí:",
+    alsoBoughtLine: "{n}. {name} — {price}",
+    reorderAgainHeader: "🔁 Tún bẹ̀rẹ̀ láti ìtàn rẹ:",
+    nudgeLowStock: "⚠️ Ẹ̀rọjà kù díẹ̀: *{product}* — {stock} ẹyọ ló kù. Àkópọ̀ àtúnṣe pẹ̀lú ìtẹ kan ṣoṣo: {url}",
+    nudgeOrderAging: "⏰ Òòrùn {orderNumber} ti dúró fún wákàtí {hours} — jọ̀wọ́ jẹ́ kó jẹ́ tàbí kọ́ ọ́.",
+    nudgePaymentDue: "💳 Ìránlétí: {amount} {currency} fún òòrùn {orderNumber} yóò dé ní {date}.",
+    nudgeCreditOffer: "💎 A ti fọwọ́ sí i fún kírédìtì tó dé {amount} {currency} ní ilé ìtajá yìí — dáhùn CREDIT láti bẹ̀rẹ̀.",
+    // === END W64 intelligence ===
     walletBalanceNone: "👛 Kò sí apó-owó fún ọ ní ilé ìtajà yìí — àpèyìn owó àti kírédìtì ilé ìtajà máa wá síbí.",
     walletLedgerHeader: "Àwọn ìṣẹ̀lẹ̀ apó-owó tuntun:",
     walletLedgerEntry: "{sign}{amount} — {reason} ({date})",
+    // === W58 statements ===
+    walletStatementReady: "📄 Àkópọ̀ apó-owó {period}: ìbẹ̀rù {opening}, ìparí {closing}. PDF ń bọ̀ gẹ́gẹ́ bí ìwé.",
+    walletStatementNoWallet: "📄 Kò sí apó-owó oníṣòwò fún ilé ìtajà yìí tẹ́lẹ̀ — a máa ṣẹ̀dá rẹ̀ ní ìtajà àkọ́kọ́.",
+    walletStatementBadMonth: "📄 Oṣù wo? Fìdí bíi STATEMENT 2025-08 tàbí STATEMENT OṢÙ KEJÌLÁ.",
+    walletStatementFailed: "📄 A kò lè ṣe àkópọ̀ náà báyìí — jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí í.",
+    // === W59 banking-pos ===
+    bankAccountsNone: "🏦 Kò sí àkáǹtì sanwó — ṣàfikún ọ̀kan láti ojú-ìwé Merchant Wallet (a fìdí rẹ̀ múlẹ̀ ní orúkọ báńkì).",
+    bankAccountsHeader: "🏦 Àwọn àkáǹtì sanwó:",
+    bankAccountLine: "{primary} {label} — {number} ({name})",
+    cicoUsage: "💵 Ìlò: CASH IN <fóònù> <owó> tàbí CASH OUT <fóònù> <owó>, kí o sì CONFIRM CICO-<ref>.",
+    cicoStarted: "💵 A ti fipamọ́ {amount} fún {phone}. Dahun CONFIRM {ref} nínú ìṣẹ́jú mẹ́wàá láti ṣe é.",
+    cicoConfirmed: "✅ {ref} ti parí: {amount}. Kómiṣọ́nì {commission}. Float ní báyìí {float}.",
+    cicoNotFound: "❌ Kò sí ìṣòwò tí ń dúró de (ó lè ti parí) — bẹ̀rẹ̀ lẹ́ẹ̀kansi pẹ̀lú CASH IN/OUT.",
+    cicoFailed: "❌ Ìṣòwò kùnà: {reason}. Kò sí owó tó rìn.",
+    floatLine: "🏪 Float: {float}. Oní: wọlé {in}, jáde {out}, kómiṣọ́nì {commission}.{low}",
+    floatLowFlag: " ⚠️ FLOAT ṢE DÌÉ — gbé e kún lẹ́kùnrẹ́rẹ́.",
+    posUsage: "💳 Ìlò: PAY BY POS <owó> — àpẹẹrẹ PAY BY POS 5000.",
+    posSessionReady: "💳 Àsìṣe POS ṣetan: {amount} — kóòdù *{code}* (ref {ref}). Oníbàárà sanwó pẹ̀lú káàdì/USSD nínú ìṣẹ́jú mẹ́ẹ̀ẹ́dógún.",
+    posChargeReceipt: "💳 A gba owó POS: {amount} (ref {ref}).",
+    posUssdNotFound: "Kò sí owó POS tí ń dúró de pẹ̀lú kóòdù yẹn. Ṣàyẹ̀wò kóòdù ẹ̀dẹ́mẹ́fà náà.",
+    posUssdInsufficient: "Òwò ní nínú apó kò tó fún ìsanwó POS yìí.",
+    posUssdRetry: "Ìsanwó kò parí ní báyìí — jọ̀wọ́ pe padà (kò ní gbá owó rẹ lẹ́mẹ́jì).",
+    posUssdPaid: "✅ A ti san {amount} (ref {ref}). Ẹ ṣeun!",
+    posUssdMerchantOnly: "Ọniṣòwò nìkan ló lè ṣẹ̀dá àsìṣe POS. Béèrè kóòdù lọ́wọ́ ilé ìtajà.",
+    agentLowFloatAlert: "⚠️ Float aṣojú ṣe díẹ̀: {float} (ààlà {threshold}). Jọ̀wọ́ gbé apó float rẹ̀ kún.",
+    agentBankingDisabled: "💵 A kò mú ẹ̀yà báńkì aṣojú ṣiṣẹ́ fún ìlúlò yìí.",
+    // === END W59 banking-pos ===📄 A kò lè ṣe àkópọ̀ náà báyìí — jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí í.",
+    // === END W58 statements ===
   },
   ig: {
     languageMenuPrompt: "🌐 Họrọ asụsụ gị:",
@@ -1375,6 +2583,19 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     // intentionally-missing key; fallback chain now exercised via J137's
     // unknown-locale seam).
     paymentPending: "A na-akwenye ụgwọ gị ugbu a — anyị ga-agwa gị n'oge na-adịghị anya.",
+    // === W65 conversational === R7 command bar + R10 smart defaults
+    cmdUnknown: "🤔 Aghọtaghị m iwu ahụ — nwalee 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "Kwenye omume a? {summary}",
+    cmdExecuted: "✅ Emechara: {summary}",
+    cmdFailed: "❌ Enweghị ike imezu: {summary} ({error})",
+    cmdMissingFields: "Ka m chọrọ: {fields}.",
+    cmdAdminOnly: "🔒 Iwu a bụ nke admin naanị.",
+    defaultSuggested: "💡 Atụmatụ: {value} — {basis}.",
+    defaultCorrectionThanks: "Edetoola — daalụ, aga m amụta ya.",
+    // === W66 learning ===
+    restockDraftNudge: "📦 *{product}* — ngwaahịa ga-agwụ n'ụbọchị {days}. M dere draft PO maka {qty}. Kwenye: {url}",
+    reorderNudge: "🔁 *{product}* na-ebelata? Zaa REORDER ka m wughachi cart gị site na ọrụ gị ikpeazụ.",
+    demandDigest: "📈 Mgbaàmà chọrọ izu a: ndị zụtara chọrọ {count} oge enweghị ihe ha chọtara. Kacha elu: {queries}. Jide ya ọ bụrụ na ị nwere.",
     // === W51 PROMOS ===
     promoSpotlightBody: "🔥 {title} — {discount} site na koodu {code}",
     promoShopNow: "🛍️ Zụta ugbu a",
@@ -1469,9 +2690,46 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     creditFeeAdjusted: "📉 Ụgwọ kredit gị agbanweela site {oldBps} ruo {newBps} bps — na mbinye ọhụrụ naanị. Ihe kpatara: {reason}",
     creditRescheduled: "📅 Ahazigharịrị atụmatụ ịkwụ ụgwọ gị: emelitere ịkwụ ụgwọ {count} n'ọdịnihu (mgbanwe ụgwọ {delta}). Ihe kpatara: {reason}",
     creditGraceExtended: "⏳ Ụbọchị ịkwụ ụgwọ kredit gị ekwetilere ụbọchị {days} na mbinye {count} mepere emepe. Ihe kpatara: {reason}",
+    // === W64 intelligence ===
+    alsoBoughtHeader: "🛒 Ndị ahịa zụtakwara:",
+    alsoBoughtLine: "{n}. {name} — {price}",
+    reorderAgainHeader: "🔁 Nyegharịa ihe ị zụtara:",
+    nudgeLowStock: "⚠️ Ngwaahịa fọdụrụ nke ọma: *{product}* — {stock} ka fọdụ. Draft restock otu piam: {url}",
+    nudgeOrderAging: "⏰ Order {orderNumber} eleterela awa {hours} — biko kwado ma ọ bụ kagbuo ya.",
+    nudgePaymentDue: "💳 Ncheta: {amount} {currency} maka order {orderNumber} ga-eru na {date}.",
+    nudgeCreditOffer: "💎 Ekwenyela gị kredit ruru {amount} {currency} na ụlọ ahịa a — zaa CREDIT iji tinye akwụkwọ.",
+    // === END W64 intelligence ===
     walletBalanceNone: "👛 I nwebeghị akpa ego na ụlọ ahịa a — nkwụghachi ụgwọ na kredit ụlọ ahịa na-abịa ebe a.",
     walletLedgerHeader: "Ihe omume akpa ego ọhụrụ:",
     walletLedgerEntry: "{sign}{amount} — {reason} ({date})",
+    // === W58 statements ===
+    walletStatementReady: "📄 Nkwupụta akpa ego {period}: mmeghe {opening}, mmechi {closing}. PDF na-abịa dị ka akwụkwọ.",
+    walletStatementNoWallet: "📄 Enwebeghị akpa ego onye ahịa maka ụlọ ahịa a — a na-emepụta ya na iwu mbụ.",
+    walletStatementBadMonth: "📄 Ọnwa ole? Zaghachi dị ka STATEMENT 2025-08 ma ọ bụ STATEMENT AUGUST.",
+    walletStatementFailed: "📄 Enweghị ike ịmepụta nkwupụta ahụ ugbu a — biko nwaa ọzọ.",
+    // === W59 banking-pos ===
+    bankAccountsNone: "🏦 Enwebeghị akaụntụ ịkwụ ụgwọ — tinye otu n'ibe Merchant Wallet (enyocha ya aha banki).",
+    bankAccountsHeader: "🏦 Akaụntụ ịkwụ ụgwọ:",
+    bankAccountLine: "{primary} {label} — {number} ({name})",
+    cicoUsage: "💵 Ojiji: CASH IN <ekwentị> <ego> ma ọ bụ CASH OUT <ekwentị> <ego>, mgbe ahụ CONFIRM CICO-<ref>.",
+    cicoStarted: "💵 Echekwara {amount} maka {phone}. Zaa CONFIRM {ref} n'ime nkeji 10 iji mezuo.",
+    cicoConfirmed: "✅ {ref} zuru ezu: {amount}. Kọmishọn {commission}. Float ugbu a {float}.",
+    cicoNotFound: "❌ Enweghị azụmahịa na-echere (nwere ike ịgwụ) — malite ọzọ site na CASH IN/OUT.",
+    cicoFailed: "❌ Azụmahịa dara: {reason}. Enweghị ego kwagara.",
+    floatLine: "🏪 Float: {float}. Taa: abata {in}, pụta {out}, kọmishọn {commission}.{low}",
+    floatLowFlag: " ⚠️ FLOAT DỊ NTAKIRI — juputa ya n'oge.",
+    posUsage: "💳 Ojiji: PAY BY POS <ego> — dịka PAY BY POS 5000.",
+    posSessionReady: "💳 Oge POS dị njikere: {amount} — koodu *{code}* (ref {ref}). Onye ahịa na-akwụ site na kaadị/USSD n'ime nkeji 15.",
+    posChargeReceipt: "💳 Enwetara ụgwọ POS: {amount} (ref {ref}).",
+    posUssdNotFound: "Enweghị ụgwọ POS na-echere na koodu ahụ. Lelee koodu 6 ahụ ma nwaa ọzọ.",
+    posUssdInsufficient: "Ego dị n'obere akpa ezukwaghị maka ụgwọ POS a.",
+    posUssdRetry: "Ịkwụ ụgwọ agaghị ugbu a — kpọọ ọzọ (agaghị ewepụ ego gị ugboro abụọ).",
+    posUssdPaid: "✅ A kwụala {amount} (ref {ref}). Daalụ!",
+    posUssdMerchantOnly: "Naanị onye ahịa nwere ike ịmepụta oge POS. Jụọ koodu n'ụlọ ahịa.",
+    agentLowFloatAlert: "⚠️ Float ọrụ dị ala: {float} (oke {threshold}). Biko juputa obere akpa float gị.",
+    agentBankingDisabled: "💵 Akọrọ banki ọrụ anọghị n'ọrụ maka ụlọ ahịa a.",
+    // === END W59 banking-pos ===📄 Enweghị ike ịmepụta nkwupụta ahụ ugbu a — biko nwaa ọzọ.",
+    // === END W58 statements ===
   },
   sw: {
     languageMenuPrompt: "🌐 Chagua lugha yako:",
@@ -1506,6 +2764,19 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     paymentReceived: "✅ Malipo yamepokea — asante! Agizo lako linaandaliwa.",
     paymentFailed: "❌ Malipo hayakufanikiwa — jaribu tena au chagua njia nyingine.",
     paymentPending: "Malipo yako yanathibitishwa — tutakujulisha hivi karibuni.",
+    // === W65 conversational === R7 command bar + R10 smart defaults
+    cmdUnknown: "🤔 Sikuelewi amri hiyo — jaribu 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "Thibitisha kitendo hiki? {summary}",
+    cmdExecuted: "✅ Imekamilika: {summary}",
+    cmdFailed: "❌ Imeshindwa: {summary} ({error})",
+    cmdMissingFields: "Bado ninahitaji: {fields}.",
+    cmdAdminOnly: "🔒 Amri hii ni ya msimamizi pekee.",
+    defaultSuggested: "💡 Pendekezo: {value} — {basis}.",
+    defaultCorrectionThanks: "Nimekurekodisha — asante, nitajifunza.",
+    // === W66 learning ===
+    restockDraftNudge: "📦 *{product}* — hisa itaisha kwa siku {days}. Nimeandaa rasimu ya PO ya {qty}. Thibitisha: {url}",
+    reorderNudge: "🔁 Unaishiwa na *{product}*? Jibu REORDER nitengeneze tena kikapu kutoka oda yako ya mwisho.",
+    demandDigest: "📈 Ishara za mahitaji wiki hii: wanunuzi walitafuta {count} bila kupata. Bora: {queries}. Weka hisa ukiwa nayo.",
     // === W51 PROMOS ===
     promoSpotlightBody: "🔥 {title} — {discount} kwa msimbo {code}",
     promoShopNow: "🛍️ Nunua sasa",
@@ -1600,9 +2871,46 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     creditFeeAdjusted: "📉 Ada ya mkopo wako imebadilika kutoka {oldBps} hadi {newBps} bps — kwa mikopo ijayo pekee. Sababu: {reason}",
     creditRescheduled: "📅 Mpango wako wa malipo umepangwa upya: malipo {count} yajayo yamesasishwa (mabadiliko ya ada {delta}). Sababu: {reason}",
     creditGraceExtended: "⏳ Tarehe za malipo ya mkopo wako zimeongezewa siku {days} kwenye mikopo {count} wazi. Sababu: {reason}",
+    // === W64 intelligence ===
+    alsoBoughtHeader: "🛒 Wateja pia walinunua:",
+    alsoBoughtLine: "{n}. {name} — {price}",
+    reorderAgainHeader: "🔁 Agiza tena kutoka kwa historia yako:",
+    nudgeLowStock: "⚠️ Hisa chache: *{product}* — {stock} zimebaki. Rasimu ya kujaza kwa kubofya mara moja: {url}",
+    nudgeOrderAging: "⏰ Oda {orderNumber} imesubiri kwa saa {hours} — tafadhali thibitisha au ghairisha.",
+    nudgePaymentDue: "💳 Ukumbusho: {amount} {currency} kwa oda {orderNumber} inastahili tarehe {date}.",
+    nudgeCreditOffer: "💎 Umeidhinishwa kwa mkopo hadi {amount} {currency} dukani hapa — jibu CREDIT kuomba.",
+    // === END W64 intelligence ===
     walletBalanceNone: "👛 Huna pochi na duka hili bado — marejesho na mikopo ya duka hufika hapa.",
     walletLedgerHeader: "Shughuli za hivi karibuni za pochi:",
     walletLedgerEntry: "{sign}{amount} — {reason} ({date})",
+    // === W58 statements ===
+    walletStatementReady: "📄 Taarifa ya pochi {period}: ufunguzi {opening}, kufunga {closing}. PDF inakuja kama hati.",
+    walletStatementNoWallet: "📄 Hakuna pochi ya mfanyabiashara kwa duka hili bado — huundwa kwa agizo la kwanza.",
+    walletStatementBadMonth: "📄 Mwezi gani? Jibu k.m. STATEMENT 2025-08 au STATEMENT AGOSTI.",
+    walletStatementFailed: "📄 Taarifa haiwezi kutengenezwa sasa — tafadhali jaribu tena.",
+    // === W59 banking-pos ===
+    bankAccountsNone: "🏦 Hakuna akaunti za malipo bado — ongeza moja kutoka ukurasa wa Merchant Wallet (imethibitishwa na banki).",
+    bankAccountsHeader: "🏦 Akaunti za malipo:",
+    bankAccountLine: "{primary} {label} — {number} ({name})",
+    cicoUsage: "💵 Matumizi: CASH IN <simu> <kiasi> au CASH OUT <simu> <kiasi>, kisha CONFIRM CICO-<ref>.",
+    cicoStarted: "💵 {amount} kwa {phone} imewekwa. Jibu CONFIRM {ref} ndani ya dakika 10 kuitekeleza.",
+    cicoConfirmed: "✅ {ref} imekamilika: {amount}. Kamisheni {commission}. Float sasa {float}.",
+    cicoNotFound: "❌ Hakuna muamala unao subiri (labda umeisha) — anza tena na CASH IN/OUT.",
+    cicoFailed: "❌ Muamala umeshindwa: {reason}. Hakuna pesa iliyohamishwa.",
+    floatLine: "🏪 Float: {float}. Leo: ndani {in}, nje {out}, kamisheni {commission}.{low}",
+    floatLowFlag: " ⚠️ FLOAT NI CHACHE — jaza haraka.",
+    posUsage: "💳 Matumizi: PAY BY POS <kiasi> — mf. PAY BY POS 5000.",
+    posSessionReady: "💳 Kipindi cha POS kiko tayari: {amount} — msimbo *{code}* (ref {ref}). Mteja analipa kwa kadi/USSD ndani ya dakika 15.",
+    posChargeReceipt: "💳 Malipo ya POS yamepokelewa: {amount} (ref {ref}).",
+    posUssdNotFound: "Hakuna malipo ya POS yanayosubiri na msimbo huo. Angalia msimbo wa tarakimu 6.",
+    posUssdInsufficient: "Salio la pochi halitoshi kwa malipo haya ya POS.",
+    posUssdRetry: "Malipo hayakukamilika sasa hivi — piga tena (hutatozwa mara mbili).",
+    posUssdPaid: "✅ Umelipa {amount} (ref {ref}). Asante!",
+    posUssdMerchantOnly: "Mfanyabiashara pekee ndiye anaweza kuunda kipindi cha POS. Omba msimbo dukani.",
+    agentLowFloatAlert: "⚠️ Float ya wakala iko chini: {float} (kizingiti {threshold}). Tafadhali jaza pochi yako ya float.",
+    agentBankingDisabled: "💵 Huduma za benki za wakala hazijawashwa kwa duka hili.",
+    // === END W59 banking-pos ===📄 Taarifa haiwezi kutengenezwa sasa — tafadhali jaribu tena.",
+    // === END W58 statements ===
   },
   am: {
     languageMenuPrompt: "🌐 ቋንቋዎን ይምረጡ:",
@@ -1730,13 +3038,63 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     creditFeeAdjusted: "📉 የብድር ክፍያዎ ከ{oldBps} ወደ {newBps} bps ተቀይሯል — ለወደፊት ማውጫዎች ብቻ። ምክንያት: {reason}",
     creditRescheduled: "📅 የክፍያ እቅድዎ እንደገና ተዘጋጅቷል: {count} የወደፊት ክፍያዎች ተዘምነዋል (የክፍያ ልውውጥ {delta})። ምክንያት: {reason}",
     creditGraceExtended: "⏳ የብድር ክፍያ ቀኖችዎ በ{days} ቀን(ዎች) በ{count} ክፍት ማውጫዎች ላይ ተራዝመዋል። ምክንያት: {reason}",
+    // === W64 intelligence ===
+    alsoBoughtHeader: "🛒 ደንበኞች እንዲሁም ገዝተዋል:",
+    alsoBoughtLine: "{n}. {name} — {price}",
+    reorderAgainHeader: "🔁 ከታሪክዎ እንደገና ይዘዙ:",
+    nudgeLowStock: "⚠️ ዝቅተኛ ክምችት: *{product}* — {stock} ብቻ ቀርተዋል። በአንድ ንክኪ የማሟያ ረቂቅ: {url}",
+    nudgeOrderAging: "⏰ ትዕዛዝ {orderNumber} ለ{hours} ሰዓታት በመጠባበቅ ላይ ነው — እባክዎ ያረጋግጡት ወይም ይሰርዙት።",
+    nudgePaymentDue: "💳 ማስታወሻ: {amount} {currency} ለትዕዛዝ {orderNumber} በ{date} ይካሄዳል።",
+    nudgeCreditOffer: "💎 እስከ {amount} {currency} ብድር በዚህ ሱቅ ቀድመው ጸድቀውልዎታል — ለማመልከት CREDIT ይመልሱ።",
+    // === END W64 intelligence ===
     walletBalanceNone: "👛 እስካሁን በዚህ ሱቅ ዋሌት የለዎትም — ተመላሾች እና የሱቅ ክሬዲቶች እዚህ ይደርሳሉ።",
     walletLedgerHeader: "የቅርብ ጊዜ የዋሌት እንቅስቃሴ:",
     walletLedgerEntry: "{sign}{amount} — {reason} ({date})",
+    // === W58 statements ===
+    walletStatementReady: "📄 የዋሌት መግለጫ {period}: መክፈቻ {opening}፣ መዝጊያ {closing}። PDFው እንደ ሰነድ ይመጣል።",
+    walletStatementNoWallet: "📄 ለዚህ ሱቅ እስካሁን የነጋዴ ዋሌት የለም — በመጀመሪያ ትዕዛዝ ይፈጠራል።",
+    walletStatementBadMonth: "📄 የትኛው ወር? ለምሳሌ STATEMENT 2025-08 ወይም STATEMENT ነሐሴ ይመልሱ።",
+    walletStatementFailed: "📄 መግለጫውን አሁን ማውጣት አልተቻለም — እባክዎ ትንሽ በኋላ ይሞክሩ።",
+    // === W59 banking-pos ===
+    bankAccountsNone: "🏦 እስካሁን የክፍያ መለያ የለም — ከMerchant Wallet ገጽ አንዱን ይጨምሩ (በባንክ ስም መጠይቅ የተረጋገጠ).",
+    bankAccountsHeader: "🏦 የክፍያ መለያዎች:",
+    bankAccountLine: "{primary} {label} — {number} ({name})",
+    cicoUsage: "💵 አጠቃቀም: CASH IN <ስልክ> <መጠን> ወይም CASH OUT <ስልክ> <መጠን>፣ ከዚያ CONFIRM CICO-<ref>.",
+    cicoStarted: "💵 {amount} ለ{phone} ተያዟል። ለመፈጸም በ10 ደቂቃ ውስጥ CONFIRM {ref} ብለው ይመልሱ።",
+    cicoConfirmed: "✅ {ref} ተጠናቋል: {amount}። ኮሚሽን {commission}። Float አሁን {float}።",
+    cicoNotFound: "❌ በመጠባበቅ ላይ ያለ ግብይት አልተገኘም (ምናልባት አልፏል) — በCASH IN/OUT እንደገና ይጀምሩ።",
+    cicoFailed: "❌ ግብይቱ አልተሳካም: {reason}። ምንም ገንዘብ አልተንቀሳቀሰም።",
+    floatLine: "🏪 Float: {float}። ዛሬ: ገቢ {in}፣ ወጪ {out}፣ ኮሚሽን {commission}።{low}",
+    floatLowFlag: " ⚠️ FLOAT ዝቅ ብሏል — በቅርቡ ይሙሉ።",
+    posUsage: "💳 አጠቃቀም: PAY BY POS <መጠን> — ለምሳሌ PAY BY POS 5000.",
+    posSessionReady: "💳 POS ክፍለ ጊዜ ዝግጁ ነው: {amount} — ኮድ *{code}* (ref {ref})። ደምበኛው በካርድ/USSD በ15 ደቂቃ ውስጥ ይከፍላል።",
+    posChargeReceipt: "💳 የPOS ክፍያ ተቀብሏል: {amount} (ref {ref})።",
+    posUssdNotFound: "በዚያ ኮድ የሚጠብቅ የPOS ክፍያ የለም። 6-አሃዙን ኮድ ያረጋግጡ።",
+    posUssdInsufficient: "የዋሌት ቀሪ ሂሳብ ለዚህ የPOS ክፍያ አይበቃም።",
+    posUssdRetry: "ክፍያው አሁን ሊጠናቀቅ አልቻለም — እባክዎ እንደገና ይደውሉ (ሁለት ጊዜ አይከፍሉም)።",
+    posUssdPaid: "✅ {amount} ተከፍሏል (ref {ref})። አመሰግናለሁ!",
+    posUssdMerchantOnly: "ነጋዴው ብቻ POS ክፍለ ጊዜ መፍጠር ይችላል። ከሱቁ ኮድ ይጠይቁ።",
+    agentLowFloatAlert: "⚠️ የወኪል float ዝቅ ብሏል: {float} (መደበኛ {threshold})። እባክዎ የfloat ዋሌትዎን ይሙሉ።",
+    agentBankingDisabled: "💵 የወኪል ባንክ ለዚህ ሱቅ አልነቃም።",
+    // === END W59 banking-pos ===📄 መግለጫውን አሁን ማውጣት አልተቻለም — እባክዎ ትንሽ በኋላ ይሞክሩ።",
+    // === END W58 statements ===
     // === W55 parity (PARITY-7) === Amharic translation added (was the last
     // intentionally-missing key; fallback chain now exercised via J137's
     // unknown-locale seam).
     paymentPending: "ክፍያዎ እየተረጋገጠ ነው — በቅርቡ እናሳውቆታለን።",
+    // === W65 conversational === R7 command bar + R10 smart defaults
+    cmdUnknown: "🤔 ያን ትእዛዝ አልገባኝም — 'create invoice'፣ 'wallet balance'፣ 'order status' ይሞክሩ።",
+    cmdConfirmPrompt: "ይህን እርምጃ አረጋግጥ? {summary}",
+    cmdExecuted: "✅ ተጠናቋል: {summary}",
+    cmdFailed: "❌ አልተሳካም: {summary} ({error})",
+    cmdMissingFields: "አሁንም ያስፈልገኛል: {fields}.",
+    cmdAdminOnly: "🔒 ይህ ትእዛዝ ለአስተዳዳሪ ብቻ ነው።",
+    defaultSuggested: "💡 ምክር: {value} — {basis}.",
+    defaultCorrectionThanks: "ተመዝግቧል — አመሰግናለሁ፣ እማራለሁ።",
+    // === W66 learning ===
+    restockDraftNudge: "📦 *{product}* — ክምችት በግምት {days} ቀን(ቀናት) ይጨርሳል። ለ{qty} ነጥቦች የግዢ ትዕዛዝ ረቂቅ አዘጋጅቻለሁ። ያረጋግጡ: {url}",
+    reorderNudge: "🔁 *{product}* እየካሰዎ ነው? REORDER ብለው ይመልሱ — ከመጨረሻ ትዕዛዝዎ ጋራዎን እዘጥጃለሁ።",
+    demandDigest: "📈 የዚህ ሳምንት የፍላጎት ምልክት: ገዢዎች {count} ጊዜ ፈልገው ምንም አላገኙም። ከፍተኛዎቹ: {queries}። ካለዎት ያቅርቡ።",
   },
   // === W49 I18N-PCM === full catalog (all 27 MessageKeys — complete).
   // W55 parity (PARITY-7): ig/am paymentPending filled too — every locale
@@ -1774,6 +3132,19 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     paymentReceived: "✅ Payment don enter — thank you! We dey prepare your order.",
     paymentFailed: "❌ Payment no go — abeg try again or choose another way.",
     paymentPending: "Dem dey confirm your payment — we go update you small time.",
+    // === W65 conversational === R7 command bar + R10 smart defaults
+    cmdUnknown: "🤔 I no grab dat command — try 'create invoice', 'wallet balance', 'order status'.",
+    cmdConfirmPrompt: "You confirm dis action? {summary}",
+    cmdExecuted: "✅ Done: {summary}",
+    cmdFailed: "❌ E no work: {summary} ({error})",
+    cmdMissingFields: "I still need: {fields}.",
+    cmdAdminOnly: "🔒 Na admin only fit run dat one.",
+    defaultSuggested: "💡 Suggestion: {value} — {basis}.",
+    defaultCorrectionThanks: "I don note am — thanks, I go learn from am.",
+    // === W66 learning ===
+    restockDraftNudge: "📦 *{product}* — stock go finish in about {days} day(s). I don draft PO for {qty} units. Confirm am here: {url}",
+    reorderNudge: "🔁 You dey run low on *{product}*? Reply REORDER make I rebuild your cart from your last order.",
+    demandDigest: "📈 Demand signal this week: buyers search {count} time(s) wey dem find nothing. Top: {queries}. Abeg stock am if you get am.",
     // === W51 PROMOS ===
     promoSpotlightBody: "🔥 {title} — {discount} with code {code}",
     promoShopNow: "🛍️ Shop now",
@@ -1868,9 +3239,46 @@ export const MESSAGE_CATALOG: Record<Locale, Partial<MessageCatalog>> = {
     creditFeeAdjusted: "📉 Your credit facility fee don change from {oldBps} to {newBps} bps — na only future draws e go touch. Reason: {reason}",
     creditRescheduled: "📅 Dem don reschedule your installment plan: {count} future payment(s) don update (fee change {delta}). Reason: {reason}",
     creditGraceExtended: "⏳ Your credit due dates don extend by {days} day(s) on {count} open draw(s). Reason: {reason}",
+    // === W64 intelligence ===
+    alsoBoughtHeader: "🛒 Customers sef buy dis ones:",
+    alsoBoughtLine: "{n}. {name} — {price}",
+    reorderAgainHeader: "🔁 Order again from wetin you don buy before:",
+    nudgeLowStock: "⚠️ Stock don low: *{product}* — na {stock} remain. One-tap restock draft: {url}",
+    nudgeOrderAging: "⏰ Order {orderNumber} don dey pending for {hours}h — abeg confirm or cancel am.",
+    nudgePaymentDue: "💳 Reminder: {amount} {currency} for order {orderNumber} go due on {date}.",
+    nudgeCreditOffer: "💎 Dem don pre-approve you for credit reach {amount} {currency} for dis store — reply CREDIT to apply.",
+    // === END W64 intelligence ===
     walletBalanceNone: "👛 You never get wallet for dis shop yet — refund and store credit go land here.",
     walletLedgerHeader: "Recent wallet activity:",
     walletLedgerEntry: "{sign}{amount} — {reason} ({date})",
+    // === W58 statements ===
+    walletStatementReady: "📄 Wallet statement {period}: opening {opening}, closing {closing}. Di PDF dey come as document.",
+    walletStatementNoWallet: "📄 Dis shop never get merchant wallet yet — dem go create am wen first order land.",
+    walletStatementBadMonth: "📄 Which month? Reply like STATEMENT 2025-08 or STATEMENT AUGUST.",
+    walletStatementFailed: "📄 I no fit generate dat statement now — abeg try again small time.",
+    // === W59 banking-pos ===
+    bankAccountsNone: "🏦 No payout account yet — add one from di Merchant Wallet page (bank name enquiry go verify am).",
+    bankAccountsHeader: "🏦 Payout accounts:",
+    bankAccountLine: "{primary} {label} — {number} ({name})",
+    cicoUsage: "💵 How to use: CASH IN <phone> <amount> or CASH OUT <phone> <amount>, den CONFIRM CICO-<ref>.",
+    cicoStarted: "💵 {amount} for {phone} don park. Reply CONFIRM {ref} inside 10 minutes to run am.",
+    cicoConfirmed: "✅ {ref} don complete: {amount}. Commission {commission}. Float now {float}.",
+    cicoNotFound: "❌ No pending transaction dey (e fit don expire) — start again with CASH IN/OUT.",
+    cicoFailed: "❌ Transaction fail: {reason}. No money move.",
+    floatLine: "🏪 Float: {float}. Today: in {in}, out {out}, commission {commission}.{low}",
+    floatLowFlag: " ⚠️ FLOAT DON LOW — top up quick quick.",
+    posUsage: "💳 How to use: PAY BY POS <amount> — like PAY BY POS 5000.",
+    posSessionReady: "💳 POS session ready: {amount} — code *{code}* (ref {ref}). Customer fit pay with card/USSD inside 15 minutes.",
+    posChargeReceipt: "💳 POS payment don land: {amount} (ref {ref}).",
+    posUssdNotFound: "No POS payment dey wait with dat code. Check di 6-digit code well.",
+    posUssdInsufficient: "Wallet balance no reach for dis POS payment.",
+    posUssdRetry: "Payment no complete now — dial again (dem no go charge you twice).",
+    posUssdPaid: "✅ You don pay {amount} (ref {ref}). Thank you!",
+    posUssdMerchantOnly: "Na only di merchant fit create POS session. Ask di store for code.",
+    agentLowFloatAlert: "⚠️ Agent float don low: {float} (threshold {threshold}). Abeg top up your float wallet.",
+    agentBankingDisabled: "💵 Agent banking no dey on for dis store.",
+    // === END W59 banking-pos ===📄 I no fit generate dat statement now — abeg try again small time.",
+    // === END W58 statements ===
   },
 };
 

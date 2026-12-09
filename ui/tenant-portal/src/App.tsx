@@ -1,6 +1,9 @@
 import { lazy, Suspense, useEffect, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
+// === W65 conversational ===
+import CommandBar from "@/components/CommandBar";
+// === END W65 conversational ===
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Router as WouterRouter, Switch, useLocation } from "wouter";
@@ -30,6 +33,10 @@ const SlaExtensionResponse = lazy(() => import("@/pages/SlaExtensionResponse"));
 const PortalDashboard = lazy(() => import("@/pages/portal/PortalDashboard"));
 const SsoCallback = lazy(() => import("@/pages/portal/SsoCallback"));
 const MerchantWallet = lazy(() => import("@/pages/portal/MerchantWallet"));
+// === W59 banking-pos ===
+const AgentBanking = lazy(() => import("@/pages/portal/AgentBanking"));
+const PosTerminals = lazy(() => import("@/pages/portal/PosTerminals"));
+// === END W59 banking-pos ===
 const OnboardingWizard = lazy(() => import("@/pages/portal/OnboardingWizard"));
 const MerchantAnalytics = lazy(() => import("@/pages/portal/MerchantAnalytics"));
 
@@ -145,6 +152,10 @@ function Router() {
         <Route path="/portal/magic-login" component={PortalMagicLogin} />
         <Route path="/portal/sso-callback" component={SsoCallback} />
         <Route path="/portal/wallet" component={MerchantWallet} />
+        {/* === W59 banking-pos === */}
+        <Route path="/portal/agent-banking" component={AgentBanking} />
+        <Route path="/portal/pos-terminals" component={PosTerminals} />
+        {/* === END W59 banking-pos === */}
         <Route
           path="/portal/setup"
           component={() => <OnboardingWizard onComplete={() => { window.location.href = `${BASE_PATH}/portal`; }} />}
@@ -373,6 +384,8 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
+          {/* === W65 conversational === Cmd+K universal NL command bar */}
+          <CommandBar />
           <WouterRouter base={BASE_PATH}>
             <AppRoutes />
           </WouterRouter>

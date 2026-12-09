@@ -763,6 +763,106 @@ export async function loadJourneys(): Promise<Journey[]> {
     import("./journeys/j585-credit-risk-parity"),
     import("./journeys/j586-i18n-w57"),
     // === END W57 risk-shield ===
+    // === W58 statements ===
+    import("./journeys/j587-statement-pdf-math"),
+    import("./journeys/j588-statement-download-authz"),
+    import("./journeys/j589-monthly-sweep"),
+    import("./journeys/j590-chat-statement-parity"),
+    import("./journeys/j591-statement-narration"),
+    // === END W58 statements ===
+    // === W59 banking-pos ===
+    import("./journeys/j592-payout-accounts"),
+    import("./journeys/j593-withdrawal-chosen-account"),
+    import("./journeys/j594-onboarding-bank-step"),
+    import("./journeys/j595-cico-cashin-atomicity"),
+    import("./journeys/j596-cico-cashout-split"),
+    import("./journeys/j597-banking-chat-parity"),
+    import("./journeys/j598-pos-lifecycle"),
+    import("./journeys/j599-pos-expiry"),
+    import("./journeys/j600-ussd-pos-code"),
+    import("./journeys/j601-softpos-doc"),
+    // === END W59 banking-pos ===
+    // === W60 persistence ===
+    import("./journeys/j602-cico-restart-claim"),
+    import("./journeys/j603-cico-expired-intent"),
+    import("./journeys/j604-medusa-outbox-sweep"),
+    import("./journeys/j605-suppression-fail-closed"),
+    import("./journeys/j606-onboarding-edit-persistence"),
+    // === END W60 persistence ===
+    // === W61 dataloss ===
+    import("./journeys/j607-telegram-retry-invoker"),
+    import("./journeys/j608-sms-retry-deadletter"),
+    import("./journeys/j609-dlq-drain-alert"),
+    import("./journeys/j610-paystack-raw-persist"),
+    import("./journeys/j611-fluvio-event-sweep"),
+    // === END W61 dataloss ===
+    // === W62 findings ===
+    import("./journeys/j612-email-outbox-retry"),
+    import("./journeys/j613-idempotency-ttl"),
+    import("./journeys/j614-wa-dead-alert"),
+    import("./journeys/j615-cron-allowlist-parity"),
+    import("./journeys/j616-integration-webhook-dedupe"),
+    // === END W62 findings ===
+    // === W64 intelligence ===
+    import("./journeys/j617-recs-copurchase"),
+    import("./journeys/j618-photo-listing"),
+    import("./journeys/j619-kyc-prefill"),
+    import("./journeys/j620-clickstream-friction"),
+    import("./journeys/j621-proactive-nudges"),
+    // === END W64 intelligence ===
+    // === W65 conversational ===
+    import("./journeys/j622-onboarding-chat-web"),
+    import("./journeys/j623-command-bar"),
+    import("./journeys/j624-smart-defaults"),
+    // === END W65 conversational ===
+    // === W66 learning ===
+    import("./journeys/j625-lakehouse-export"),
+    import("./journeys/j626-intent-miss"),
+    import("./journeys/j627-dispute-outcome"),
+    import("./journeys/j628-demand-signals"),
+    import("./journeys/j629-restock-intel"),
+    import("./journeys/j630-buyer-reorder"),
+    // === END W66 learning ===
+    // === W67 opendal ===
+    import("./journeys/j631-opendal-facade"),
+    import("./journeys/j632-opendal-ucdocs"),
+    import("./journeys/j633-opendal-auth-policy"),
+    import("./journeys/j634-opendal-gdpr-delete"),
+    import("./journeys/j635-opendal-jsonl"),
+    // === W68 goal-basket ===
+    import("./journeys/j636-goal-basket-e2e"),
+    import("./journeys/j637-goal-basket-chat"),
+    import("./journeys/j638-goal-basket-web"),
+    // === W69 event-restock-voice ===
+    import("./journeys/j639-event-in-a-box-e2e"),
+    import("./journeys/j640-event-in-a-box-chat"),
+    import("./journeys/j641-restock-my-shop-e2e"),
+    import("./journeys/j642-restock-my-shop-chat"),
+    import("./journeys/j643-voice-note-ordering-e2e"),
+    import("./journeys/j644-voice-note-ordering-chat"),
+    // === W70 gift-mealplan-group ===
+    import("./journeys/j645-gift-builder-e2e"),
+    import("./journeys/j646-gift-builder-overbudget"),
+    import("./journeys/j647-meal-plan-create-auto"),
+    import("./journeys/j648-meal-plan-edit-block"),
+    import("./journeys/j649-meal-plan-cancel"),
+    import("./journeys/j650-group-basket-e2e"),
+    import("./journeys/j651-group-basket-refund"),
+    import("./journeys/j652-group-basket-byitem"),
+    // === END W70 gift-mealplan-group ===
+    // === W71 photo-budget-merchant-lifeevent ===
+    import("./journeys/j653-fridge-vision-e2e"),
+    import("./journeys/j654-fridge-vision-merchant"),
+    import("./journeys/j655-budget-lock-set"),
+    import("./journeys/j656-budget-lock-warning"),
+    import("./journeys/j657-budget-lock-blocked"),
+    import("./journeys/j658-merchant-goal-mode"),
+    import("./journeys/j659-merchant-goal-expire"),
+    import("./journeys/j660-life-event-playbook"),
+    import("./journeys/j661-life-event-learned"),
+    // === END W71 photo-budget-merchant-lifeevent ===
+    // === END W69 event-restock-voice ===
+    // === END W67 opendal ===
     // === END W55 parity ===
     // === END W54 CAPABILITIES ===
     // === END W51 PROMOS ===

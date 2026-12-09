@@ -1,6 +1,9 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
+// === W65 conversational ===
+import CommandBar from "@/components/CommandBar";
+// === END W65 conversational ===
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Switch, useLocation, useParams } from "wouter";
@@ -82,9 +85,28 @@ const PortalOdooSettings = lazy(() => import("./pages/portal/PortalOdooSettings"
 // === END W28 odoo-sync ===
 const DeployChecklist = lazy(() => import("./pages/DeployChecklist"));
 const ReconciliationSim = lazy(() => import("./pages/ReconciliationSim"));
+const AlertRules = lazy(() => import("./pages/AlertRules"));
+// === W68 goal-basket ===
+const GoalBasket = lazy(() => import("./pages/GoalBasket"));
+// === W70 gift-mealplan-group ===
+const GiftBuilder = lazy(() => import("./pages/GiftBuilder"));
+const MealPlanSubscription = lazy(() => import("./pages/MealPlanSubscription"));
+const GroupBasket = lazy(() => import("./pages/GroupBasket"));
+// === END W70 gift-mealplan-group ===
+// === W71 photo-budget-merchant-lifeevent ===
+const FridgeVision = lazy(() => import("./pages/FridgeVision"));
+const BudgetLock = lazy(() => import("./pages/BudgetLock"));
+const MerchantGoalMode = lazy(() => import("./pages/MerchantGoalMode"));
+const LifeEventPlaybooks = lazy(() => import("./pages/LifeEventPlaybooks"));
+// === END W71 photo-budget-merchant-lifeevent ===
+// === END W68 goal-basket ===
 const SsoCallback = lazy(() => import("./pages/portal/SsoCallback"));
 const DisputeManagement = lazy(() => import("./pages/DisputeManagement"));
 const MerchantWallet = lazy(() => import("./pages/portal/MerchantWallet"));
+// === W59 banking-pos ===
+const AgentBanking = lazy(() => import("./pages/portal/AgentBanking"));
+const PosTerminals = lazy(() => import("./pages/portal/PosTerminals"));
+// === END W59 banking-pos ===
 // === W27 savings-insurance-vouchers (Coder G) ===
 const SavingsCircles = lazy(() => import("./pages/SavingsCircles"));
 const InsurancePolicies = lazy(() => import("./pages/InsurancePolicies"));
@@ -277,6 +299,10 @@ function Router() {
           <Route path="/logistics" component={() => <AdminRouteRedirect to="/logistics" />} />
           <Route path="/disputes" component={DisputeManagement} />
           <Route path="/portal/wallet" component={MerchantWallet} />
+          {/* === W59 banking-pos === */}
+          <Route path="/portal/agent-banking" component={AgentBanking} />
+          <Route path="/portal/pos-terminals" component={PosTerminals} />
+          {/* === END W59 banking-pos === */}
           <Route path="/portal/setup" component={() => <OnboardingWizard onComplete={() => { window.location.href = "/portal"; }} />} />
           <Route path="/portal/analytics" component={MerchantAnalytics} />
           <Route path="/portal/broadcasts" component={PortalBroadcasts} />
@@ -360,6 +386,20 @@ function Router() {
           {/* === W27 Coder F === */}
           <Route path="/wholesale" component={WholesaleMarketplace} />
           <Route path="/group-deals" component={GroupDeals} />
+          {/* === W68 goal-basket === */}
+          <Route path="/goal-basket" component={GoalBasket} />
+          {/* === W70 gift-mealplan-group === */}
+          <Route path="/gift-builder" component={GiftBuilder} />
+          <Route path="/meal-plan" component={MealPlanSubscription} />
+          <Route path="/group-basket" component={GroupBasket} />
+          {/* === END W70 gift-mealplan-group === */}
+          {/* === W71 photo-budget-merchant-lifeevent === */}
+          <Route path="/fridge-vision" component={FridgeVision} />
+          <Route path="/budget-lock" component={BudgetLock} />
+          <Route path="/merchant-goal" component={MerchantGoalMode} />
+          <Route path="/life-events" component={LifeEventPlaybooks} />
+          {/* === END W71 photo-budget-merchant-lifeevent === */}
+          {/* === END W68 goal-basket === */}
           {/* === END W27 Coder F === */}
           <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
@@ -374,6 +414,8 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
+          {/* === W65 conversational === Cmd+K universal NL command bar */}
+          <CommandBar />
           <Router />
         </TooltipProvider>
       </ThemeProvider>

@@ -64,7 +64,7 @@ import { matchFaq, parseFaqSettings } from "../services/faq";
 import { buildReorder, buildReorderReply } from "../services/reorder";
 import { raiseChatDispute, buildDisputeReply } from "../services/chatDispute";
 import { touchCartMarker } from "../services/cartRecovery";
-import { localeFromSessionLanguage, tr, t27, detectLocaleDetailed, getStickyLocale } from "../services/i18n";
+import { localeFromSessionLanguage, tr, t27, interpolate, detectLocaleDetailed, getStickyLocale } from "../services/i18n";
 import { validatePromo, applyPromo } from "../services/promos";
 import { subscribeToWaitlist, unsubscribeFromWaitlist } from "../services/waitlist";
 import { toMinorUnitsExact, minorUnitsToString } from "../../shared/escrowAmounts";
@@ -596,8 +596,19 @@ export async function createChatOrder(
   // if a concurrent checkout claimed the last unit since the pre-check, it
   // throws InsufficientStockError and the WHOLE order rolls back — no order,
   // no payment link, no oversell.
+  // === W60 VERIFY (J18 full-run flake): claim-FIRST inside the tx. Two
+  // racers in the same millisecond generate the SAME orderNumber
+  // (`ORD-${Date.now().toString(36)}`); with the insert first, the loser's
+  // INSERT hit orders_number_idx (unique tenantId+orderNumber) BEFORE
+  // reserveStock could throw InsufficientStockError, so the raw unique
+  // violation escaped to the webhook catch and the loser never got the
+  // shortage reply. Reserving first turns the loser path into the designed
+  // InsufficientStockError → shortage reply, regardless of ms collisions.
+  // inventoryReservations.orderId has no FK, so reserving before the order
+  // row insert inside one tx is safe (both commit or both roll back). ===
   try {
     await db.transaction(async (tx) => {
+      await reserveStock(tx, opts.tenantId, orderId, reserveItems);
       await tx.insert(orders).values({
         id: orderId,
         tenantId: opts.tenantId,
@@ -663,7 +674,6 @@ export async function createChatOrder(
         createdAt: new Date(),
         updatedAt: new Date(),
       });
-      await reserveStock(tx, opts.tenantId, orderId, reserveItems);
     });
   } catch (err) {
     if (err instanceof InsufficientStockError) {
@@ -873,10 +883,10 @@ export async function createChatOrder(
   // provider-selection pattern already used by wallet.topUp.
   let paymentUrl: string | null = null;
   try {
-    const provider: "paystack" | "flutterwave" | null = ENV.paystackSecretKey
-      ? "paystack"
-      : ENV.flwSecretKey
-        ? "flutterwave"
+    const provider: "paystack" | "flutterwave" | null = ENV.flwSecretKey
+      ? "flutterwave"
+      : ENV.paystackSecretKey
+        ? "paystack"
         : null;
     if (provider) {
       const txId = installmentDownRef ?? crypto.randomUUID();
@@ -3791,7 +3801,11 @@ export const nlpRouter = router({
           extractedItems: [], extractedProduct: null, extractedQuantity: null, extractedAddress: null, confidence: 1,
         };
       } else if (llmResult.intent === "unknown") {
-        const systemPrompt = buildSystemPrompt(session.language, tenantProducts, input.tenantId);
+        // === W66 learning (R8a) === human-reviewed corrections from the intent-miss loop are injected as
+        // few-shot examples (fail-open: no file → empty block).
+        const { buildFewShotPromptBlock } = await import("../services/intentMisses");
+        const systemPrompt = buildSystemPrompt(session.language, tenantProducts, input.tenantId)
+          + buildFewShotPromptBlock(input.tenantId);
         const cartSummary = cartItemsList.length > 0
           ? `\nCURRENT CART:\n${cartItemsList.map(i => `- ${i.productName} x${i.quantity} @ ${i.currency} ${i.unitPrice}`).join("\n")}\nCart total: ${cartItemsList.reduce((s, i) => s + Number(i.unitPrice) * i.quantity, 0).toFixed(2)}`
           : "\nCURRENT CART: empty";
@@ -3828,6 +3842,25 @@ export const nlpRouter = router({
           llmResult.reply = `${FALLBACK_ERRORS[session.language] ?? FALLBACK_ERRORS.english}\n\n${llmResult.reply}`;
         }
       }
+
+      // === W66 learning (R8a) === capture low-confidence / unmatched
+      // messages into the intent-miss review queue (fail-open, deduped per
+      // tenant+message+day). Never blocks the reply path.
+      {
+        const { isIntentMiss, captureIntentMiss } = await import("../services/intentMisses");
+        if (isIntentMiss(llmResult.intent, llmResult.confidence)) {
+          captureIntentMiss(db, {
+            tenantId: input.tenantId,
+            sessionId: session.id,
+            channel: input.channel ?? "whatsapp",
+            message: input.message,
+            detectedIntent: llmResult.intent,
+            confidence: llmResult.confidence,
+            language: session.language,
+          }).catch(() => {});
+        }
+      }
+      // === END W66 learning ===
 
       // 6. Act on intent
       const ctx: Record<string, unknown> = (session.context as Record<string, unknown>) ?? {};
@@ -4271,6 +4304,9 @@ export const nlpRouter = router({
       // === W49 RICHMEDIA (RICH-1): productId added for card buttons ===
       let productImage: { link: string; caption: string; productId?: string } | undefined;
       const productQuery = llmResult.extractedProduct?.trim();
+      // === W64 intelligence (R1) === hoisted so the co-purchase block below
+      // can reuse the SAME resolved product (no duplicate lookup).
+      let w64MatchedProductId: string | undefined;
       if (
         productQuery &&
         // "product_detail" isn't in the system prompt's own allowed `intent` enum (only `nextState`'s) — but a
@@ -4298,6 +4334,10 @@ export const nlpRouter = router({
           match = direct[0] ?? undefined;
         }
         // === END W51 MERGER FIX ===
+        // === W64 intelligence (R1) === share the resolved product with the
+        // co-purchase annotation below.
+        w64MatchedProductId = match?.id;
+        // === END W64 intelligence ===
         if (match?.imageUrl) {
           // W41 UC-5: catalog card shows the dual price when configured
           // (display-only — the charge stays in NGN).
@@ -4354,6 +4394,46 @@ export const nlpRouter = router({
         }));
       }
       // === END W49 RICHMEDIA ===
+
+      // === W64 intelligence (R1) === co-purchase "customers also bought..."
+      // appended to search/browse/product_detail replies when the refreshed
+      // copurchase_pairs table has data (fail-open; empty state = no line).
+      // Also logs the chat search query (R5, zero-result flag).
+      if (
+        productQuery &&
+        (llmResult.intent === "search" || llmResult.intent === "browse" || llmResult.nextState === "product_detail")
+      ) {
+        try {
+          const { logSearchQuery } = await import("./search");
+          void logSearchQuery({
+            tenantId: input.tenantId,
+            userId: (input as any).from ?? null,
+            channel: (input.channel ?? "whatsapp").toLowerCase(),
+            query: productQuery,
+            resultsCount: w64MatchedProductId ? 1 : 0,
+          });
+        } catch { /* search logging is fail-open */ }
+        if (w64MatchedProductId) {
+          try {
+            const { getCoPurchaseForProduct } = await import("../services/recsService");
+            const recs = await getCoPurchaseForProduct(db, input.tenantId, w64MatchedProductId, 3);
+            if (recs.length > 0) {
+              const [fxTenantR] = await db
+                .select({ displayCurrency: tenants.displayCurrency, displayFxRates: tenants.displayFxRates })
+                .from(tenants).where(eq(tenants.id, input.tenantId)).limit(1)
+                .catch(() => [] as any[]);
+              const lines = recs.map((r, i) =>
+                interpolate(t27(w51Locale, "alsoBoughtLine"), {
+                  n: i + 1,
+                  name: r.name,
+                  price: formatPriceDual(fxTenantR, Number(r.price), r.currency),
+                }));
+              llmResult.reply = `${llmResult.reply ?? ""}\n\n${t27(w51Locale, "alsoBoughtHeader")}\n${lines.join("\n")}`.trim();
+            }
+          } catch { /* recs are fail-open telemetry */ }
+        }
+      }
+      // === END W64 intelligence (R1) ===
 
       // === W51 PROMOS (6d) === promo spotlight card on inquiry turns
       // (browse/search/product_detail), deduped to ONE card per session per

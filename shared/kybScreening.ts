@@ -1,11 +1,12 @@
 /**
- * What KYB screening (registry + sanctions) needs from an application. Screening can't run without all three, and an
- * application can't be approved unless screening runs (fail closed), so these are required to submit as well.
+ * What a KYB application must have before it can be submitted or approved.
  * Shared by the merchant's Set up shop wizard, the admin KYB review page and the kyc router so they can't disagree.
+ * The registration number and the documents are optional for now (product decision 2026-12-08, OAK launch): with a
+ * registration number, approval runs registry + sanctions screening as before (fail closed); without one, screening
+ * is skipped and the approval notes say so (see kyc.review).
  */
 export const KYB_SCREENING_FIELDS = [
   { key: "businessName", label: "registered business name" },
-  { key: "businessRegistrationNumber", label: "registration number" },
   { key: "businessCountry", label: "country" },
 ] as const;
 

@@ -22,7 +22,7 @@ export default function PortalSettings() {
   });
 
   const [tenantForm, setTenantForm] = useState({ name: "", defaultCurrency: "NGN", aiEnabled: true });
-  const [gwForm, setGwForm] = useState({ provider: "paystack" as const, publicKey: "", secretKey: "", webhookSecret: "", callbackUrl: "" });
+  const [gwForm, setGwForm] = useState({ provider: "flutterwave" as "paystack" | "flutterwave" | "mojaloop", publicKey: "", secretKey: "", webhookSecret: "", callbackUrl: "" });
 
   if (tenant && tenantForm.name === "") {
     setTenantForm({ name: tenant.name, defaultCurrency: tenant.defaultCurrency, aiEnabled: tenant.aiEnabled });

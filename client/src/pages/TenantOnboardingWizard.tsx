@@ -103,8 +103,14 @@ interface ValidationCheck {
   detail?: string;
 }
 
+// === W65 conversational (R2) === chat-first onboarding mode ===
+import OnboardingChatPanel from "@/components/OnboardingChatPanel";
+// === END W65 conversational ===
+
 function TenantOnboardingWizardInner() {
   const { user, refresh } = useAuth();
+  // === W65 conversational (R2): chat-first by default; form = review & edit ===
+  const [onboardingMode, setOnboardingMode] = useState<"chat" | "form">("chat");
   const [, navigate] = useLocation();
   const { activeTenantId, setActiveTenantId } = useActiveTenant();
   // A brand-new self-service user has no tenant yet, so users.tenantId is the
@@ -254,7 +260,7 @@ function TenantOnboardingWizardInner() {
     !!kybAppId &&
     kybForm.applicantName.trim() !== "" &&
     kybMissing.length === 0 &&
-    kybDocsPresent.has("business_registration") &&
+    // Documents are optional for now (2026-12-08); the reviewer sees which were uploaded.
     kybApp?.status !== "pending" && kybApp?.status !== "approved";
   // Submit saves what's on screen first: the form is pre-filled locally (the business name from the shop), so
   // submitting the id alone used to send an application with nothing saved on it.
@@ -418,6 +424,17 @@ function TenantOnboardingWizardInner() {
 
   return (
     <DashboardLayout>
+      {/* === W65 conversational (R2) === */}
+      {onboardingMode === "chat" ? (
+        <div className="p-6 space-y-6 max-w-5xl mx-auto">
+          <div className="flex justify-end">
+            <Button variant="outline" size="sm" onClick={() => setOnboardingMode("form")}>
+              Review &amp; edit (form)
+            </Button>
+          </div>
+          <OnboardingChatPanel onSwitchToForm={() => setOnboardingMode("form")} />
+        </div>
+      ) : (
       <div className="p-6 space-y-6 max-w-5xl mx-auto">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
@@ -1062,7 +1079,7 @@ function TenantOnboardingWizardInner() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <Label htmlFor="kyb-breg">Registration number</Label>
+                        <Label htmlFor="kyb-breg">Registration number <span className="text-muted-foreground font-normal">(optional)</span></Label>
                         <Input
                           id="kyb-breg"
                           value={kybForm.businessRegistrationNumber}
@@ -1091,7 +1108,7 @@ function TenantOnboardingWizardInner() {
                   </div>
 
                   <div className="space-y-3">
-                    <h3 className="text-sm font-semibold">Documents</h3>
+                    <h3 className="text-sm font-semibold">Documents <span className="text-muted-foreground font-normal">(optional)</span></h3>
                     {KYB_DOCUMENT_TYPES.map(({ type, label }) => {
                       const present = kybDocsPresent.has(type);
                       const ref = kybDocInputRefs[type];
@@ -1211,6 +1228,8 @@ function TenantOnboardingWizardInner() {
           </Button>
         </div>
       </div>
+      )}
+      {/* === END W65 conversational === */}
     </DashboardLayout>
   );
 }

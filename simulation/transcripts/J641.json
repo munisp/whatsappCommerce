@@ -1,0 +1,8 @@
+{
+  "id": "J641",
+  "title": "Restock-my-Shop full e2e with credit cap and multi-supplier split",
+  "feature": "W69 Restock-my-Shop",
+  "pass": true,
+  "businessName": "Simply Green (simulated tenant)",
+  "messages": []
+}

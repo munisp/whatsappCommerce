@@ -29,7 +29,7 @@ import { z } from "zod";
 import crypto from "crypto";
 import { paymentTransactions, paymentIntents, walletTransactions, alertRules, alertRuleEvents, forecastSnapshots, tenants, escrowConfig, escrowTransactions, escrowSlaExtensions, logisticsShipments, merchantWallets, floatIncomeEntries, orders } from "../../drizzle/schema";
 import { broadcastCampaigns, broadcastRecipients, twentyContacts } from "../../drizzle/schema";
-import { hermesPODrafts, hermesHealthLog, fluvioEventLog } from "../../drizzle/schema";
+import { hermesPODrafts, hermesHealthLog, fluvioEventLog, rawWebhookEvents } from "../../drizzle/schema";
 import { eq, and, desc, gte, lte, lt } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { handleGetEvidencePortal, handleSubmitEvidence } from "../routers/evidencePortal";
@@ -93,7 +93,8 @@ const waOpsAlertSchema = z.object({
  */
 // === W47 merchant === ONB-M-5/M-8: per-(tenant, buyer) cooldown for the
 // "store not open" auto-reply so a chatty buyer isn't spammed.
-const intakeBlockedReplyCooldown = new Map<string, number>();
+// === W60 persistence === cooldown lives in Redis (wa:intake-cooldown:*,
+// SET NX PX via services/persistedState) — restart/multi-instance safe.
 // === END W47 merchant ===
 async function sendWhatsAppTextMetered(  db: NonNullable<Awaited<ReturnType<typeof getDb>>>,
   tenantId: string,
@@ -324,10 +325,11 @@ async function processWaWebhookValue(
             const intake = await checkOrderIntakeAllowed(db, tenant as any);
             if (!intake.allowed) {
               console.warn(`[whatsapp-webhook] intake blocked (tenant=${(tenant as any).id}, reason=${intake.reason}) for ${waPhoneNumber}`);
-              const cooldownKey = `${(tenant as any).id}:${waPhoneNumber}`;
-              const last = intakeBlockedReplyCooldown.get(cooldownKey) ?? 0;
-              if (Date.now() - last > 24 * 3600 * 1000 && intake.buyerMessage) {
-                intakeBlockedReplyCooldown.set(cooldownKey, Date.now());
+              const cooldownKey = `wa:intake-cooldown:${(tenant as any).id}:${waPhoneNumber}`;
+              // === W60 persistence === Redis SET NX PX 24h (dev-only memory
+              // fallback); Redis loss in prod skips the reply, never the gate.
+              const { setNxOnce } = await import("../services/persistedState");
+              if (intake.buyerMessage && (await setNxOnce(cooldownKey, 24 * 3600 * 1000, { label: "intake-reply-cooldown" }))) {
                 await sendWhatsAppText((tenant as any).id, waPhoneNumber, intake.buyerMessage, { notifType: "store_not_open" })
                   .catch((e: any) => console.warn("[whatsapp-webhook] store-not-open reply failed:", e?.message));
               }
@@ -996,6 +998,57 @@ async function processWaWebhookValue(
             }
           }
           // === END W56 credit ===
+          // === W58 statements: merchant "STATEMENT [month]" keyword ─────
+          // Admin-phone authz inside walletStatementChat (same seam as the
+          // W56 credit-intelligence commands); non-admins fall through.
+          if (/^\s*STATEMENT\b/i.test(textBody)) {
+            try {
+              const { handleStatementCommand } = await import("../services/walletStatementChat");
+              const stOutcome = await handleStatementCommand({
+                db,
+                tenantId,
+                fromPhone: waPhoneNumber,
+                text: textBody,
+                channel: "whatsapp",
+              });
+              if (stOutcome.handled) {
+                if (stOutcome.reply) {
+                  await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, stOutcome.reply)
+                    .catch((e: any) => console.error("[whatsapp-webhook] statement reply send error:", e?.message));
+                }
+                continue; // Skip NLP processing for statement commands
+              }
+            } catch (e: any) {
+              console.error("[whatsapp-webhook] statement command error:", e?.message);
+            }
+          }
+          // === END W58 statements ===
+          // === W59 banking-pos: merchant banking keywords ────────────────
+          // BANK ACCOUNTS / CASH IN|OUT / CONFIRM CICO-<ref> / FLOAT /
+          // PAY BY POS — admin-phone authz inside bankingChat (same seam as
+          // W56/W58); non-admins fall through.
+          if (/^\s*(BANK\s+ACCOUNTS?|CASH\s+(IN|OUT)\b|CONFIRM\s+CICO-|FLOAT|PAY\s+BY\s+POS)\b/i.test(textBody)) {
+            try {
+              const { handleBankingCommand } = await import("../services/bankingChat");
+              const bkOutcome = await handleBankingCommand({
+                db,
+                tenantId,
+                fromPhone: waPhoneNumber,
+                text: textBody,
+                channel: "whatsapp",
+              });
+              if (bkOutcome.handled) {
+                if (bkOutcome.reply) {
+                  await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, bkOutcome.reply)
+                    .catch((e: any) => console.error("[whatsapp-webhook] banking reply send error:", e?.message));
+                }
+                continue; // Skip NLP processing for banking commands
+              }
+            } catch (e: any) {
+              console.error("[whatsapp-webhook] banking command error:", e?.message);
+            }
+          }
+          // === END W59 banking-pos ===
           // === W28 odoo-sync (Coder A): tenant-admin Odoo commands ────────
           // "ODOO STATUS" / "ODOO SYNC NOW" from the tenant's admin phone
           // (settings.adminPhone). Non-admins / other texts fall through to
@@ -1079,6 +1132,67 @@ async function processWaWebhookValue(
           } catch (e: any) {
             console.error("[whatsapp-webhook] menu engine error — falling back to NLP:", e?.message);
           }
+          // === W68/W69 goal-basket ===
+          // Free-text goal intent: "I want to make/cook/buy for…" → goalBasket.start
+          // Exclude dispute/support/cart language to avoid intercepting other flows.
+          const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony|gift|meal plan|group order|co-op|coop buying|shared basket|buy together)\b/i.test(textBody);
+          const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(textBody);
+          if (!handledByMenu && hasGoalIntent && !hasDisputeOrCart) {
+            try {
+              const { appRouter: ar } = await import("../routers");
+              const caller = ar.createCaller({ user: null } as any);
+              // W69: restock keyword shortcut
+              const isRestock = /\b(restock my shop|stock my shop)\b/i.test(textBody);
+              // W70: gift/meal-plan/group keyword shortcuts
+              const isGift = /\b(gift|send a|birthday gift|present for)\b/i.test(textBody);
+              const isMealPlan = /\b(meal plan|weekly food|monthly groceries|cook every week)\b/i.test(textBody);
+              const isGroup = /\b(group order|co-op|coop buying|shared basket|buy together)\b/i.test(textBody);
+              let gbResult;
+              if (isRestock) {
+                const timingMatch = textBody.match(/\b(week|month|tomorrow|today)\b/i);
+                gbResult = await caller.goalBasket.startRestock({
+                  tenantId,
+                  waPhoneNumber,
+                  timing: timingMatch?.[0],
+                  locale: undefined,
+                });
+              } else if (isGift) {
+                gbResult = await caller.goalBasket.startGift({
+                  tenantId,
+                  waPhoneNumber,
+                  goalText: textBody,
+                });
+              } else if (isMealPlan) {
+                gbResult = await caller.goalBasket.startMealPlan({
+                  tenantId,
+                  customerPhone: waPhoneNumber,
+                  goalText: textBody,
+                });
+              } else if (isGroup) {
+                const groupResult = await caller.groupBasket.create({
+                  tenantId,
+                  adminPhone: waPhoneNumber,
+                  groupName: "Group Order",
+                  goalText: textBody,
+                });
+                gbResult = { reply: groupResult.reply, sessionId: groupResult.groupBasketId };
+              } else {
+                gbResult = await caller.goalBasket.start({
+                  tenantId,
+                  waPhoneNumber,
+                  goalText: textBody,
+                });
+              }
+              if (gbResult?.reply) {
+                await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, gbResult.reply)
+                  .catch((e: any) => console.error("[whatsapp-webhook] goal-basket reply send error:", e?.message));
+                handledByMenu = true;
+              }
+            } catch (e: any) {
+              console.error("[whatsapp-webhook] goal-basket intent error:", e?.message);
+            }
+          }
+          // === END W68/W69 goal-basket ===
           // Route text messages through the NLP engine, then DELIVER the reply
           // back to the buyer over WhatsApp (previously the reply was computed
           // and silently discarded).
@@ -1990,16 +2104,17 @@ async function startServer() {
         }
       }
       if (!authorized) { res.status(401).json({ error: "Authentication required" }); return; }
-      const { join, normalize } = await import("path");
-      const { createReadStream, existsSync } = await import("fs");
-      const { ucDocsDir } = await import("../services/ucDocsPdf");
-      const abs = normalize(join(ucDocsDir(), rel));
-      if (!abs.startsWith(normalize(ucDocsDir())) || !existsSync(abs)) { res.status(404).send("Not found"); return; }
+      // W67: streamed via the OpenDAL facade (uc-docs namespace); fs scheme
+      // reads the exact UC_DOCS_DIR layout, s3 scheme reads uc-docs/{rel}.
+      // Traversal guard (".." rejected above) is unchanged.
+      const { docsGet } = await import("../services/opendalStorage");
+      const buf = await docsGet("uc-docs", rel);
+      if (!buf) { res.status(404).send("Not found"); return; }
       res.set("Content-Type", "application/pdf");
       res.set("Content-Disposition", `attachment; filename="${rel.split("/").pop()}"`);
       res.set("X-Content-Type-Options", "nosniff");
       res.set("Cache-Control", "private, no-store");
-      createReadStream(abs).pipe(res);
+      res.end(buf);
     } catch {
       res.status(404).send("Not found");
     }
@@ -2222,6 +2337,201 @@ async function startServer() {
       return res.status(500).json({ error: e?.message ?? "wa-send-retry failed" });
     }
   });
+
+  // === W61 dataloss ===
+  // ── Scheduled: Telegram failed-send retry + dead-letter (every ~5 min) ──
+  // W61 audit CRITICAL #2: runTelegramSendRetries existed with NO production
+  // invoker — failed telegram_outbox rows sat in 'failed' forever and the
+  // dead-letter admin alert never fired. Mirrors wa-send-retry exactly.
+  // After deploy: manus-heartbeat create --name telegram-send-retry --cron "0 */5 * * * *" --path /api/scheduled/telegram-send-retry
+  app.post("/api/scheduled/telegram-send-retry", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const { runTelegramSendRetries } = await import("../services/telegramSender");
+      const limit = Number(req.body?.limit) > 0 ? Number(req.body.limit) : undefined;
+      const run = await runTelegramSendRetries({ limit });
+      return res.json({ ok: true, run });
+    } catch (e: any) {
+      console.error("[telegram-send-retry] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "telegram-send-retry failed" });
+    }
+  });
+
+  // ── Scheduled: SMS failed-send retry + dead-letter (every ~10 min) ──────
+  // W61 audit CRITICAL #3: SMS failures were logged to channel_messages with
+  // no sweep — WA→SMS failover messages could be silently lost. Claim-first
+  // sweep with bounded retries/backoff and dead-letter admin alert.
+  // After deploy: manus-heartbeat create --name sms-retry --cron "0 */10 * * * *" --path /api/scheduled/sms-retry
+  app.post("/api/scheduled/sms-retry", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const db = await getDb();
+      if (!db) return res.status(503).json({ error: "db-unavailable" });
+      const { runSmsSendRetries } = await import("../services/smsRetry");
+      const limit = Number(req.body?.limit) > 0 ? Number(req.body.limit) : undefined;
+      const run = await runSmsSendRetries(db as any, { limit });
+      return res.json({ ok: true, run });
+    } catch (e: any) {
+      console.error("[sms-retry] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "sms-retry failed" });
+    }
+  });
+
+  // === W62 findings (F9) ===
+  // ── Scheduled: email_outbox failed-send retry + dead-letter (every ~5 min) ─
+  // W61 audit MEDIUM #9: emails were fire-and-forget; the ban-circuit admin
+  // alert email could be lost silently. emailOutbox.enqueueEmail persists
+  // durably with an idempotency key; this sweep drives the claim-first
+  // retry/backoff and dead-letter admin alert.
+  // After deploy: manus-heartbeat create --name email-send-retry --cron "0 */5 * * * *" --path /api/scheduled/email-send-retry
+  app.post("/api/scheduled/email-send-retry", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const { runEmailSendRetries } = await import("../services/emailOutbox");
+      const limit = Number(req.body?.limit) > 0 ? Number(req.body.limit) : undefined;
+      const run = await runEmailSendRetries({ limit });
+      return res.json({ ok: true, run });
+    } catch (e: any) {
+      console.error("[email-send-retry] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "email-send-retry failed" });
+    }
+  });
+  // === END W62 findings ===
+
+  // === W64 intelligence ===
+  // R9 proactive push ops sweep (hourly): low-stock restock nudges, aging
+  // pending-order reminders, payment-due reminders, purchase-time credit
+  // offers. Idempotent per day+type+subject (proactive_nudges claim).
+  // After deploy: manus-heartbeat create --name proactive-nudges --cron "0 0 * * * *" --path /api/scheduled/proactive-nudges
+  app.post("/api/scheduled/proactive-nudges", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const { runProactiveNudges } = await import("../services/proactive");
+      const run = await runProactiveNudges();
+      return res.json({ ok: true, run });
+    } catch (e: any) {
+      console.error("[proactive-nudges] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "proactive-nudges failed" });
+    }
+  });
+  // R1 recsys: nightly co-purchase pair refresh from order_items.
+  // After deploy: manus-heartbeat create --name recs-refresh --cron "0 0 3 * * *" --path /api/scheduled/recs-refresh
+  app.post("/api/scheduled/recs-refresh", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const { getDb } = await import("../db");
+      const db = await getDb();
+      if (!db) return res.status(503).json({ error: "db unavailable" });
+      const { refreshCoPurchasePairs } = await import("../services/recsService");
+      const run = await refreshCoPurchasePairs(db);
+      return res.json({ ok: true, run });
+    } catch (e: any) {
+      console.error("[recs-refresh] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "recs-refresh failed" });
+    }
+  });
+  // === END W64 intelligence ===
+
+  // === W66 learning === R8 lakehouse broadening: nightly incremental export
+  // of the extended bronze sources (wallet_transactions, ui_events,
+  // search_queries, disputes + outcome features, POS sessions, agent CICO,
+  // nlp sessions, intent misses). Watermark-incremental + idempotent.
+  // After deploy: manus-heartbeat create --name lakehouse-export --cron "0 0 1 * * *" --path /api/scheduled/lakehouse-export
+  app.post("/api/scheduled/lakehouse-export", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const { runLakehouseExport } = await import("../services/lakehouseExport");
+      const run = await runLakehouseExport({ tenantId: req.body?.tenantId });
+      return res.json({ ok: run.status !== "failed", run });
+    } catch (e: any) {
+      console.error("[lakehouse-export] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "lakehouse-export failed" });
+    }
+  });
+  // R6 restock & procurement intelligence: daily depletion scan drafts
+  // restock POs (merchant confirms) + buyer "running low?" reorder nudges.
+  // After deploy: manus-heartbeat create --name restock-sweep --cron "0 0 6 * * *" --path /api/scheduled/restock-sweep
+  app.post("/api/scheduled/restock-sweep", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const { runRestockSweep, runBuyerReorderNudges } = await import("../services/restockIntel");
+      const restock = await runRestockSweep();
+      const reorder = await runBuyerReorderNudges();
+      return res.json({ ok: true, restock, reorder });
+    } catch (e: any) {
+      console.error("[restock-sweep] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "restock-sweep failed" });
+    }
+  });
+  // R8(d) zero-result search → demand signals: weekly merchant digest.
+  // Fires daily; the digest claim buckets by ISO week so it sends once/week.
+  // After deploy: manus-heartbeat create --name demand-digest --cron "0 0 8 * * *" --path /api/scheduled/demand-digest
+  app.post("/api/scheduled/demand-digest", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const { runDemandDigest } = await import("../services/demandSignals");
+      const run = await runDemandDigest();
+      return res.json({ ok: true, run });
+    } catch (e: any) {
+      console.error("[demand-digest] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "demand-digest failed" });
+    }
+  });
+  // === END W66 learning ===
+
+  // ── Scheduled: DLQ drain + replay (every ~10 min) ───────────────────────
+  // W61 audit CRITICAL #4 + HIGH #7: drains the durable Redis DLQ lists
+  // (mp:dlq:events, hermes:dlq, notifications.dlq spill) into fluvio_event_log
+  // with a per-run cap, replays the wa:webhook:dlq-fallback backends
+  // (replayWaWebhookFallback had ZERO callers), and alerts the tenant admin
+  // on non-empty DLQs. Fail-open telemetry, never silent-drop.
+  // After deploy: manus-heartbeat create --name dlq-drain --cron "0 */10 * * * *" --path /api/scheduled/dlq-drain
+  app.post("/api/scheduled/dlq-drain", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const db = await getDb();
+      if (!db) return res.status(503).json({ error: "db-unavailable" });
+      const { runDlqDrain } = await import("../services/dlqDrain");
+      const cap = Number(req.body?.cap) > 0 ? Number(req.body.cap) : undefined;
+      const run = await runDlqDrain(db as any, { cap });
+      return res.json({ ok: true, run });
+    } catch (e: any) {
+      console.error("[dlq-drain] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "dlq-drain failed" });
+    }
+  });
+
+  // ── Scheduled: fluvio_event_log processor sweep (every ~15 min) ─────────
+  // W61 audit HIGH #6: fluvio_event_log was a write-only landing pad — every
+  // wacommerce.* event landed processed=false and nothing ever consumed it.
+  // This sweep claims unprocessed rows (claim-first guarded UPDATE), marks
+  // them processed, and alerts on backlog. Fail-open telemetry.
+  // After deploy: manus-heartbeat create --name fluvio-event-sweep --cron "0 */15 * * * *" --path /api/scheduled/fluvio-event-sweep
+  app.post("/api/scheduled/fluvio-event-sweep", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req);
+      if (!user.isCron) return res.status(403).json({ error: "cron-only" });
+      const db = await getDb();
+      if (!db) return res.status(503).json({ error: "db-unavailable" });
+      const { runFluvioEventSweep } = await import("../services/fluvioEventSweep");
+      const limit = Number(req.body?.limit) > 0 ? Number(req.body.limit) : undefined;
+      const run = await runFluvioEventSweep(db as any, { limit });
+      return res.json({ ok: true, run });
+    } catch (e: any) {
+      console.error("[fluvio-event-sweep] cron failed:", e?.message);
+      return res.status(500).json({ error: e?.message ?? "fluvio-event-sweep failed" });
+    }
+  });
+  // === END W61 dataloss ===
 
   // === W40 TEN-5 (Coder B) ===
   // ── Scheduled: KYC erasure sweep — retry tombstoned S3 scan deletions ───
@@ -2632,6 +2942,28 @@ async function startServer() {
         const amountKobo = Number(payload.data?.amount);
         const currency = (payload.data?.currency as string | undefined) ?? null;
         if (ref) {
+          // === W61 dataloss (audit HIGH #5): persist the raw, HMAC-verified
+          // event BEFORE acking 200. A crash between ack and the async confirm
+          // chain below is now recoverable — raw_webhook_events carries the
+          // full payload and the row stays processed=false until the confirm
+          // settles (swept/alerted via the fluvio-event-sweep backlog check).
+          // FAIL-CLOSED (money): if the raw insert fails we do NOT ack — a
+          // 500 makes Paystack retry the delivery. ===
+          let rawEventId: string | null = null;
+          try {
+            const [rawRow] = await db.insert(rawWebhookEvents).values({
+              provider: "paystack",
+              eventType: "charge.success",
+              reference: ref,
+              payload: payload.data ?? payload,
+              processed: false,
+              receivedAt: new Date(),
+            }).returning({ id: rawWebhookEvents.id });
+            rawEventId = rawRow?.id ?? null;
+          } catch (rawErr: any) {
+            console.error(`[paystack-webhook] raw-event persist FAILED for ref=${ref} — not acking (Paystack will retry):`, rawErr?.message);
+            return res.status(500).json({ error: "raw-persist-failed" });
+          }
           // === W48 PERF-API-1/INT-1 (api-db): ack 200 FIRST — mirrors the
           // WA webhook pattern. HMAC is already verified above; the confirm
           // chain + post-confirm hooks now run POST-ACK so Paystack never
@@ -2639,17 +2971,29 @@ async function startServer() {
           // confirmProviderPayment is claim-first/idempotent, so a PSP retry
           // (or concurrent duplicate) still cannot double-confirm. ===
           res.status(200).json({ received: true });
-          // Confirm + quarantine seam + post-confirm hooks (server/services/payments/pspChargeWebhook.ts). A failure
-          // is retried there — in-process with backoff, and durably via /api/scheduled/psp-confirm-retry — since
-          // the PSP itself will not redeliver an event we already acked (AF-06 escrow-hold heal). Never throws.
-          const { processPspChargeSuccessWithRetry } = await import("../services/payments/pspChargeWebhook");
-          await processPspChargeSuccessWithRetry(db, {
-            provider: "paystack",
-            reference: ref,
-            amountMajor: Number.isFinite(amountKobo) ? amountKobo / 100 : null, // Paystack amounts are in kobo
-            currency,
-            rawPayload: payload.data,
-          });
+          try {
+            // Confirm + quarantine seam + post-confirm hooks (server/services/payments/pspChargeWebhook.ts). A failure
+            // is retried there — in-process with backoff, and durably via /api/scheduled/psp-confirm-retry — since
+            // the PSP itself will not redeliver an event we already acked (AF-06 escrow-hold heal). Never throws.
+            const { processPspChargeSuccessWithRetry } = await import("../services/payments/pspChargeWebhook");
+            await processPspChargeSuccessWithRetry(db, {
+              provider: "paystack",
+              reference: ref,
+              amountMajor: Number.isFinite(amountKobo) ? amountKobo / 100 : null, // Paystack amounts are in kobo
+              currency,
+              rawPayload: payload.data,
+            });
+          } finally {
+            // === W61 dataloss === mark the raw event processed once the
+            // confirm chain settled (guarded UPDATE on the pre-ack insert).
+            if (rawEventId) {
+              await db.update(rawWebhookEvents)
+                .set({ processed: true, processedAt: new Date() })
+                .where(and(eq(rawWebhookEvents.id, rawEventId), eq(rawWebhookEvents.processed, false)))
+                .catch((e: any) => console.warn(`[paystack-webhook] raw-event processed flip failed for ref=${ref}:`, e?.message));
+            }
+            // === END W61 dataloss ===
+          }
           return;
         }
       }
@@ -2738,6 +3082,23 @@ async function startServer() {
         }
       }
       const payload = JSON.parse(body.toString());
+      // Another platform's payment on this shared Flutterwave account: pass it on untouched, or acknowledge it when
+      // that platform confirms its own payments (see pspForward.ts). A failed hand-off answers 502 so Flutterwave
+      // retries the delivery later.
+      {
+        const { flutterwaveForwardTarget, flutterwaveEventReference, forwardFlutterwaveWebhook } = await import("../services/payments/pspForward");
+        const target = flutterwaveForwardTarget(payload);
+        if (target === "ignore") {
+          console.log(`[flutterwave-webhook] ${payload.event} ref=${flutterwaveEventReference(payload)} belongs to another platform — acknowledged`);
+          return res.status(200).json({ received: true, forwarded: false });
+        }
+        if (target) {
+          const status = await forwardFlutterwaveWebhook(target, body, (req.headers["verif-hash"] as string) ?? "");
+          const ok = status >= 200 && status < 300;
+          console.log(`[flutterwave-webhook] ${payload.event} ref=${flutterwaveEventReference(payload)} forwarded → ${status || "unreachable"}`);
+          return res.status(ok ? 200 : 502).json({ received: true, forwarded: ok });
+        }
+      }
       if (payload.event === "charge.completed" && payload.data?.status === "successful") {
         const txRef = payload.data?.tx_ref as string | undefined;
         const amount = Number(payload.data?.amount); // major currency units
@@ -2757,6 +3118,37 @@ async function startServer() {
             rawPayload: payload.data,
           });
           return;
+        }
+      }
+      // ── Wallet withdrawal payout finalization (Flutterwave transfers) ─────
+      // verif-hash is a static shared value, so the event's own status is never trusted: the transfer is looked up
+      // at Flutterwave by reference and finalized from THAT answer (a forged "failed" would otherwise refund a payout
+      // that landed). Still-pending answers are acknowledged; the next event or the stale sweep finalizes them.
+      if (payload.event === "transfer.completed") {
+        const ref = payload.data?.reference as string | undefined;
+        if (ref) {
+          const { payoutRail } = await import("../services/payments/payoutRail");
+          const rail = payoutRail("flutterwave");
+          if (!rail) return res.status(503).json({ error: "flutterwave-not-configured" });
+          let verified: { status: string | null; found: boolean };
+          try {
+            verified = await rail.api.verifyTransfer(rail.secretKey, ref);
+          } catch (err: any) {
+            console.warn(`[flutterwave-webhook] transfer ref=${ref} lookup failed — will retry: ${err?.message}`);
+            return res.status(502).json({ error: "transfer-lookup-failed" });
+          }
+          const event = verified.status === "success" ? "transfer.success"
+            : verified.status === "failed" ? "transfer.failed" : null;
+          if (!verified.found || !event) {
+            return res.status(200).json({ received: true, finalized: false, status: verified.status });
+          }
+          const result = await finalizeWalletWithdrawal(db, {
+            reference: ref,
+            event,
+            reason: (payload.data?.complete_message as string | undefined) ?? null,
+          });
+          if (!result.ok) console.warn(`[flutterwave-webhook] transfer ref=${ref} → ${result.action}`);
+          return res.status(200).json({ received: true, ...result });
         }
       }
       // === W39 PAY-8: dispute / refund-status events (previously bare-200'd) ===
@@ -2964,6 +3356,45 @@ async function startServer() {
     }
   });
 
+  // === W59 banking-pos ===
+  // ── POS provider webhook (/api/webhooks/pos/:provider) ───────────────────
+  // Physical/softpos terminal charge confirmations. Signature verify per
+  // provider (fail-closed; unset secret rejects outside dev), ack 200 FIRST,
+  // then claim-first settlement via posPayments.confirmSession (idempotent —
+  // replays never double-settle).
+  app.post("/api/webhooks/pos/:provider", express.raw({ type: "application/json" }), async (req, res) => {
+    try {
+      const db = await getDb();
+      if (!db) return res.status(503).json({ error: "db-unavailable" });
+      const provider = String(req.params.provider ?? "");
+      if (!["paystack", "flutterwave", "softpos"].includes(provider)) {
+        return res.status(400).json({ error: "unknown-provider" });
+      }
+      const body = toRawBody(req.body);
+      const { verifyPosWebhookSignature, extractPosWebhookEvent, confirmSession } = await import("../services/posPayments");
+      if (!verifyPosWebhookSignature(provider, body, req.headers as Record<string, unknown>)) {
+        console.warn(`[pos-webhook] invalid ${provider} signature — rejected`);
+        return res.status(401).json({ error: "invalid-signature" });
+      }
+      const payload = JSON.parse(body.toString());
+      const event = extractPosWebhookEvent(provider, payload);
+      if (!event) return res.status(200).json({ received: true, action: "ignored" });
+      res.status(200).json({ received: true });
+      try {
+        const result = await confirmSession(db, event.reference, event.ok);
+        if (result.duplicate) {
+          console.info(`[pos-webhook] ${provider} ref=${event.reference} duplicate (no double-settle)`);
+        }
+      } catch (err: any) {
+        console.error(`[pos-webhook] confirm failed for ${event.reference}:`, err?.message);
+      }
+    } catch (e: any) {
+      console.error("[pos-webhook] error:", e?.message);
+      if (!res.headersSent) return res.status(500).json({ error: e?.message });
+    }
+  });
+  // === END W59 banking-pos ===
+
   // ── Bank escrow settlement callback (PSSP mode) ───────────────────────────
   // Authenticated via HMAC-SHA256 over the raw body (ESCROW_BANK_WEBHOOK_SECRET,
   // fail closed when unset) and the bankRef MUST match the reference generated
@@ -3000,6 +3431,10 @@ async function startServer() {
       }
 
       if (status === "settled") {
+        // W62 F12 verified: idempotency here is the claim-first state
+        // transition below (state='release_instructed' guard) plus the
+        // already-settled early return — a replayed delivery cannot settle
+        // twice, so no processed_webhook_events row is needed.
         if (escrow.state === "settled") {
           return res.status(200).json({ received: true, action: "already-settled" });
         }
@@ -4360,6 +4795,30 @@ async function startServer() {
   });
   // === END W45 money-ledger ===
 
+  // === W60 persistence ===
+  // ── POST /api/scheduled/medusa-promo-outbox (every few minutes) ─────────
+  // Medusa promo outbox sweeper (W60-A CRITICAL #2): drains durable
+  // medusa_promo_outbox rows across ALL tenants with claim-first per-row
+  // semantics, exponential backoff, and bounded retries (fail-open per row;
+  // exhausted rows go 'failed' + captureException). Auth: W42 cronAuth
+  // scope+jti via sdk.authenticateRequest (isCron fast-path).
+  // Registered in services/scheduler/scheduler.mjs allowlist (J178 parity).
+  app.post("/api/scheduled/medusa-promo-outbox", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req).catch(() => null);
+      if (!user?.isCron) return res.status(403).json({ error: "cron-only" });
+      const db = await getDb();
+      if (!db) return res.status(503).json({ error: "db-unavailable" });
+      const { sweepMedusaPromoOutbox } = await import("../services/medusaPromoSync");
+      const outbox = await sweepMedusaPromoOutbox(db, null);
+      return res.json({ ok: true, outbox });
+    } catch (err: any) {
+      console.error("[medusa-promo-outbox]", err);
+      return res.status(500).json({ error: err?.message });
+    }
+  });
+  // === END W60 persistence ===
+
   // === W44 deposits-subs-digital (Coder C) ===
   // ── POST /api/scheduled/subscription-billing (hourly) ─────────────────
   // Subscription auto-billing tick: charges due customer_subscriptions via
@@ -4409,6 +4868,51 @@ async function startServer() {
     }
   });
   // === END W54 capabilities ===
+
+  // === W58 statements ===
+  // ── POST /api/scheduled/monthly-statements (monthly) ──────────────────
+  // Bank-style merchant wallet statements: for each active wallet generate
+  // the PREVIOUS-month statement PDF (uc-docs private prefix) and deliver
+  // it on the merchant's preferred channel — WA document to the admin
+  // phone, else email, else skip with a log. Fail-open per tenant;
+  // idempotent per (wallet, period) via the statement manifest.
+  // After deploy: manus-heartbeat create --name monthly-statements --cron "0 0 8 1 * *" --path /api/scheduled/monthly-statements
+  app.post("/api/scheduled/monthly-statements", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req).catch(() => null);
+      if (!user?.isCron) return res.status(403).json({ error: "cron-only" });
+      const db = await getDb();
+      if (!db) return res.status(503).json({ error: "db-unavailable" });
+      const { runMonthlyStatementSweep } = await import("../services/walletStatements");
+      const run = await runMonthlyStatementSweep(db, {});
+      return res.json({ ok: true, run });
+    } catch (err: any) {
+      console.error("[monthly-statements]", err);
+      return res.status(500).json({ error: err?.message });
+    }
+  });
+  // === END W58 statements ===
+
+  // === W59 banking-pos ===
+  // ── POST /api/scheduled/pos-expiry (every ~5 min) ───────────────────────
+  // Flips awaiting POS sessions past expiresAt to 'expired', releasing the
+  // session claim so a late webhook can never settle it. Idempotent.
+  // After deploy: manus-heartbeat create --name pos-expiry --cron "0 */5 * * * *" --path /api/scheduled/pos-expiry
+  app.post("/api/scheduled/pos-expiry", async (req, res) => {
+    try {
+      const user = await sdk.authenticateRequest(req).catch(() => null);
+      if (!user?.isCron) return res.status(403).json({ error: "cron-only" });
+      const db = await getDb();
+      if (!db) return res.status(503).json({ error: "db-unavailable" });
+      const { sweepExpiredSessions } = await import("../services/posPayments");
+      const run = await sweepExpiredSessions(db);
+      return res.json({ ok: true, run });
+    } catch (err: any) {
+      console.error("[pos-expiry]", err);
+      return res.status(500).json({ error: err?.message });
+    }
+  });
+  // === END W59 banking-pos ===
 
 
   // === W32 recurring ===
@@ -4930,6 +5434,11 @@ async function startServer() {
         console.warn(`[medusa-catalog-webhook] no tenant mapping for event ${event} product=${data?.id}`);
         return res.status(422).json({ error: "tenant-not-resolved" });
       }
+      // === W62 findings (F12) verified: replay-safety comes from the
+      // upsert in handleMedusaProductEvent keyed by metadata.medusaId —
+      // identical redeliveries converge (J159 asserts replay→update, no dup
+      // row). No ledger claim needed; adding one would break legitimate
+      // same-body re-syncs. ===
       const result = await handleMedusaProductEvent(db, tenantId, event, data as any);
       console.log(`[medusa-catalog-webhook] ${event} product=${data?.id} tenant=${tenantId} → ${result.action}`);
       return res.json({ ok: true, ...result });
@@ -4958,6 +5467,10 @@ async function startServer() {
       const medusaOrderId = (data?.id ?? data?.order_id) as string | undefined;
       if (!medusaOrderId) return res.json({ ok: true, action: "no-order-id" });
 
+      // === W62 findings (F12) verified: applyMedusaFulfillment converges —
+      // status set is idempotent and the escrow advance is guarded to
+      // escrow_held ("replays and out-of-order events are no-ops",
+      // orderBridge.ts). No ledger claim needed. ===
       const { applyMedusaFulfillment } = await import("../services/medusa/orderBridge");
       const result = await applyMedusaFulfillment(db, medusaOrderId, event);
       console.log(`[medusa-fulfillment-webhook] ${event} medusaOrder=${medusaOrderId} → ${result.action}${result.newStatus ? ` (${result.newStatus})` : ""}`);
@@ -5077,7 +5590,19 @@ async function startServer() {
           await db.update(waWebhookEvents)
             .set({ status: newStatus, retryCount: newRetryCount, lastError: e?.message ?? "unknown", nextRetryAt: nextRetry, updatedAt: now })
             .where(eq(waWebhookEvents.id, evt.id));
-          if (newStatus === "dead") dead++;
+          if (newStatus === "dead") {
+            dead++;
+            // === W62 findings (F13) === rows reaching status='dead' after 3
+            // retries previously stopped silently (audit W61 LOW #11). Alert
+            // the tenant admin (fail-open telemetry — alert failure must
+            // never crash the sweep). Money path untouched.
+            try {
+              const { alertTenantAdminWaWebhookDead } = await import("../services/waDeadAlert");
+              await alertTenantAdminWaWebhookDead(db, evt, e?.message ?? "unknown");
+            } catch (alertErr: any) {
+              console.warn("[wa-webhook-retry] dead-row admin alert failed:", alertErr?.message);
+            }
+          }
         }
       }
       return res.json({ ok: true, retried, dead, checked: due.length });
@@ -5760,6 +6285,8 @@ async function startServer() {
   // ── Scheduled: webhook dedupe ledger sweep (platform ops, cron-only) ──────
   // Retention for the webhook idempotency ledger — deletes claim rows older
   // than 7 days. Meta never retries deliveries older than that.
+  // W62 F14: scheduler-invoked via SCHEDULE allowlist (daily) — J178 parity.
+  // After deploy: manus-heartbeat create --name webhook-dedupe-sweep --cron "0 0 3 * * *" --path /api/cron/webhook-dedupe-sweep
   app.post("/api/cron/webhook-dedupe-sweep", async (req, res) => {
     try {
       const user = await sdk.authenticateRequest(req);
@@ -5778,6 +6305,8 @@ async function startServer() {
   // === W47 crosscutting (ONB-SM-3): orphan-tenant sweep (cron-only) =======
   // Trial tenants with no membership and no onboarding session older than
   // ONB_ORPHAN_SWEEP_DAYS (default 7) are marked churned + audited.
+  // W62 F14: scheduler-invoked via SCHEDULE allowlist (daily) — J178 parity.
+  // After deploy: manus-heartbeat create --name orphan-tenant-sweep --cron "0 0 4 * * *" --path /api/cron/orphan-tenant-sweep
   app.post("/api/cron/orphan-tenant-sweep", async (req, res) => {
     try {
       const user = await sdk.authenticateRequest(req);
@@ -5963,6 +6492,8 @@ async function startServer() {
       const quoteId = req.params.id;
       const body = req.body as { transferAmount?: { amount: string; currency: string }; condition?: string };
       console.log(`[mojaloop-quote-callback] quote ${quoteId} amount=${body.transferAmount?.amount} ${body.transferAmount?.currency}`);
+      // W62 F12 verified: this callback is a read-only stub (no writes), so
+      // replays are naturally idempotent — no dedupe ledger row needed.
       // In production: store quote response and trigger transfer initiation
       return res.status(200).json({ ok: true, quoteId });
     } catch (err: any) {

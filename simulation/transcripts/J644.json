@@ -1,0 +1,35 @@
+{
+  "id": "J644",
+  "title": "Voice-note ordering WA webhook + TG parity",
+  "feature": "W69 Voice-note ordering chat channels",
+  "pass": true,
+  "businessName": "Simply Green (simulated tenant)",
+  "messages": [
+    {
+      "dir": "in",
+      "phone": "2348000000644",
+      "profileName": "Sim User 0644",
+      "inboundId": "wamid.sim.in.text.00003",
+      "at": 1796759871867,
+      "kind": "text",
+      "text": "I want to cook rice for five people today"
+    },
+    {
+      "dir": "out",
+      "kind": "read_receipt",
+      "wamid": "wamid.sim.in.text.00003",
+      "at": 1796759871872
+    },
+    {
+      "dir": "out",
+      "phone": "2348000000644",
+      "wamid": "wamid.sim.000003",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796759871896,
+      "kind": "text",
+      "body": "📋 Here's what you'll need:\n• 1 kg Rice\n• 1 tin Tomato paste\n• 2 pcs Onions\n• 3 pcs Pepper\n• 1 bottle Vegetable oil\n• 1 pack Seasoning cubes\n\n✅ Matched items:\n• 1x Rice @ NGN 1000.00\n• 1x Vegetable Oil @ NGN 2500.00\n\nTotal: NGN 3500.00\n\n⚠️ We couldn't find: Tomato paste, Onions, Pepper, Seasoning cubes\nLet me know if you'd like something else.\n\n💡 Suggested add-ons:\n• Bottled Water @ NGN 150.00 — Suggested for rice\n\n👨‍🍳 Services: Chef OFF | Shopper OFF | Delivery OFF\n\n🛒 Ready to order? Reply CONFIRM to place orders with 1 merchant(s)."
+    }
+  ]
+}

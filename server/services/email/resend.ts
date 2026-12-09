@@ -107,10 +107,10 @@ export async function notifyOtpRequestedEmail(
 }
 
 /** Sent once, the first time a new user completes registration/first login. */
-export async function sendWelcomeEmail(to: string, name: string | null): Promise<boolean> {
+/** The OAK welcome e-mail (used by sendWelcomeEmail and by the durable outbox enqueue at sign-up). */
+export function welcomeEmailContent(name: string | null): { subject: string; text: string; html: string } {
   const greeting = name ? `Hi ${name},` : "Hi,";
-  return sendEmail({
-    to,
+  return {
     subject: "Welcome to OAK",
     text: `${greeting}\n\nYour account is ready. Sign in to set up your business and start selling on WhatsApp.`,
     html: `
@@ -120,5 +120,9 @@ export async function sendWelcomeEmail(to: string, name: string | null): Promise
         <p>Your account is ready. Sign in to set up your business and start selling on WhatsApp.</p>
       </div>
     `,
-  });
+  };
+}
+
+export async function sendWelcomeEmail(to: string, name: string | null): Promise<boolean> {
+  return sendEmail({ to, ...welcomeEmailContent(name) });
 }

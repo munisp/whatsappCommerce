@@ -401,7 +401,13 @@ export const kycRouter = router({
               `Choose "Request resubmission" and ask the merchant to add ${missing.length > 1 ? "them" : "it"}.`,
           });
         }
-        if (kybScreeningEnabled()) {
+        // Registration number optional for now (2026-12-08): without one there is nothing to screen against the
+        // registry, so screening is skipped and recorded on the application instead of refusing every approval.
+        const noRegNumber = !String(app.businessRegistrationNumber ?? "").trim();
+        if (noRegNumber) {
+          reviewNotes = [reviewNotes, "[kyb-screen] skipped: no registration number given (optional since 2026-12-08)"].filter(Boolean).join("\n");
+        }
+        if (kybScreeningEnabled() && !noRegNumber) {
           let kyb: KybCheckResult | null = null;
           try {
             kyb = await runKybScreenFor(app);
@@ -449,7 +455,7 @@ export const kycRouter = router({
               .set({ verificationNotes: sql`concat_ws(chr(10), ${kycDocuments.verificationNotes}, ${waiverNote}::text)` })
               .where(inArray(kycDocuments.id, pendingDocs.map((d) => d.id)));
           }
-          reviewNotes = [input.notes, waiverNote].filter(Boolean).join("\n");
+          reviewNotes = [reviewNotes, waiverNote].filter(Boolean).join("\n");
         }
       }
 

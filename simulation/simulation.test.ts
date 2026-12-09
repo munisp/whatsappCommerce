@@ -36,14 +36,7 @@ describe("WhatsApp feature simulation (605 journeys)", () => {
   });
 
   it("loads the full journey registry", () => {
-    // 558 (W54 merger) + J560-J578 (W55: TG parity, credit bureau, wallet) + J579-J586
-    // (W57 risk-shield: identity graph ×2, registry, insurance ×2, provision, parity, i18n)
-    // + J587-J605 (development: Temporal worker, Telegram parity, deterministic shop,
-    // AF-01..06 fixes — independently claimed J560-J578 before merging with W55, so
-    // renumbered to J587-J605 on merge to avoid colliding with W55's own J560-J578) = 604,
-    // + J606-J607 (driver pool, discovery; were J556/J557), − J455 (rider onboarding, retired with the riders
-    // table; J606 replaces it) = 605.
-    expect(journeys.length).toBe(605);
+    expect(journeys.length).toBe(637); // W68 goal-basket: 634 + J636-J638 (e2e, chat, web) = 637 ACTUAL via loadJourneys.
     const ids = journeys.map((j) => j.id);
     expect(new Set(ids).size).toBe(ids.length);
   });

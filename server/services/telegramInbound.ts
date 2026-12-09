@@ -303,7 +303,9 @@ const TG_STOP_REPLY =
   "You can still message us anytime, and send /start to opt back in.";
 
 // === W47 merchant === per-(tenant, chat) cooldown for the store-not-open reply.
-const telegramIntakeBlockedCooldown = new Map<string, number>();
+// === W60 persistence === the W47 telegramIntakeBlockedCooldown map moved
+// to Redis (tg:intake-cooldown:*, SET NX PX via services/persistedState) —
+// restart/multi-instance safe.
 // === END W47 merchant ===
 
 /**
@@ -384,10 +386,11 @@ async function intakeAllowed(db: Db, cfg: TelegramTenantConfig, chatId: string):
       const intake = await checkOrderIntakeAllowed(db, tenantRow);
       if (!intake.allowed) {
         console.warn(`[telegram-inbound] intake blocked (tenant=${cfg.tenantId}, reason=${intake.reason}) for chat ${chatId}`);
-        const cooldownKey = `${cfg.tenantId}:${chatId}`;
-        const last = telegramIntakeBlockedCooldown.get(cooldownKey) ?? 0;
-        if (Date.now() - last > 24 * 3600 * 1000 && intake.buyerMessage) {
-          telegramIntakeBlockedCooldown.set(cooldownKey, Date.now());
+        const cooldownKey = `tg:intake-cooldown:${cfg.tenantId}:${chatId}`;
+        // === W60 persistence === Redis SET NX PX 24h (dev-only memory fallback); Redis loss in prod skips the
+        // reply, never the gate.
+        const { setNxOnce } = await import("./persistedState");
+        if (intake.buyerMessage && (await setNxOnce(cooldownKey, 24 * 3600 * 1000, { label: "tg-intake-reply-cooldown" }))) {
           await sendTelegramTextReply(cfg.tenantId, chatId, intake.buyerMessage)
             .catch((e: any) => console.warn("[telegram-inbound] store-not-open reply failed:", e?.message));
         }
@@ -623,6 +626,36 @@ async function telegramPreNlpKeywords(
       }
     }
     // === END W56 credit ===
+    // === W58 statements === merchant "STATEMENT [month]" keyword (WA parity): admin-phone authz inside the handler.
+    if (/^\s*STATEMENT\b/i.test(message)) {
+      const { handleStatementCommand } = await import("./walletStatementChat");
+      const stOutcome = await handleStatementCommand({
+        db, tenantId: cfg.tenantId, fromPhone: phoneRef, text: message, channel: "telegram",
+      });
+      if (stOutcome?.handled) {
+        if (stOutcome.reply) {
+          await sendTelegramTextReply(cfg.tenantId, ev.chatId, stOutcome.reply)
+            .catch((e: any) => console.warn("[telegram-inbound] statement reply failed:", e?.message));
+        }
+        return true;
+      }
+    }
+    // === END W58 statements ===
+    // === W59 banking-pos === merchant banking keywords (WA parity): admin-phone authz inside the handler.
+    if (/^\s*(BANK\s+ACCOUNTS?|CASH\s+(IN|OUT)\b|CONFIRM\s+CICO-|FLOAT|PAY\s+BY\s+POS)\b/i.test(message)) {
+      const { handleBankingCommand } = await import("./bankingChat");
+      const bkOutcome = await handleBankingCommand({
+        db, tenantId: cfg.tenantId, fromPhone: phoneRef, text: message, channel: "telegram",
+      });
+      if (bkOutcome?.handled) {
+        if (bkOutcome.reply) {
+          await sendTelegramTextReply(cfg.tenantId, ev.chatId, bkOutcome.reply)
+            .catch((e: any) => console.warn("[telegram-inbound] banking reply failed:", e?.message));
+        }
+        return true;
+      }
+    }
+    // === END W59 banking-pos ===
   } catch (e: any) {
     console.warn("[telegram-inbound] W55 parity pre-NLP handlers failed (fail-open to NLP):", e?.message ?? e);
   }
@@ -670,6 +703,66 @@ async function dispatchToNlp(
     console.warn("[telegram-inbound] W55 parity pre-NLP handlers failed (fail-open to NLP):", e?.message ?? e);
   }
   // === END W55 parity ===
+  // === W68/W69 goal-basket === TG parity: free-text goal intent
+  // Exclude dispute/support/cart language to avoid intercepting other flows.
+  const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony|gift|meal plan|group order|co-op|coop buying|shared basket|buy together)\b/i.test(message);
+  const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(message);
+  if (hasGoalIntent && !hasDisputeOrCart) {
+    try {
+      const { appRouter } = await import("../routers");
+      const caller = appRouter.createCaller({ user: null } as any);
+      // W69: restock keyword shortcut
+      const isRestock = /\b(restock my shop|stock my shop)\b/i.test(message);
+      // W70: gift/meal-plan/group keyword shortcuts
+      const isGift = /\b(gift|send a|birthday gift|present for)\b/i.test(message);
+      const isMealPlan = /\b(meal plan|weekly food|monthly groceries|cook every week)\b/i.test(message);
+      const isGroup = /\b(group order|co-op|coop buying|shared basket|buy together)\b/i.test(message);
+      let gbResult;
+      if (isRestock) {
+        const timingMatch = message.match(/\b(week|month|tomorrow|today)\b/i);
+        gbResult = await caller.goalBasket.startRestock({
+          tenantId: cfg.tenantId,
+          waPhoneNumber: sessionKey,
+          timing: timingMatch?.[0],
+          locale: undefined,
+        });
+      } else if (isGift) {
+        gbResult = await caller.goalBasket.startGift({
+          tenantId: cfg.tenantId,
+          waPhoneNumber: sessionKey,
+          goalText: message,
+        });
+      } else if (isMealPlan) {
+        gbResult = await caller.goalBasket.startMealPlan({
+          tenantId: cfg.tenantId,
+          customerPhone: sessionKey,
+          goalText: message,
+        });
+      } else if (isGroup) {
+        const groupResult = await caller.groupBasket.create({
+          tenantId: cfg.tenantId,
+          adminPhone: sessionKey,
+          groupName: "Group Order",
+          goalText: message,
+        });
+        gbResult = { reply: groupResult.reply, sessionId: groupResult.groupBasketId };
+      } else {
+        gbResult = await caller.goalBasket.start({
+          tenantId: cfg.tenantId,
+          waPhoneNumber: sessionKey,
+          goalText: message,
+        });
+      }
+      if (gbResult?.reply) {
+        await sendTelegramTextReply(cfg.tenantId, ev.chatId, gbResult.reply)
+          .catch((e: any) => console.warn("[telegram-inbound] goal-basket reply failed:", e?.message));
+        return;
+      }
+    } catch (e: any) {
+      console.warn("[telegram-inbound] goal-basket intent error:", e?.message);
+    }
+  }
+  // === END W68/W69 goal-basket ===
   const { appRouter } = await import("../routers");
   const caller = appRouter.createCaller({ user: null } as any);
   const result: any = await caller.nlp.processMessage({

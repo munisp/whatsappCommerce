@@ -47,6 +47,9 @@ import {
   // === W55 ui-c ===
   CalendarClock, HandMetal, ArrowLeftRight,
   // === END W55 ui-c ===
+  // === W71 photo-budget-merchant-lifeevent ===
+  Camera, Target, BookOpen,
+  // === END W71 photo-budget-merchant-lifeevent ===
 } from "lucide-react";
 import { CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "wouter";
@@ -177,6 +180,20 @@ export const TENANT_NAV_GROUPS: NavGroup[] = [
     requiresCapability: "orders",
     items: [
       { icon: BarChart3,       label: "Orders",          path: "/orders" },
+      // === W68 goal-basket ===
+      { icon: ShoppingCart,    label: "Goal Basket",     path: "/goal-basket" },
+      // === W70 gift-mealplan-group ===
+      { icon: ShoppingCart,    label: "Gift Builder",    path: "/gift-builder" },
+      { icon: ShoppingCart,    label: "Meal Plan",       path: "/meal-plan" },
+      { icon: ShoppingCart,    label: "Group Basket",    path: "/group-basket" },
+      // === END W70 gift-mealplan-group ===
+      // === W71 photo-budget-merchant-lifeevent ===
+      { icon: Camera,          label: "Fridge Vision",   path: "/fridge-vision" },
+      { icon: Target,          label: "Budget Lock",     path: "/budget-lock" },
+      { icon: Target,          label: "Merchant Goal",   path: "/merchant-goal" },
+      { icon: BookOpen,        label: "Life Events",     path: "/life-events" },
+      // === END W71 photo-budget-merchant-lifeevent ===
+      // === END W68 goal-basket ===
       { icon: AlertTriangle,   label: "Disputes",        path: "/disputes" },
       { icon: Truck,           label: "COD & Offline",   path: "/cod" },
       { icon: Truck,           label: "Delivery",        path: "/delivery" },

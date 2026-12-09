@@ -58,6 +58,35 @@ export const SCHEDULE = [
   // === END W56 credit ===
   { path: "/api/scheduled/wa-send-retry", intervalMin: 5 },
   { path: "/api/scheduled/psp-confirm-retry", intervalMin: 5 },
+  // === W61 dataloss === telegram retry invoker (was orphaned), SMS retry
+  // sweep, DLQ drain/replay, fluvio_event_log processor sweep.
+  { path: "/api/scheduled/telegram-send-retry", intervalMin: 5 },
+  { path: "/api/scheduled/sms-retry", intervalMin: 10 },
+  { path: "/api/scheduled/dlq-drain", intervalMin: 10 },
+  { path: "/api/scheduled/fluvio-event-sweep", intervalMin: 15 },
+  // === END W61 dataloss ===
+  // === W62 findings === F9 email_outbox retry sweep.
+  { path: "/api/scheduled/email-send-retry", intervalMin: 5 },
+  // === W64 intelligence === R9 proactive push ops sweep (hourly) + R1
+  // nightly co-purchase pair refresh.
+  { path: "/api/scheduled/proactive-nudges", intervalMin: 60 },
+  { path: "/api/scheduled/recs-refresh", intervalMin: 1440 },
+  // === END W64 intelligence ===
+  // === W66 learning === R8 incremental lakehouse export (nightly), R6
+  // restock/buyer-reorder sweep (daily), R8(d) zero-result demand digest
+  // (fires daily; ISO-week claim sends at most one digest per week).
+  { path: "/api/scheduled/lakehouse-export", intervalMin: 1440 },
+  { path: "/api/scheduled/restock-sweep", intervalMin: 1440 },
+  { path: "/api/scheduled/demand-digest", intervalMin: 1440 },
+  // === END W66 learning ===
+  // F14: the two /api/cron/* platform-ops sweeps are scheduler-invoked too
+  // (they verify the same cron JWT). Previously they had NO production
+  // invoker at all — no allowlist entry and no k8s CronJob (audit W61
+  // backend-notes #14). J178's scheduledRoutes() regex was extended to
+  // cover /api/cron/* so parity stays enforced.
+  { path: "/api/cron/webhook-dedupe-sweep", intervalMin: 1440 },
+  { path: "/api/cron/orphan-tenant-sweep", intervalMin: 1440 },
+  // === END W62 findings ===
   { path: "/api/scheduled/inventory-sync", intervalMin: 5 },
   { path: "/api/scheduled/reconciliation-alert", intervalMin: 60 },
   { path: "/api/scheduled/forecast-snapshot", intervalMin: 1440 },
@@ -111,6 +140,10 @@ export const SCHEDULE = [
   // PoT legs) + FX fulfil/error poller (PAY-16/18; server/services/paymentOutbox.ts).
   { path: "/api/scheduled/payment-outbox", intervalMin: 5 },
   // === END W45 money-ledger ===
+  // === W60 persistence === durable Medusa promo outbox sweeper (W60-A #2;
+  // server/services/medusaPromoSync.ts sweepMedusaPromoOutbox).
+  { path: "/api/scheduled/medusa-promo-outbox", intervalMin: 5 },
+  // === END W60 persistence ===
   // === W32 recurring === daily recurring bills / auto-pay sweep.
   { path: "/api/scheduled/recurring-run", intervalMin: 1440 },
   // === END W32 recurring ===
@@ -154,6 +187,12 @@ export const SCHEDULE = [
   // === W54 capabilities === Consumer membership expiry sweep (hourly).
   { path: "/api/scheduled/membership-expiry", intervalMin: 60 },
   // === END W54 capabilities ===
+  // === W58 statements === Monthly merchant wallet statements (cron "0 0 8 1 * *" ≈ monthly).
+  { path: "/api/scheduled/monthly-statements", intervalMin: 43200 },
+  // === END W58 statements ===
+  // === W59 banking-pos === POS session expiry sweep (cron "0 */5 * * * *").
+  { path: "/api/scheduled/pos-expiry", intervalMin: 5 },
+  // === END W59 banking-pos ===
 ];
 
 function b64url(buf) {

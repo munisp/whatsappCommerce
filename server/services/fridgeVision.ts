@@ -1,0 +1,135 @@
+// === W71 photo-of-fridge/shelf ===
+/**
+ * Vision-to-basket bridge: analyze fridge/pantry/merchant-shelf photos
+ * and map detected items to NeedItem[] for goalBasket match stage.
+ *
+ * Discipline:
+ *   - Photos are NOT persisted; only vision JSON result is stored.
+ *   - LLM via res.choices[0].message.content with deterministic fallback.
+ *   - vision adapter mocked in journeys via world.llm.when().
+ */
+import type { Db } from "./goalBasket";
+import type { NeedItem } from "./goalBasket";
+import { llmVisionAdapter, mockVisionAdapter } from "./catalogAI";
+
+export { mockVisionAdapter };
+
+export interface FridgeVisionResult {
+  items: Array<{
+    name: string;
+    category: string;
+    stockLevel: "empty" | "low" | "plenty";
+    estimatedQtyNeeded: number;
+  }>;
+}
+
+const FRIDGE_VISION_PROMPT = `You are a home-inventory assistant for West African households.
+Identify household staples in this fridge/pantry photo.
+Return JSON only:
+{
+  "items": [
+    { "name": "product name", "category": "grain|protein|veg|sauce|oil|spice|beverage|household|other", "stock_level": "empty|low|plenty", "estimated_qty_needed": number }
+  ]
+}`;
+
+export async function analyzeFridgePhoto(
+  imageBase64: string,
+  mimeType: "image/jpeg" | "image/png" | "image/webp",
+): Promise<FridgeVisionResult> {
+  try {
+    const { invokeLLM } = await import("../_core/llm");
+    const dataUrl = `data:${mimeType};base64,${imageBase64}`;
+    const res = await invokeLLM({
+      messages: [
+        { role: "system", content: FRIDGE_VISION_PROMPT },
+        {
+          role: "user",
+          content: [
+            { type: "image_url", image_url: { url: dataUrl, detail: "high" } },
+            { type: "text", text: "Analyze this fridge/pantry photo and return the JSON." },
+          ],
+        },
+      ],
+    });
+    const raw = typeof res.choices[0].message.content === "string"
+      ? res.choices[0].message.content
+      : JSON.stringify(res.choices[0].message.content);
+    const parsed = JSON.parse(raw.replace(/^[^{]*/, "").replace(/[^}]*$/, ""));
+    const items = Array.isArray(parsed?.items) ? parsed.items : [];
+    return {
+      items: items
+        .filter((it: any) => it && typeof it.name === "string")
+        .map((it: any) => ({
+          name: String(it.name),
+          category: String(it.category ?? "other"),
+          stockLevel: ["empty", "low", "plenty"].includes(String(it.stock_level)) ? String(it.stock_level) as "empty" | "low" | "plenty" : "low",
+          estimatedQtyNeeded: Math.max(1, Math.round(Number(it.estimated_qty_needed) || 1)),
+        })),
+    };
+  } catch (e: any) {
+    console.warn("[fridgeVision] LLM vision failed, using fallback:", e?.message);
+    // Deterministic fallback for common staples
+    return {
+      items: [
+        { name: "Rice", category: "grain", stockLevel: "low", estimatedQtyNeeded: 2 },
+        { name: "Vegetable oil", category: "oil", stockLevel: "low", estimatedQtyNeeded: 1 },
+        { name: "Tomato paste", category: "sauce", stockLevel: "empty", estimatedQtyNeeded: 2 },
+      ],
+    };
+  }
+}
+
+export function visionResultToNeeds(result: FridgeVisionResult, householdSize: number = 4): NeedItem[] {
+  const baseSize = 4;
+  const factor = Math.max(1, householdSize / baseSize);
+  return result.items
+    .filter((it) => it.stockLevel !== "plenty")
+    .map((it) => ({
+      name: it.name,
+      quantity: Math.max(1, Math.ceil(it.estimatedQtyNeeded * factor)),
+      unit: "pcs",
+      category: it.category,
+    }));
+}
+
+export async function startFridgeBasket(
+  db: Db,
+  opts: {
+    tenantId: string;
+    waPhoneNumber: string;
+    imageBase64: string;
+    mimeType: "image/jpeg" | "image/png" | "image/webp";
+    locale?: string;
+  },
+) {
+  const visionResult = await analyzeFridgePhoto(opts.imageBase64, opts.mimeType);
+  const needs = visionResultToNeeds(visionResult);
+
+  const { goalBasketSessions } = await import("../../drizzle/schema");
+  const session = await db
+    .insert(goalBasketSessions)
+    .values({
+      tenantId: opts.tenantId,
+      waPhoneNumber: opts.waPhoneNumber,
+      state: "draft",
+      goalText: "Photo-of-fridge restock",
+      parsedGoal: { goal: "Photo-of-fridge restock", headcount: 4, missing: [] },
+      needs,
+      matchedItems: [],
+      unmatchedItems: [],
+      addons: [],
+      services: { chef: false, shopper: false, delivery: false, setup: false, cleanup: false },
+    })
+    .returning();
+
+  // Auto-compose after vision analysis
+  const { composeBasket } = await import("./goalBasket");
+  const composed = await composeBasket(db, session[0].id, opts.locale);
+
+  return {
+    sessionId: session[0].id,
+    needs,
+    visionResult,
+    reply: composed.reply,
+  };
+}

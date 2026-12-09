@@ -164,3 +164,12 @@ export const cartItemsRelations = relations(cartItems, ({ one }) => ({
     references: [products.id],
   }),
 }));
+
+// === W68 goal-basket ===
+export const goalBasketSessionsRelations = relations(goalBasketSessions, ({ one }) => ({
+  tenant: one(tenants, {
+    fields: [goalBasketSessions.tenantId],
+    references: [tenants.id],
+  }),
+}));
+// === END W68 goal-basket ===

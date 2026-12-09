@@ -1,0 +1,955 @@
+{
+  "id": "J621",
+  "title": "proactive nudges: 4 types sent, second sweep idempotent, scheduler allowlist parity",
+  "feature": "W64 intelligence R9: proactive push ops sweep",
+  "pass": true,
+  "businessName": "Simply Green (simulated tenant)",
+  "messages": [
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001322",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455251,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J621 Low Stock Soap* — 2 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j621-low"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001323",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455254,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Upload Item* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j520-up"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001324",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455257,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J520 Force Item* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j520"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001325",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455260,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Medusa Item* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j520-med"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001326",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455263,
+      "kind": "text",
+      "body": "⚠️ Low stock: *WA Photo Item* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j520-wa"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001327",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455265,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J519 Timeout Item* — 1 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j519"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001328",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455268,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J518 Kilishi* — 4 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j518"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001329",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455271,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J517 Shea Butter* — 10 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j517"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001330",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455274,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J515 Yam Tubers* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=ai-a9838d63"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001331",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455276,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J515 Ankara Fabric* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=ai-901b98dc"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001332",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455281,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J470 widget* — 2 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=5eafdc18-aa29-48ac-b4af-44734d77b361"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001333",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455284,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Gin 70cl* — 9 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j437-gin"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001334",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455287,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j394* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j394"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001335",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455289,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Vodka 75cl* — 8 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j392-vodka"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001336",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455293,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Note Product* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j420"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001337",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455295,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j414x* — 10 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j414x"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001338",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455298,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j414* — 10 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j414"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001339",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455304,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j413* — 4 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j413"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001340",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455307,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j412* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j412"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001341",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455310,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j411c* — 10 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j411c"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001342",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455313,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j411b* — 8 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j411b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001343",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455316,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j411a* — 10 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j411a"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001344",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455319,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j410* — 9 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j410"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001345",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455324,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j409* — 10 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j409"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001346",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455328,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j408b* — 9 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j408b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001347",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455331,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j408a* — 9 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j408a"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001348",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455334,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Product j407* — 8 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j407"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001349",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455336,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j401c* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j401c"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001350",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455339,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j401b* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j401b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001351",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455342,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j401a* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j401a"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001352",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455345,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Fixed Price Item* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j400b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001353",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455347,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 School Fees Fund* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j400"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001354",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455350,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j399b* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j399b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001355",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455353,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j399a* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j399a"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001356",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455356,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Auction Expired* — 1 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j398c"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001357",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455358,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Auction Reserve Two* — 1 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j398b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001358",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455361,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Auction Reserve Item* — 1 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j398"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001359",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455364,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W46 Auction Ankara* — 1 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w46-j397"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001360",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455367,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Drifty* — 7 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-drift"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001361",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455373,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j381c* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j381c"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001362",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455376,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j381b* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j381b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001363",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455379,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j381a* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j381a"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001364",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455381,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j380* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j380"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001365",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455384,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 PO Product j379c* — 1 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-po-j379c"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001366",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455387,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 PO Product j379b* — 6 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-po-j379b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001367",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455390,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 PO Product j379a* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-po-j379a"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001368",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455393,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 PO Product j378* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-po-j378"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001369",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455396,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j377b* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j377b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001370",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455398,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W45 Product j377a* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=prod-w45-j377a"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001371",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455401,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Recharge PIN Pack J351* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=dig-w44-j351"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001372",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455404,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Braids Deluxe J348* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=svc-w44-j348"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001373",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455407,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Braids Deluxe J347* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=svc-w44-j347"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001374",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455410,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Gone Widget* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j330-empty-7d1fb18e"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001375",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455413,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Gone Widget* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j329-empty-c4e96149"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001376",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455416,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Gone Widget* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j328-empty-debfc1c4"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001377",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455418,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Gone Widget* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j327-empty-c82daa77"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001378",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455421,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Restock Widget* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j326-0d39c0"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001379",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455424,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Backorder Widget* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j325-252cd5"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001380",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455428,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Widget j324-0* — 6 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j324-0-4728f2"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001381",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455437,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Widget j323-0* — 7 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j323-0-daeef4"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001382",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455441,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Widget j322-1* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j322-1-55fede"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001383",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455444,
+      "kind": "text",
+      "body": "⚠️ Low stock: *W43 Widget j322-0* — 8 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-w43-j322-0-e03123"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001384",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455448,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Indigo Dye Kit* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=j159-native"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001385",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455452,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J130 p-j130-x1* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j130-x1"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001386",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455455,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J130 p-j130-x2* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j130-x2"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001387",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455457,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J130 p-j130-s1* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j130-s1"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001388",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455460,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J130 p-j130-b4* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j130-b4"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001389",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455463,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J130 p-j130-b3* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j130-b3"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001390",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455466,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J130 p-j130-b2* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j130-b2"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001391",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455469,
+      "kind": "text",
+      "body": "⚠️ Low stock: *J130 p-j130-b1* — 3 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j130-b1"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001392",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455472,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Royal Stallion Rice 50kg* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=ai-e4bda07d"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001393",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455474,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Plantain Chips 100g* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=ai-4cd594a2"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001394",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455477,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Snack p-j128-c* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j128-c"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001395",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455480,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Snack p-j128-b* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j128-b"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001396",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455483,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Snack p-j128-a* — 5 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-j128-a"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001397",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455486,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Peak Milk 400g* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=ai-5808bc2e"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001398",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455488,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Last Unit Special* — 1 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-lastunit"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001399",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455492,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Restock Widget* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-restock"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001400",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455494,
+      "kind": "text",
+      "body": "⚠️ Low stock: *Sold Out Sneakers* — 0 unit(s) left. One-tap restock draft: http://localhost:4173/inventory?restock=p-soldout"
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001401",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455503,
+      "kind": "text",
+      "body": "⏰ Order W46-J418C-DA66 has been pending for 2160h — please confirm or cancel it."
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001402",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455506,
+      "kind": "text",
+      "body": "⏰ Order BK-x-d6710fed has been pending for 161h — please confirm or cancel it."
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001403",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455509,
+      "kind": "text",
+      "body": "⏰ Order W46-J418A-3F60 has been pending for 120h — please confirm or cancel it."
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001404",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455512,
+      "kind": "text",
+      "body": "⏰ Order W46-J418B-6D1D has been pending for 120h — please confirm or cancel it."
+    },
+    {
+      "dir": "out",
+      "phone": "2348099900000",
+      "wamid": "wamid.sim.001405",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455514,
+      "kind": "text",
+      "body": "⏰ Order SIM-J621-1 has been pending for 30h — please confirm or cancel it."
+    },
+    {
+      "dir": "out",
+      "phone": "2348062100001",
+      "wamid": "wamid.sim.001406",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455518,
+      "kind": "text",
+      "body": "💳 Reminder: 5000.00 NGN for order SIM-J621-1 is due on 2026-12-09."
+    },
+    {
+      "dir": "out",
+      "phone": "2348062100001",
+      "wamid": "wamid.sim.001407",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796754455522,
+      "kind": "text",
+      "body": "💎 You're pre-approved for credit up to 50000.00 NGN at this store — reply CREDIT to apply."
+    }
+  ]
+}
