@@ -19,7 +19,9 @@
     "simulate": "tsx simulation/runner.ts",
     "test:pg-integration": "tsx scripts/pg-integration-money-paths.ts",
     "simulate:gallery": "tsx simulation/render/generate.ts",
-    "test:temporal": "TEMPORAL_WORKFLOW_TESTS=1 vitest run server/temporalWorkflows.test.ts server/temporalWorker.e2e.test.ts"
+    "test:temporal": "TEMPORAL_WORKFLOW_TESTS=1 vitest run server/temporalWorkflows.test.ts server/temporalWorker.e2e.test.ts",
+    "prebuild": "node scripts/public-pages/build.mjs",
+    "build:pages": "node scripts/public-pages/build.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.693.0",

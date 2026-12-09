@@ -68,6 +68,9 @@ function serveStaticApp(app: Express, urlPrefix: string, distPath: string) {
   });
 }
 
+/** Public marketing pages built into client/public/<slug>/index.html (scripts/public-pages/build.mjs). */
+export const PUBLIC_PAGES = ["merchants", "whatsapp", "storefronts", "shopping", "faq", "about"] as const;
+
 export function serveStatic(app: Express) {
   const isDev = process.env.NODE_ENV === "development";
   const distRoot = isDev
@@ -92,6 +95,13 @@ export function serveStatic(app: Express) {
     });
   }
 
+  // Public, crawlable pages (scripts/public-pages/build.mjs): served at their own address, no trailing-slash redirect. Registered before the
+  // pre-compressed static middleware, which would otherwise serve /<slug>/ as a second copy of each page.
+  for (const slug of PUBLIC_PAGES) {
+    // Express routing isn't strict, so this also matches /<slug>/: send that to the canonical address.
+    app.get(`/${slug}`, (req, res) =>
+      req.path.endsWith("/") ? res.redirect(301, `/${slug}`) : res.sendFile(path.resolve(distPath, slug, "index.html")));
+  }
   useBrotliPrecompression(app, "/", distPath);
   // Brand photos are heavy and rarely change, so let browsers and Cloudflare keep them.
   // To replace one, give the new file a new name, or old copies linger for up to 30 days.
