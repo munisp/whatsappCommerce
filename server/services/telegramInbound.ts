@@ -584,7 +584,7 @@ async function dispatchToNlp(
   // === END W55 parity ===
   // === W68/W69 goal-basket === TG parity: free-text goal intent
   // Exclude dispute/support/cart language to avoid intercepting other flows.
-  const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony)\b/i.test(message);
+  const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock my shop|stock my shop|event|wedding|birthday|funeral|naming ceremony|gift|meal plan|group order|co-op|coop buying|shared basket|buy together)\b/i.test(message);
   const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(message);
   if (hasGoalIntent && !hasDisputeOrCart) {
     try {
@@ -592,6 +592,10 @@ async function dispatchToNlp(
       const caller = appRouter.createCaller({ user: null } as any);
       // W69: restock keyword shortcut
       const isRestock = /\b(restock my shop|stock my shop)\b/i.test(message);
+      // W70: gift/meal-plan/group keyword shortcuts
+      const isGift = /\b(gift|send a|birthday gift|present for)\b/i.test(message);
+      const isMealPlan = /\b(meal plan|weekly food|monthly groceries|cook every week)\b/i.test(message);
+      const isGroup = /\b(group order|co-op|coop buying|shared basket|buy together)\b/i.test(message);
       let gbResult;
       if (isRestock) {
         const timingMatch = message.match(/\b(week|month|tomorrow|today)\b/i);
@@ -601,6 +605,26 @@ async function dispatchToNlp(
           timing: timingMatch?.[0],
           locale: undefined,
         });
+      } else if (isGift) {
+        gbResult = await caller.goalBasket.startGift({
+          tenantId: cfg.tenantId,
+          waPhoneNumber: sessionKey,
+          goalText: message,
+        });
+      } else if (isMealPlan) {
+        gbResult = await caller.goalBasket.startMealPlan({
+          tenantId: cfg.tenantId,
+          customerPhone: sessionKey,
+          goalText: message,
+        });
+      } else if (isGroup) {
+        const groupResult = await caller.groupBasket.create({
+          tenantId: cfg.tenantId,
+          adminPhone: sessionKey,
+          groupName: "Group Order",
+          goalText: message,
+        });
+        gbResult = { reply: groupResult.reply, sessionId: groupResult.groupBasketId };
       } else {
         gbResult = await caller.goalBasket.start({
           tenantId: cfg.tenantId,

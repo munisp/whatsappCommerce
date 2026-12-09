@@ -83,6 +83,11 @@ const ReconciliationSim = lazy(() => import("./pages/ReconciliationSim"));
 const AlertRules = lazy(() => import("./pages/AlertRules"));
 // === W68 goal-basket ===
 const GoalBasket = lazy(() => import("./pages/GoalBasket"));
+// === W70 gift-mealplan-group ===
+const GiftBuilder = lazy(() => import("./pages/GiftBuilder"));
+const MealPlanSubscription = lazy(() => import("./pages/MealPlanSubscription"));
+const GroupBasket = lazy(() => import("./pages/GroupBasket"));
+// === END W70 gift-mealplan-group ===
 // === END W68 goal-basket ===
 const SsoCallback = lazy(() => import("./pages/portal/SsoCallback"));
 const CogsDisputes = lazy(() => import("./pages/CogsDisputes"));
@@ -353,6 +358,11 @@ function Router() {
           <Route path="/group-deals" component={GroupDeals} />
           {/* === W68 goal-basket === */}
           <Route path="/goal-basket" component={GoalBasket} />
+          {/* === W70 gift-mealplan-group === */}
+          <Route path="/gift-builder" component={GiftBuilder} />
+          <Route path="/meal-plan" component={MealPlanSubscription} />
+          <Route path="/group-basket" component={GroupBasket} />
+          {/* === END W70 gift-mealplan-group === */}
           {/* === END W68 goal-basket === */}
           {/* === END W27 Coder F === */}
           <Route path="/404" component={NotFound} />

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T19:58:12.918Z",
+  "generatedAt": "2026-12-08T23:34:26.053Z",
   "businessName": "Simply Green (simulated tenant)",
   "allPass": true,
   "journeys": [
@@ -36,14 +36,6 @@
       "messageCount": 1
     },
     {
-      "id": "J565",
-      "title": "ig/am paymentPending + fr/sw/am USSD browse/checkout_address",
-      "feature": "W55 parity: i18n completeness (PARITY-7)",
-      "pass": true,
-      "file": "J565.json",
-      "messageCount": 0
-    },
-    {
       "id": "J636",
       "title": "Goal-to-basket full jollof e2e with LLM-down fallback",
       "feature": "W68 goal-basket engine",
@@ -52,12 +44,20 @@
       "messageCount": 0
     },
     {
-      "id": "J637",
-      "title": "Goal-basket WA intent + TG parity + USSD numbered confirm",
-      "feature": "W68 goal-basket chat channels",
+      "id": "J639",
+      "title": "Event-in-a-Box full wedding e2e with service booking",
+      "feature": "W69 Event-in-a-Box",
       "pass": true,
-      "file": "J637.json",
-      "messageCount": 7
+      "file": "J639.json",
+      "messageCount": 0
+    },
+    {
+      "id": "J641",
+      "title": "Restock-my-Shop full e2e with credit cap and multi-supplier split",
+      "feature": "W69 Restock-my-Shop",
+      "pass": true,
+      "file": "J641.json",
+      "messageCount": 0
     }
   ]
 }

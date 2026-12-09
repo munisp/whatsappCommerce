@@ -272,6 +272,10 @@ export const products = pgTable("products", {
   // === W69 event-restock-voice ===
   eventCategories: jsonb("event_categories").default([]),
   // === END W69 event-restock-voice ===
+  // === W70 gift-mealplan-group ===
+  giftCategories: jsonb("gift_categories").default([]),
+  mealPlanCategories: jsonb("meal_plan_categories").default([]),
+  // === END W70 gift-mealplan-group ===
 }, (t) => [
   index("products_tenant_idx").on(t.tenantId),
   index("products_status_idx").on(t.status),
@@ -7881,3 +7885,120 @@ export type NewEventServiceBooking = typeof eventServiceBookings.$inferInsert;
 // === END W69 event-restock-voice ===
 
 // === END W66 learning ===
+
+// === W70 gift-mealplan-group ===
+
+export const giftWrappingRequests = pgTable("gift_wrapping_requests", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  sessionId: uuid("session_id").notNull().references(() => goalBasketSessions.id),
+  orderId: varchar("order_id", { length: 36 }),
+  wrapStyle: varchar("wrap_style", { length: 64 }).notNull().default("standard"),
+  wrapFeeCents: bigint("wrap_fee_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  status: varchar("status", { length: 20 }).notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("gift_wrapping_requests_session_idx").on(t.sessionId),
+  index("gift_wrapping_requests_tenant_idx").on(t.tenantId),
+]);
+export type GiftWrappingRequest = typeof giftWrappingRequests.$inferSelect;
+export type NewGiftWrappingRequest = typeof giftWrappingRequests.$inferInsert;
+
+export const giftBuilderCards = pgTable("gift_builder_cards", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  sessionId: uuid("session_id").notNull().references(() => goalBasketSessions.id),
+  orderId: varchar("order_id", { length: 36 }),
+  recipientPhone: varchar("recipient_phone", { length: 64 }),
+  messageText: text("message_text").notNull(),
+  deliveryMethod: varchar("delivery_method", { length: 20 }).notNull().default("whatsapp"),
+  status: varchar("status", { length: 20 }).notNull().default("pending"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("gift_builder_cards_session_idx").on(t.sessionId),
+  index("gift_builder_cards_tenant_idx").on(t.tenantId),
+]);
+export type GiftBuilderCard = typeof giftBuilderCards.$inferSelect;
+export type NewGiftBuilderCard = typeof giftBuilderCards.$inferInsert;
+
+export const mealPlanSessions = pgTable("meal_plan_sessions", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  customerPhone: varchar("customer_phone", { length: 64 }).notNull(),
+  goalBasketSessionId: uuid("goal_basket_session_id").references(() => goalBasketSessions.id),
+  state: varchar("state", { length: 32 }).notNull().default("draft"),
+  planName: varchar("plan_name", { length: 255 }).notNull(),
+  frequency: varchar("frequency", { length: 20 }).notNull().default("weekly"),
+  budgetCents: bigint("budget_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  dayOfWeek: integer("day_of_week").notNull().default(1),
+  timeOfDay: varchar("time_of_day", { length: 10 }).notNull().default("09:00"),
+  nextRunAt: timestamp("next_run_at"),
+  lastRunAt: timestamp("last_run_at"),
+  matchedItems: jsonb("matched_items").notNull().default([]),
+  mandateId: uuid("mandate_id").references(() => paymentMandates.id),
+  totalRuns: integer("total_runs").notNull().default(0),
+  cancelledAt: timestamp("cancelled_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("meal_plan_sessions_tenant_phone_idx").on(t.tenantId, t.customerPhone),
+  index("meal_plan_sessions_state_idx").on(t.state),
+  index("meal_plan_sessions_next_run_idx").on(t.nextRunAt),
+]);
+export type MealPlanSession = typeof mealPlanSessions.$inferSelect;
+export type NewMealPlanSession = typeof mealPlanSessions.$inferInsert;
+
+export const groupBaskets = pgTable("group_baskets", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  adminPhone: varchar("admin_phone", { length: 64 }).notNull(),
+  groupName: varchar("group_name", { length: 255 }).notNull(),
+  goalBasketSessionId: uuid("goal_basket_session_id").references(() => goalBasketSessions.id),
+  status: varchar("status", { length: 20 }).notNull().default("collecting"),
+  splitType: varchar("split_type", { length: 20 }).notNull().default("equal"),
+  deadlineAt: timestamp("deadline_at"),
+  totalCents: bigint("total_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("group_baskets_tenant_admin_idx").on(t.tenantId, t.adminPhone),
+  index("group_baskets_status_idx").on(t.status),
+]);
+export type GroupBasket = typeof groupBaskets.$inferSelect;
+export type NewGroupBasket = typeof groupBaskets.$inferInsert;
+
+export const groupBasketMembers = pgTable("group_basket_members", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  groupBasketId: uuid("group_basket_id").notNull().references(() => groupBaskets.id),
+  memberPhone: varchar("member_phone", { length: 64 }).notNull(),
+  shareCents: bigint("share_cents", { mode: "number" }).notNull().default(0),
+  paidCents: bigint("paid_cents", { mode: "number" }).notNull().default(0),
+  status: varchar("status", { length: 20 }).notNull().default("invited"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("group_basket_members_basket_idx").on(t.groupBasketId),
+  unique("group_basket_members_basket_phone_uniq").on(t.groupBasketId, t.memberPhone),
+]);
+export type GroupBasketMember = typeof groupBasketMembers.$inferSelect;
+export type NewGroupBasketMember = typeof groupBasketMembers.$inferInsert;
+
+export const groupBasketEscrow = pgTable("group_basket_escrow", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  groupBasketId: uuid("group_basket_id").notNull().references(() => groupBaskets.id),
+  escrowTransactionId: varchar("escrow_transaction_id", { length: 36 }).notNull().references(() => escrowTransactions.id),
+  memberPhone: varchar("member_phone", { length: 64 }).notNull(),
+  amountCents: bigint("amount_cents", { mode: "number" }).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (t) => [
+  index("group_basket_escrow_basket_idx").on(t.groupBasketId),
+]);
+export type GroupBasketEscrow = typeof groupBasketEscrow.$inferSelect;
+export type NewGroupBasketEscrow = typeof groupBasketEscrow.$inferInsert;
+
+// === END W70 gift-mealplan-group ===
