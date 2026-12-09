@@ -239,6 +239,61 @@ export async function decomposeNeeds(parsed: ParsedGoal): Promise<NeedItem[]> {
 
 // ── Match (products / OpenSearch) ──────────────────────────────────────────
 
+// Words that say what form a product takes: "tomato paste" is not "tomatoes", "palm oil" is not "palm fruit".
+const FORM_WORDS = new Set(["paste", "powder", "sauce", "juice", "oil", "cube", "cubes", "seasoning", "flour", "puree", "drink", "syrup", "chips"]);
+const NOISE_WORDS = new Set(["of", "and", "the", "a", "fresh", "pack", "packs", "bag", "bags", "kg", "g", "l", "ml", "litre", "litres", "liter", "liters", "piece", "pieces", "bunch", "cloves", "can", "cans", "bottle", "bottles", "tin", "tins", "crate", "crates", "medium", "large", "small", "big"]);
+
+/** Lower-case significant words, plurals folded ("tomatoes" → "tomato", "peppers" → "pepper"). */
+export function matchWords(name: string): string[] {
+  return name.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !NOISE_WORDS.has(w))
+    .map((w) => (w.endsWith("oes") ? w.slice(0, -2) : w.endsWith("ies") ? `${w.slice(0, -3)}y` : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
+}
+
+/**
+ * How well a product answers a need: 0 = not at all. The need's main word (its last word, "thigh" in "chicken thighs")
+ * should be in the product name; failing that the product's main word may be in the need, unless the need is a
+ * different form of it ("tomato paste" never matches "tomatoes").
+ */
+export function matchScore(needName: string, productName: string): number {
+  const need = matchWords(needName);
+  const product = matchWords(productName);
+  if (!need.length || !product.length) return 0;
+  if (need.join(" ") === product.join(" ")) return 100;
+  // A product in a form the need did not ask for is a different thing: "chicken" is not "chicken seasoning cubes".
+  if (product.some((w) => FORM_WORDS.has(w) && !need.includes(w))) return 0;
+  const shared = need.filter((w) => product.includes(w)).length;
+  const needHead = need[need.length - 1];
+  const productHead = product[product.length - 1];
+  if (product.includes(needHead)) return 10 + shared * 2 - Math.max(0, product.length - shared);
+  if (need.includes(productHead) && !FORM_WORDS.has(needHead) && !FORM_WORDS.has(productHead)) return 5 + shared - Math.max(0, product.length - shared);
+  return 0;
+}
+
+const MEASURE_UNITS: Record<string, [dim: "mass" | "volume", factor: number]> = {
+  g: ["mass", 1], gram: ["mass", 1], grams: ["mass", 1], kg: ["mass", 1000], kgs: ["mass", 1000], kilogram: ["mass", 1000], kilograms: ["mass", 1000],
+  ml: ["volume", 1], cl: ["volume", 10], l: ["volume", 1000], litre: ["volume", 1000], litres: ["volume", 1000], liter: ["volume", 1000], liters: ["volume", 1000],
+};
+// Recipe amounts that are a fraction of whatever pack the shop sells.
+const PINCH_UNITS = new Set(["clove", "cloves", "tsp", "teaspoon", "teaspoons", "tbsp", "tablespoon", "tablespoons", "pinch", "dash", "cup", "cups", "sprig", "sprigs"]);
+
+/**
+ * How many of a product to put in the basket for a need. "120 grams sugar" against "Sugar 1kg" is one bag, not 120;
+ * "5 litres water" against "Water 75cl" is 7 bottles. Counted units (pieces, tins, bottles, packs) are taken as they are.
+ */
+export function packsNeeded(need: Pick<NeedItem, "quantity" | "unit">, productName: string): number {
+  const qty = Number.isFinite(need.quantity) && need.quantity > 0 ? need.quantity : 1;
+  const unit = (need.unit ?? "").trim().toLowerCase();
+  const measure = MEASURE_UNITS[unit];
+  if (measure) {
+    const size = productName.toLowerCase().match(/(\d+(?:\.\d+)?)\s*(kg|g|ml|cl|l)\b/);
+    const pack = size ? MEASURE_UNITS[size[2]] : undefined;
+    if (size && pack && pack[0] === measure[0]) return Math.max(1, Math.ceil((qty * measure[1]) / (Number(size[1]) * pack[1]) - 1e-9));
+    return 1; // a weight or volume, but the pack size is unknown: one pack, the shopper adjusts
+  }
+  if (PINCH_UNITS.has(unit)) return 1;
+  return Math.min(Math.ceil(qty), 50);
+}
+
 export async function matchProducts(
   db: Db,
   tenantId: string,
@@ -246,49 +301,42 @@ export async function matchProducts(
 ): Promise<{ matched: MatchedItem[]; unmatched: string[] }> {
   const matched: MatchedItem[] = [];
   const unmatched: string[] = [];
+  // The shop's whole active catalogue once, then each need scored against it word by word. The old per-need
+  // LIKE '%need%' missed obvious matches ("Chicken thighs" vs a product called "Chicken").
+  const catalogue = await db
+    .select()
+    .from(products)
+    .where(and(eq(products.tenantId, tenantId), eq(products.status, "active")))
+    .limit(5000);
 
   for (const need of needs) {
-    // Try exact name match first, then ilike fallback
-    const rows = await db
-      .select()
-      .from(products)
-      .where(
-        and(
-          eq(products.tenantId, tenantId),
-          eq(products.status, "active"),
-          sql`LOWER(${products.name}) LIKE ${"%" + need.name.toLowerCase() + "%"}`,
-        ),
-      )
-      .orderBy(products.price)
-      .limit(10);
-
-    if (rows.length === 0) {
+    let best: (typeof catalogue)[number] | null = null;
+    let bestScore = 0;
+    for (const row of catalogue) {
+      const score = matchScore(need.name, row.name);
+      if (score > bestScore || (score === bestScore && score > 0 && best && Number(row.price) < Number(best.price))) {
+        best = row; bestScore = score;
+      }
+    }
+    if (!best) {
       unmatched.push(need.name);
       continue;
     }
-
-    // Fewest merchants then best price: group by merchant, pick cheapest per merchant
-    const byMerchant = new Map<string, typeof rows[0]>();
-    for (const r of rows) {
-      const mid = r.tenantId;
-      if (!byMerchant.has(mid) || Number(r.price) < Number(byMerchant.get(mid)!.price)) {
-        byMerchant.set(mid, r);
-      }
+    const quantity = packsNeeded(need, best.name);
+    // Two needs that land on the same product ("Onions" and "Green onions") become one line.
+    const same = matched.find((m) => m.productId === best!.id);
+    if (same) {
+      same.quantity = Math.max(same.quantity, quantity);
+      same.needName = `${same.needName}, ${need.name}`;
+      continue;
     }
-
-    // Pick the cheapest across merchants
-    let best = rows[0];
-    for (const [, r] of Array.from(byMerchant.entries())) {
-      if (Number(r.price) < Number(best.price)) best = r;
-    }
-
     matched.push({
       needName: need.name,
       productId: best.id,
       productName: best.name,
       unitPriceCents: Math.round(Number(best.price) * 100),
       currency: best.currency ?? "NGN",
-      quantity: need.quantity,
+      quantity,
       merchantId: best.tenantId,
       category: need.category,
     });
@@ -414,6 +462,8 @@ export async function startGoalBasket(
     locale?: string;
     imageBase64?: string;
     mimeType?: "image/jpeg" | "image/png" | "image/webp";
+    /** Photo path only: read the photo after returning (see startFridgeBasket). */
+    background?: boolean;
   },
 ): Promise<StartResult> {
   // Photo-of-fridge path: skip parse/decompose, use vision
@@ -425,7 +475,9 @@ export async function startGoalBasket(
       imageBase64: opts.imageBase64,
       mimeType: opts.mimeType,
       locale: opts.locale,
+      background: opts.background,
     });
+    if (opts.background) return { sessionId: result.sessionId, reply: result.reply, needsClarification: false };
     return {
       sessionId: result.sessionId,
       reply: `📸 Photo analyzed. Detected ${result.needs.length} items. Reply COMPOSE to build basket.`,

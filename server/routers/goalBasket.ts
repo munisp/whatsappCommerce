@@ -5,7 +5,7 @@
  */
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, internalProcedure, router, assertTenantAccess } from "../_core/trpc";
+import { protectedProcedure, internalProcedure, serviceOrUserProcedure, assertCallerTenant, router, assertTenantAccess } from "../_core/trpc";
 import { getDb } from "../db";
 import {
   startGoalBasket,
@@ -20,7 +20,7 @@ import {
 } from "../services/goalBasket";
 import { startRestockBasket, composeRestockBasket, confirmRestockBasket } from "../services/restockGoalBasket";
 import { findEventServices } from "../services/eventInABox";
-import { goalBasketSessions, eventServiceListings } from "../../drizzle/schema";
+import { goalBasketSessions, eventServiceListings, mealPlanSessions } from "../../drizzle/schema";
 import { eq, and, desc } from "drizzle-orm";
 
 async function assertGoalBasketAccess(
@@ -38,8 +38,19 @@ async function assertGoalBasketAccess(
   assertTenantAccess(user, row.tenantId);
 }
 
+async function assertMealPlanAccess(
+  user: { role: string; tenantId?: string | null; memberships?: readonly string[] | null },
+  planId: string,
+): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+  const [row] = await db.select({ tenantId: mealPlanSessions.tenantId }).from(mealPlanSessions).where(eq(mealPlanSessions.id, planId)).limit(1);
+  if (!row) throw new TRPCError({ code: "NOT_FOUND", message: "Meal plan not found" });
+  assertTenantAccess(user, row.tenantId);
+}
+
 export const goalBasketRouter = router({
-  start: internalProcedure
+  start: serviceOrUserProcedure
     .input(
       z.object({
         tenantId: z.string().min(1),
@@ -50,14 +61,16 @@ export const goalBasketRouter = router({
         mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]).optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      assertCallerTenant(ctx, input.tenantId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
-      const result = await startGoalBasket(db, input);
+      // A signed-in web user is not left waiting on a long photo read; WhatsApp (service) calls keep the old flow.
+      const result = await startGoalBasket(db, { ...input, background: !ctx.serviceCall && !!input.imageBase64 });
       return result;
     }),
 
-  answer: internalProcedure
+  answer: serviceOrUserProcedure
     .input(
       z.object({
         sessionId: z.string().uuid(),
@@ -65,7 +78,8 @@ export const goalBasketRouter = router({
         locale: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      if (!ctx.serviceCall) await assertGoalBasketAccess(ctx.user!, input.sessionId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       return answerClarification(db, input);
@@ -128,7 +142,7 @@ export const goalBasketRouter = router({
       return toggleService(db, input.sessionId, input.service, input.locale);
     }),
 
-  confirm: internalProcedure
+  confirm: serviceOrUserProcedure
     .input(
       z.object({
         sessionId: z.string().uuid(),
@@ -136,6 +150,7 @@ export const goalBasketRouter = router({
       }),
     )
     .mutation(async ({ input, ctx }): Promise<{ reply: string; orders: Array<{ orderId: string; orderNumber?: string; merchantId: string }>; alreadyConfirmed?: boolean; poIds?: string[] }> => {
+      if (!ctx.serviceCall) await assertGoalBasketAccess(ctx.user!, input.sessionId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       // Check if this is a restock session
@@ -153,14 +168,15 @@ export const goalBasketRouter = router({
       });
     }),
 
-  cancel: internalProcedure
+  cancel: serviceOrUserProcedure
     .input(
       z.object({
         sessionId: z.string().uuid(),
         locale: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      if (!ctx.serviceCall) await assertGoalBasketAccess(ctx.user!, input.sessionId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       const reply = await cancelBasket(db, input.sessionId, input.locale);
@@ -199,7 +215,7 @@ export const goalBasketRouter = router({
       });
     }),
 
-  startRestock: internalProcedure
+  startRestock: serviceOrUserProcedure
     .input(
       z.object({
         tenantId: z.string().min(1),
@@ -209,7 +225,8 @@ export const goalBasketRouter = router({
         locale: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      assertCallerTenant(ctx, input.tenantId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       const result = await startRestockBasket(db, input);
@@ -224,7 +241,7 @@ export const goalBasketRouter = router({
   // === END W69 event-restock-voice ===
 
   // === W70 gift-mealplan-group ===
-  startGift: internalProcedure
+  startGift: serviceOrUserProcedure
     .input(
       z.object({
         tenantId: z.string().min(1),
@@ -233,7 +250,8 @@ export const goalBasketRouter = router({
         locale: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      assertCallerTenant(ctx, input.tenantId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       const { composeGiftBasket } = await import("../services/giftBuilder");
@@ -246,18 +264,20 @@ export const goalBasketRouter = router({
       return { sessionId: startResult.sessionId, reply: startResult.reply, totalCents: 0, overBudget: false };
     }),
 
-  composeGift: internalProcedure
+  composeGift: serviceOrUserProcedure
     .input(z.object({ sessionId: z.string().uuid(), locale: z.string().optional() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      if (!ctx.serviceCall) await assertGoalBasketAccess(ctx.user!, input.sessionId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       const { composeGiftBasket } = await import("../services/giftBuilder");
       return composeGiftBasket(db, input.sessionId, input.locale);
     }),
 
-  setGiftCardMessage: internalProcedure
+  setGiftCardMessage: serviceOrUserProcedure
     .input(z.object({ sessionId: z.string().uuid(), messageText: z.string().min(1).max(1000) }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      if (!ctx.serviceCall) await assertGoalBasketAccess(ctx.user!, input.sessionId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       const { createGiftCard } = await import("../services/giftBuilder");
@@ -267,7 +287,7 @@ export const goalBasketRouter = router({
       return { cardId };
     }),
 
-  startMealPlan: internalProcedure
+  startMealPlan: serviceOrUserProcedure
     .input(
       z.object({
         tenantId: z.string().min(1),
@@ -279,16 +299,18 @@ export const goalBasketRouter = router({
         locale: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      assertCallerTenant(ctx, input.tenantId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       const { startMealPlan } = await import("../services/mealPlanSubscription");
       return startMealPlan(db, input);
     }),
 
-  cancelMealPlan: internalProcedure
+  cancelMealPlan: serviceOrUserProcedure
     .input(z.object({ planId: z.string().uuid(), locale: z.string().optional() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      if (!ctx.serviceCall) await assertMealPlanAccess(ctx.user!, input.planId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       const { cancelMealPlan } = await import("../services/mealPlanSubscription");

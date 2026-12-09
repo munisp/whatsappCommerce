@@ -1,6 +1,7 @@
 // === W70 gift-mealplan-group === Feature 4: Gift Builder
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+import { normalizeCustomerPhone, useShopId, validCustomerPhone } from "@/lib/useShopId";
 import DashboardLayout from "@/components/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,6 +15,8 @@ export default function GiftBuilder() {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [cardMessage, setCardMessage] = useState("");
   const [reply, setReply] = useState("");
+  const shopId = useShopId();
+  const [customerPhone, setCustomerPhone] = useState("");
 
   const startMutation = trpc.goalBasket.startGift.useMutation({
     onSuccess: (data) => {
@@ -29,10 +32,10 @@ export default function GiftBuilder() {
   const setCardMutation = trpc.goalBasket.setGiftCardMessage.useMutation();
 
   const handleStart = () => {
-    if (!goalText.trim()) return;
+    if (!goalText.trim() || !shopId || !validCustomerPhone(customerPhone)) return;
     startMutation.mutate({
-      tenantId: "demo-tenant",
-      waPhoneNumber: "web-user",
+      tenantId: shopId,
+      waPhoneNumber: normalizeCustomerPhone(customerPhone),
       goalText: goalText.trim(),
     });
   };
@@ -59,11 +62,19 @@ export default function GiftBuilder() {
           </CardHeader>
           <CardContent className="space-y-4">
             <Input
+              placeholder="Customer's WhatsApp number (e.g. 0803 123 4567)"
+              inputMode="tel"
+              value={customerPhone}
+              onChange={(e) => setCustomerPhone(e.target.value)}
+            />
+            {customerPhone && !validCustomerPhone(customerPhone) && <p className="text-xs text-destructive">Enter a Nigerian mobile number, e.g. 0803 123 4567.</p>}
+            <Input
               placeholder="Describe your gift (e.g., '5000 naira birthday gift for mum in Lagos')"
               value={goalText}
               onChange={(e) => setGoalText(e.target.value)}
             />
-            <Button onClick={handleStart} disabled={startMutation.isPending}>
+            {startMutation.error && <p className="text-sm text-destructive">{startMutation.error.message}</p>}
+            <Button onClick={handleStart} disabled={startMutation.isPending || !shopId || !goalText.trim() || !validCustomerPhone(customerPhone)}>
               {startMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : "Build Gift Basket"}
             </Button>
           </CardContent>

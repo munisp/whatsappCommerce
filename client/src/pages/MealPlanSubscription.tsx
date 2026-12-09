@@ -1,6 +1,7 @@
 // === W70 gift-mealplan-group === Feature 5: Meal-Plan Subscription
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+import { normalizeCustomerPhone, useShopId, validCustomerPhone } from "@/lib/useShopId";
 import DashboardLayout from "@/components/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +14,8 @@ export default function MealPlanSubscription() {
   const [budgetCents, setBudgetCents] = useState("");
   const [planId, setPlanId] = useState<string | null>(null);
   const [reply, setReply] = useState("");
+  const shopId = useShopId();
+  const [customerPhone, setCustomerPhone] = useState("");
 
   const startMutation = trpc.goalBasket.startMealPlan.useMutation({
     onSuccess: (data) => {
@@ -26,10 +29,10 @@ export default function MealPlanSubscription() {
   });
 
   const handleStart = () => {
-    if (!goalText.trim()) return;
+    if (!goalText.trim() || !shopId || !validCustomerPhone(customerPhone)) return;
     startMutation.mutate({
-      tenantId: "demo-tenant",
-      customerPhone: "web-user",
+      tenantId: shopId,
+      customerPhone: normalizeCustomerPhone(customerPhone),
       goalText: goalText.trim(),
       budgetCents: budgetCents ? parseInt(budgetCents) * 100 : undefined,
     });
@@ -52,6 +55,13 @@ export default function MealPlanSubscription() {
           </CardHeader>
           <CardContent className="space-y-4">
             <Input
+              placeholder="Customer's WhatsApp number (e.g. 0803 123 4567)"
+              inputMode="tel"
+              value={customerPhone}
+              onChange={(e) => setCustomerPhone(e.target.value)}
+            />
+            {customerPhone && !validCustomerPhone(customerPhone) && <p className="text-xs text-destructive">Enter a Nigerian mobile number, e.g. 0803 123 4567.</p>}
+            <Input
               placeholder="Describe your meal plan (e.g., 'weekly groceries for family of 4')"
               value={goalText}
               onChange={(e) => setGoalText(e.target.value)}
@@ -62,7 +72,8 @@ export default function MealPlanSubscription() {
               value={budgetCents}
               onChange={(e) => setBudgetCents(e.target.value)}
             />
-            <Button onClick={handleStart} disabled={startMutation.isPending}>
+            {startMutation.error && <p className="text-sm text-destructive">{startMutation.error.message}</p>}
+            <Button onClick={handleStart} disabled={startMutation.isPending || !shopId || !goalText.trim() || !validCustomerPhone(customerPhone)}>
               {startMutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : "Create Meal Plan"}
             </Button>
           </CardContent>

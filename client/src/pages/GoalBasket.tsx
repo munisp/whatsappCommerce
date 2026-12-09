@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import { normalizeCustomerPhone, useShopId, validCustomerPhone } from "@/lib/useShopId";
 import DashboardLayout from "@/components/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,27 +30,47 @@ interface AddonItem {
 export default function GoalBasket() {
   const [, setLocation] = useLocation();
   const [goalText, setGoalText] = useState("");
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  // ?session=<id> opens a basket made elsewhere (e.g. from a fridge photo).
+  const [sessionId, setSessionId] = useState<string | null>(() => new URLSearchParams(window.location.search).get("session"));
   const [state, setState] = useState<string | null>(null);
   const [matchedItems, setMatchedItems] = useState<BasketItem[]>([]);
   const [unmatchedItems, setUnmatchedItems] = useState<string[]>([]);
   const [addons, setAddons] = useState<AddonItem[]>([]);
   const [services, setServices] = useState({ chef: false, shopper: false, delivery: false });
   const [reply, setReply] = useState("");
+  const shopId = useShopId();
+  const [customerPhone, setCustomerPhone] = useState("");
+  const [needsAnswer, setNeedsAnswer] = useState(false);
+  const [answerText, setAnswerText] = useState("");
 
   const startMutation = trpc.goalBasket.start.useMutation({
     onSuccess: (data) => {
       setSessionId(data.sessionId);
       setReply(data.reply);
-      if (!data.needsClarification) {
-        refetchState();
-      }
+      setNeedsAnswer(data.needsClarification);
+      // The basket query starts by itself once sessionId is set; refetching here would still use the old, empty id.
+    },
+  });
+  // The assistant asked one question (e.g. how many people): the answer goes back to the same basket.
+  const answerMutation = trpc.goalBasket.answer.useMutation({
+    onSuccess: (data: { reply: string; needsClarification?: boolean }) => {
+      setReply(data.reply);
+      setAnswerText("");
+      setNeedsAnswer(Boolean(data.needsClarification));
+      if (!data.needsClarification) refetchState();
     },
   });
 
   const { data: sessionData, refetch: refetchState } = trpc.goalBasket.get.useQuery(
     { sessionId: sessionId ?? "" },
-    { enabled: !!sessionId },
+    {
+      enabled: !!sessionId,
+      // A fridge photo is read after the page opens: check again every few seconds until the list arrives.
+      refetchInterval: (q) => {
+        const d = q.state.data as { state?: string; needs?: unknown[] } | null | undefined;
+        return d && d.state === "draft" && (d.needs?.length ?? 0) === 0 ? 4000 : false;
+      },
+    },
   );
 
   const updateItemMutation = trpc.goalBasket.updateItem.useMutation({
@@ -90,10 +111,10 @@ export default function GoalBasket() {
   const merchantCount = new Set(displayItems.map((it) => it.merchantId)).size;
 
   const handleStart = () => {
-    if (!goalText.trim()) return;
+    if (!goalText.trim() || !shopId || !validCustomerPhone(customerPhone)) return;
     startMutation.mutate({
-      tenantId: "demo-tenant",
-      waPhoneNumber: "web-user",
+      tenantId: shopId,
+      waPhoneNumber: normalizeCustomerPhone(customerPhone),
       goalText: goalText.trim(),
     });
   };
@@ -136,13 +157,26 @@ export default function GoalBasket() {
               <CardTitle>What are you making or buying for?</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
+              <p className="text-sm text-muted-foreground">Build a basket from your products for a customer. They can pay for it on WhatsApp.</p>
+              <label className="block text-sm font-medium">
+                Customer's WhatsApp number
+                <input
+                  className="mt-1 w-full rounded-md border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary"
+                  placeholder="e.g. 0803 123 4567"
+                  inputMode="tel"
+                  value={customerPhone}
+                  onChange={(e) => setCustomerPhone(e.target.value)}
+                />
+              </label>
+              {customerPhone && !validCustomerPhone(customerPhone) && <p className="text-xs text-destructive">Enter a Nigerian mobile number, e.g. 0803 123 4567.</p>}
               <textarea
                 className="w-full h-24 rounded-md border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary resize-none"
                 placeholder="e.g. Jollof rice for 10 people tomorrow evening"
                 value={goalText}
                 onChange={(e) => setGoalText(e.target.value)}
               />
-              <Button onClick={handleStart} disabled={startMutation.isPending} className="w-full">
+              {startMutation.error && <p className="text-sm text-destructive">{startMutation.error.message}</p>}
+              <Button onClick={handleStart} disabled={startMutation.isPending || !shopId || !goalText.trim() || !validCustomerPhone(customerPhone)} className="w-full">
                 {startMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Build Basket"}
               </Button>
             </CardContent>
@@ -153,6 +187,29 @@ export default function GoalBasket() {
           <Card className="bg-muted">
             <CardContent className="pt-4 whitespace-pre-line text-sm">{reply}</CardContent>
           </Card>
+        )}
+
+        {sessionId && needsAnswer && (
+          <Card>
+            <CardContent className="pt-4 space-y-2">
+              <textarea
+                className="w-full h-16 rounded-md border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary resize-none"
+                placeholder="Your answer"
+                value={answerText}
+                onChange={(e) => setAnswerText(e.target.value)}
+              />
+              {answerMutation.error && <p className="text-sm text-destructive">{answerMutation.error.message}</p>}
+              <Button className="w-full" disabled={answerMutation.isPending || !answerText.trim()} onClick={() => answerMutation.mutate({ sessionId, answerText: answerText.trim() })}>
+                {answerMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send answer"}
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+        {s && s.state === "draft" && (s.needs?.length ?? 0) === 0 && (
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Loader2 className="h-4 w-4 animate-spin" /> Reading the photo and building the basket. This can take a few minutes.
+          </p>
         )}
 
         {displayItems.length > 0 && displayState !== "confirmed" && displayState !== "cancelled" && (
@@ -276,7 +333,9 @@ export default function GoalBasket() {
           <Badge className="text-base px-3 py-1">✅ Basket Confirmed & Orders Placed</Badge>
         )}
         {displayState === "cancelled" && (
-          <Badge variant="destructive" className="text-base px-3 py-1">❌ Basket Cancelled</Badge>
+          <Badge variant="destructive" className="text-base px-3 py-1">
+            ❌ {s?.goalText?.includes("could not be read") ? "We could not read that photo. Try a clearer one." : "Basket Cancelled"}
+          </Badge>
         )}
       </div>
     </DashboardLayout>

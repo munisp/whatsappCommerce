@@ -1,7 +1,7 @@
 // === W71 life-event-playbooks ===
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, internalProcedure, router, assertTenantAccess } from "../_core/trpc";
+import { protectedProcedure, internalProcedure, serviceOrUserProcedure, assertCallerTenant, router, assertTenantAccess } from "../_core/trpc";
 import { getDb } from "../db";
 import {
   seedPlatformPlaybooks,
@@ -14,7 +14,9 @@ import {
 import { EVENT_TYPES } from "../services/lifeEventPlaybooks";
 
 export const lifeEventPlaybookRouter = router({
-  seed: internalProcedure.mutation(async () => {
+  // Platform playbooks are shared by every shop, so only OAK itself or a platform admin seeds them.
+  seed: serviceOrUserProcedure.mutation(async ({ ctx }) => {
+    if (!ctx.serviceCall && ctx.user?.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Only a platform admin can add the starter playbooks." });
     const db = await getDb();
     if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
     return seedPlatformPlaybooks(db);
@@ -46,7 +48,7 @@ export const lifeEventPlaybookRouter = router({
       return playbook;
     }),
 
-  startFromPlaybook: internalProcedure
+  startFromPlaybook: serviceOrUserProcedure
     .input(
       z.object({
         tenantId: z.string().min(1),
@@ -57,7 +59,8 @@ export const lifeEventPlaybookRouter = router({
         timing: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      assertCallerTenant(ctx, input.tenantId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       return startFromPlaybook(db, input);

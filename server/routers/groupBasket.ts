@@ -4,7 +4,7 @@
  */
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, internalProcedure, router, assertTenantAccess } from "../_core/trpc";
+import { protectedProcedure, internalProcedure, serviceOrUserProcedure, assertCallerTenant, router, assertTenantAccess } from "../_core/trpc";
 import { getDb } from "../db";
 import {
   createGroupBasket,
@@ -36,7 +36,7 @@ async function assertGroupBasketAccess(
 }
 
 export const groupBasketRouter = router({
-  create: internalProcedure
+  create: serviceOrUserProcedure
     .input(
       z.object({
         tenantId: z.string().min(1),
@@ -49,7 +49,8 @@ export const groupBasketRouter = router({
         locale: z.string().optional(),
       }),
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
+      assertCallerTenant(ctx, input.tenantId);
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       return createGroupBasket(db, input);

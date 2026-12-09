@@ -43,12 +43,16 @@ export const journey: Journey = {
     });
 
     assert(!!start.sessionId, "J653-1: session created from photo");
-    assert(start.reply.includes("analyzed") || start.reply.includes("items"), "J653-2: vision analyzed reply");
+    // A signed-in web caller gets the session at once and the photo is read in the background.
+    assert(start.reply.includes("Reading") || start.reply.includes("analyzed"), `J653-2: photo accepted reply (got ${start.reply})`);
 
     const { goalBasketSessions } = await import("../../drizzle/schema");
-    const [sess] = await db.select().from(goalBasketSessions)
-      .where(eq(goalBasketSessions.id, start.sessionId))
-      .limit(1);
+    let sess: any;
+    for (let i = 0; i < 50; i++) {
+      [sess] = await db.select().from(goalBasketSessions).where(eq(goalBasketSessions.id, start.sessionId)).limit(1);
+      if (sess && ((sess.matchedItems ?? []) as any[]).length > 0) break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
     assert(!!sess, "J653-3: session persisted");
     const matched = (sess.matchedItems ?? []) as any[];
     assert(matched.length >= 2, `J653-3: at least 2 matched items (got ${matched.length})`);

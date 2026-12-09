@@ -1,26 +1,30 @@
 // === W71 budget-lock ===
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+import DashboardLayout from "@/components/DashboardLayout";
+import { normalizeCustomerPhone, useShopId, validCustomerPhone } from "@/lib/useShopId";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Target, Loader2 } from "lucide-react";
 
 export default function BudgetLock() {
-  const [phone, setPhone] = useState("2348000000000");
+  const shopId = useShopId();
+  const [phone, setPhone] = useState("");
   const [budget, setBudget] = useState("30000");
   const [period, setPeriod] = useState<"weekly" | "monthly">("monthly");
 
   const setMutation = trpc.budgetLock.set.useMutation();
   const getQuery = trpc.budgetLock.get.useQuery(
-    { tenantId: "demo", customerPhone: phone, period },
-    { enabled: false },
+    { tenantId: shopId, customerPhone: normalizeCustomerPhone(phone), period },
+    { enabled: !!shopId && validCustomerPhone(phone) },
   );
 
   const handleSet = () => {
+    if (!shopId || !validCustomerPhone(phone)) return;
     setMutation.mutate({
-      tenantId: "demo",
-      customerPhone: phone,
+      tenantId: shopId,
+      customerPhone: normalizeCustomerPhone(phone),
       budgetCents: Number(budget) * 100,
       period,
       warningThreshold: 80,
@@ -28,6 +32,7 @@ export default function BudgetLock() {
   };
 
   return (
+    <DashboardLayout>
     <div className="p-6 max-w-xl mx-auto">
       <h1 className="text-2xl font-bold mb-4 flex items-center gap-2">
         <Target className="w-6 h-6" />
@@ -64,5 +69,6 @@ export default function BudgetLock() {
         )}
       </div>
     </div>
+    </DashboardLayout>
   );
 }

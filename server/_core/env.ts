@@ -90,6 +90,8 @@ export const ENV = {
   llmBaseUrl: process.env.LLM_BASE_URL ?? "http://localhost:11434/v1",
   llmApiKey: process.env.LLM_API_KEY ?? "ollama",
   llmModel: process.env.LLM_MODEL ?? "llama3.2",
+  /** Model for calls that send a picture (fridge/shelf photos). Falls back to llmModel. */
+  llmVisionModel: process.env.LLM_VISION_MODEL ?? process.env.LLM_MODEL ?? "llama3.2",
   // App
   appUrl: process.env.APP_URL ?? "http://localhost:3000",
   // === W49 RICHMEDIA (RICH-3): public base for chat media links ===

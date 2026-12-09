@@ -39,7 +39,9 @@ export async function analyzeFridgePhoto(
   try {
     const { invokeLLM } = await import("../_core/llm");
     const dataUrl = `data:${mimeType};base64,${imageBase64}`;
+    const { ENV } = await import("../_core/env");
     const res = await invokeLLM({
+      model: ENV.llmVisionModel,
       messages: [
         { role: "system", content: FRIDGE_VISION_PROMPT },
         {
@@ -100,12 +102,53 @@ export async function startFridgeBasket(
     imageBase64: string;
     mimeType: "image/jpeg" | "image/png" | "image/webp";
     locale?: string;
+    /**
+     * Return as soon as the session exists and read the photo afterwards. The web page uses this: on a CPU-only
+     * model the photo takes longer than the proxy in front of the app waits (Cloudflare cuts at ~100 s), so the
+     * page opens the basket and watches it fill instead of waiting on one long request.
+     */
+    background?: boolean;
   },
 ) {
+  const { goalBasketSessions } = await import("../../drizzle/schema");
+  const { eq } = await import("drizzle-orm");
+  if (opts.background) {
+    const [row] = await db
+      .insert(goalBasketSessions)
+      .values({
+        tenantId: opts.tenantId,
+        waPhoneNumber: opts.waPhoneNumber,
+        state: "draft",
+        goalText: "Photo-of-fridge restock",
+        parsedGoal: { goal: "Photo-of-fridge restock", headcount: 4, missing: [] },
+        needs: [],
+        matchedItems: [],
+        unmatchedItems: [],
+        addons: [],
+        services: { chef: false, shopper: false, delivery: false, setup: false, cleanup: false },
+      })
+      .returning();
+    void (async () => {
+      try {
+        const needs = visionResultToNeeds(await analyzeFridgePhoto(opts.imageBase64, opts.mimeType));
+        await db.update(goalBasketSessions).set({ needs, updatedAt: new Date() }).where(eq(goalBasketSessions.id, row.id));
+        const { composeBasket } = await import("./goalBasket");
+        await composeBasket(db, row.id, opts.locale);
+      } catch (err) {
+        console.error("[fridgeVision] background photo read failed", { sessionId: row.id, err: String(err) });
+        await db
+          .update(goalBasketSessions)
+          .set({ state: "cancelled", goalText: "Photo-of-fridge restock (the photo could not be read)", updatedAt: new Date() })
+          .where(eq(goalBasketSessions.id, row.id))
+          .catch(() => undefined);
+      }
+    })();
+    return { sessionId: row.id, needs: [] as NeedItem[], visionResult: null, reply: "📸 Reading your photo…" };
+  }
+
   const visionResult = await analyzeFridgePhoto(opts.imageBase64, opts.mimeType);
   const needs = visionResultToNeeds(visionResult);
 
-  const { goalBasketSessions } = await import("../../drizzle/schema");
   const session = await db
     .insert(goalBasketSessions)
     .values({

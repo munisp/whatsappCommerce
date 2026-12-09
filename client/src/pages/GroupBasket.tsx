@@ -1,6 +1,7 @@
 // === W70 gift-mealplan-group === Feature 6: Group/Co-op Basket
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
+import { normalizeCustomerPhone, useShopId, validCustomerPhone } from "@/lib/useShopId";
 import DashboardLayout from "@/components/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,6 +15,7 @@ export default function GroupBasket() {
   const [memberPhones, setMemberPhones] = useState("");
   const [groupBasketId, setGroupBasketId] = useState<string | null>(null);
   const [reply, setReply] = useState("");
+  const shopId = useShopId();
 
   const createMutation = trpc.groupBasket.create.useMutation({
     onSuccess: (data) => {
@@ -36,11 +38,11 @@ export default function GroupBasket() {
   });
 
   const handleCreate = () => {
-    if (!groupName.trim() || !adminPhone.trim()) return;
-    const members = memberPhones.split(",").map((p) => p.trim()).filter(Boolean);
+    if (!groupName.trim() || !shopId || !validCustomerPhone(adminPhone)) return;
+    const members = memberPhones.split(",").map((p) => normalizeCustomerPhone(p)).filter(Boolean);
     createMutation.mutate({
-      tenantId: "demo-tenant",
-      adminPhone: adminPhone.trim(),
+      tenantId: shopId,
+      adminPhone: normalizeCustomerPhone(adminPhone),
       groupName: groupName.trim(),
       memberPhones: members.length > 0 ? members : undefined,
     });
