@@ -43,6 +43,11 @@ import { goalBasketRouter } from "./routers/goalBasket";
 // === W70 gift-mealplan-group ===
 import { groupBasketRouter } from "./routers/groupBasket";
 // === END W70 gift-mealplan-group ===
+// === W71 photo-budget-merchant-lifeevent ===
+import { budgetLockRouter } from "./routers/budgetLock";
+import { merchantGoalRouter } from "./routers/merchantGoal";
+import { lifeEventPlaybookRouter } from "./routers/lifeEventPlaybooks";
+// === END W71 photo-budget-merchant-lifeevent ===
 // === W46 uc-money (Coder C) ===
 import { ucMoneyRouter } from "./routers/ucMoney";
 // === END W46 uc-money ===
@@ -245,6 +250,11 @@ export const appRouter = router({
   // === W70 gift-mealplan-group ===
   groupBasket: groupBasketRouter,
   // === END W70 gift-mealplan-group ===
+  // === W71 photo-budget-merchant-lifeevent ===
+  budgetLock: budgetLockRouter,
+  merchantGoal: merchantGoalRouter,
+  lifeEventPlaybooks: lifeEventPlaybookRouter,
+  // === END W71 photo-budget-merchant-lifeevent ===
   // === END W68 goal-basket ===
   // === W46 uc-money (Coder C): auctions + tips + donations + amendments ===
   ucMoney: ucMoneyRouter,

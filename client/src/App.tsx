@@ -88,6 +88,12 @@ const GiftBuilder = lazy(() => import("./pages/GiftBuilder"));
 const MealPlanSubscription = lazy(() => import("./pages/MealPlanSubscription"));
 const GroupBasket = lazy(() => import("./pages/GroupBasket"));
 // === END W70 gift-mealplan-group ===
+// === W71 photo-budget-merchant-lifeevent ===
+const FridgeVision = lazy(() => import("./pages/FridgeVision"));
+const BudgetLock = lazy(() => import("./pages/BudgetLock"));
+const MerchantGoalMode = lazy(() => import("./pages/MerchantGoalMode"));
+const LifeEventPlaybooks = lazy(() => import("./pages/LifeEventPlaybooks"));
+// === END W71 photo-budget-merchant-lifeevent ===
 // === END W68 goal-basket ===
 const SsoCallback = lazy(() => import("./pages/portal/SsoCallback"));
 const CogsDisputes = lazy(() => import("./pages/CogsDisputes"));
@@ -363,6 +369,12 @@ function Router() {
           <Route path="/meal-plan" component={MealPlanSubscription} />
           <Route path="/group-basket" component={GroupBasket} />
           {/* === END W70 gift-mealplan-group === */}
+          {/* === W71 photo-budget-merchant-lifeevent === */}
+          <Route path="/fridge-vision" component={FridgeVision} />
+          <Route path="/budget-lock" component={BudgetLock} />
+          <Route path="/merchant-goal" component={MerchantGoalMode} />
+          <Route path="/life-events" component={LifeEventPlaybooks} />
+          {/* === END W71 photo-budget-merchant-lifeevent === */}
           {/* === END W68 goal-basket === */}
           {/* === END W27 Coder F === */}
           <Route path="/404" component={NotFound} />

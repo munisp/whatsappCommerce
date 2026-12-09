@@ -46,6 +46,8 @@ export const goalBasketRouter = router({
         waPhoneNumber: z.string().min(1),
         goalText: z.string().min(1),
         locale: z.string().optional(),
+        imageBase64: z.string().optional(),
+        mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]).optional(),
       }),
     )
     .mutation(async ({ input }) => {

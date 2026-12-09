@@ -136,6 +136,41 @@ export interface LocalePack {
   groupBasketRefunded: string;
   // === END W70 gift-mealplan-group ===
 
+  // === W71 photo-budget-merchant-lifeevent ===
+  // Fridge Vision (6)
+  fridgeVisionWelcome: string;
+  fridgeVisionAnalyzed: string;
+  fridgeVisionLowStock: string;
+  fridgeVisionEmptyStock: string;
+  fridgeVisionBuildBasket: string;
+  fridgeVisionNoItemsFound: string;
+  // Budget Lock (8)
+  budgetLockSet: string;
+  budgetLockWarning: string;
+  budgetLockBlocked: string;
+  budgetLockSubstitutions: string;
+  budgetLockCreditOffer: string;
+  budgetLockPaused: string;
+  budgetLockCancelled: string;
+  budgetLockStatus: string;
+  // Merchant Goal (7)
+  merchantGoalWelcome: string;
+  merchantGoalDraftReady: string;
+  merchantGoalConfirm: string;
+  merchantGoalNudgeSent: string;
+  merchantGoalProgress: string;
+  merchantGoalCompleted: string;
+  merchantGoalExpired: string;
+  // Life Event Playbooks (7)
+  playbookWelcome: string;
+  playbookList: string;
+  playbookSelected: string;
+  playbookCustomized: string;
+  playbookLearned: string;
+  playbookConfirm: string;
+  playbookConfirmed: string;
+  // === END W71 photo-budget-merchant-lifeevent ===
+
 }
 
 /**
@@ -292,6 +327,37 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     groupBasketExecuted: "✅ Group order executed!",
     groupBasketDeadlinePassed: "⏰ Deadline passed. Refunding paid members.",
     groupBasketRefunded: "💸 Refund processed: {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — snap a photo of your fridge or pantry and I'll build a restock basket.",
+    fridgeVisionAnalyzed: "🔍 Found {count} items in your photo.",
+    fridgeVisionLowStock: "⚠️ Low stock: {items}",
+    fridgeVisionEmptyStock: "🚫 Empty: {items}",
+    fridgeVisionBuildBasket: "🛒 Reply COMPOSE to build your basket from these items.",
+    fridgeVisionNoItemsFound: "😕 I couldn't identify any items in that photo. Try again with better lighting.",
+    budgetLockSet: "🔒 Budget lock set: NGN {budget} per {period}.",
+    budgetLockWarning: "⚠️ You're at {pct}% of your budget. Remaining: NGN {remaining}.",
+    budgetLockBlocked: "🚫 Over budget by NGN {overspend}. Consider substitutions or credit.",
+    budgetLockSubstitutions: "💡 Cheaper alternatives: {suggestions}",
+    budgetLockCreditOffer: "💳 Pay the difference via credit? Reply CREDIT to use your trade credit.",
+    budgetLockPaused: "⏸️ Budget lock paused.",
+    budgetLockCancelled: "❌ Budget lock cancelled.",
+    budgetLockStatus: "📊 Budget: NGN {budget} | Spent: NGN {spent} | Remaining: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Merchant Goal Mode — set a sales target and we'll run a promo campaign.",
+    merchantGoalDraftReady: "📋 Promo draft ready: {title} — target {units} units, {buyers} buyers identified.",
+    merchantGoalConfirm: "✅ Reply CONFIRM to activate the promo campaign.",
+    merchantGoalNudgeSent: "📩 Nudge sent to {count} buyers.",
+    merchantGoalProgress: "📈 Progress: {sold}/{target} units sold.",
+    merchantGoalCompleted: "🎉 Goal completed! All {target} units cleared.",
+    merchantGoalExpired: "⏰ Campaign expired.",
+    playbookWelcome: "📖 Life Event Playbooks — pick an event and we'll load a pre-built template.",
+    playbookList: "📋 Available playbooks: {list}",
+    playbookSelected: "✅ Selected: {title} — {itemCount} items loaded.",
+    playbookCustomized: "✏️ Playbook customized. Reply CONFIRM to proceed.",
+    playbookLearned: "🧠 New learned template available for {eventType} from community data.",
+    playbookConfirm: "🛒 Reply CONFIRM to place orders from this playbook.",
+    playbookConfirmed: "✅ Playbook orders placed!",
+    // === END W71 photo-budget-merchant-lifeevent ===
     // === END W70 gift-mealplan-group ===
   },
   fr: {
@@ -398,6 +464,37 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     groupBasketExecuted: "✅ Commande groupe exécutée !",
     groupBasketDeadlinePassed: "⏰ Délai dépassé. Remboursement en cours.",
     groupBasketRefunded: "💸 Remboursé : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — prenez une photo de votre frigo et je construirai un panier.",
+    fridgeVisionAnalyzed: "🔍 {count} articles trouvés.",
+    fridgeVisionLowStock: "⚠️ Stock faible : {items}",
+    fridgeVisionEmptyStock: "🚫 Vide : {items}",
+    fridgeVisionBuildBasket: "🛒 Répondez COMPOSE pour construire le panier.",
+    fridgeVisionNoItemsFound: "😕 Aucun article identifié. Réessayez avec plus de lumière.",
+    budgetLockSet: "🔒 Budget verrouillé : {budget} NGN par {period}.",
+    budgetLockWarning: "⚠️ {pct}% du budget utilisé. Reste : {remaining} NGN.",
+    budgetLockBlocked: "🚫 Dépassement de {overspend} NGN. Essayez des substitutions.",
+    budgetLockSubstitutions: "💡 Alternatives moins chères : {suggestions}",
+    budgetLockCreditOffer: "💳 Payer la différence par crédit ? Répondez CREDIT.",
+    budgetLockPaused: "⏸️ Budget suspendu.",
+    budgetLockCancelled: "❌ Budget annulé.",
+    budgetLockStatus: "📊 Budget : {budget} | Dépensé : {spent} | Reste : {remaining}.",
+    merchantGoalWelcome: "🎯 Mode Objectif Marchand — définissez une cible de vente.",
+    merchantGoalDraftReady: "📋 Brouillon promo prêt : {title} — cible {units} unités.",
+    merchantGoalConfirm: "✅ Répondez CONFIRM pour activer.",
+    merchantGoalNudgeSent: "📩 Nudge envoyé à {count} acheteurs.",
+    merchantGoalProgress: "📈 Progrès : {sold}/{target} unités vendues.",
+    merchantGoalCompleted: "🎉 Objectif atteint ! {target} unités vendues.",
+    merchantGoalExpired: "⏰ Campagne expirée.",
+    playbookWelcome: "📖 Playbooks Événements — choisissez un événement.",
+    playbookList: "📋 Playbooks disponibles : {list}",
+    playbookSelected: "✅ Sélectionné : {title} — {itemCount} articles.",
+    playbookCustomized: "✏️ Personnalisé. Répondez CONFIRM.",
+    playbookLearned: "🧠 Nouveau template appris pour {eventType}.",
+    playbookConfirm: "🛒 Répondez CONFIRM pour commander.",
+    playbookConfirmed: "✅ Commandes playbook passées !",
+    // === END W71 photo-budget-merchant-lifeevent ===
     // === END W70 gift-mealplan-group ===
   },
   ha: {
@@ -502,6 +599,37 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     groupBasketExecuted: "✅ An gudanar da odar rumbuna !",
     groupBasketDeadlinePassed: "⏰ Lokaci ya kure. Ana dawo da kuɗi.",
     groupBasketRefunded: "💸 An dawo da kuɗi : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — ɗauki hoton firji mu gina kaya.",
+    fridgeVisionAnalyzed: "🔍 Samu abubuwa {count} a cikin hoton.",
+    fridgeVisionLowStock: "⚠️ Kaya kaɗan: {items}",
+    fridgeVisionEmptyStock: "🚫 Koma baya: {items}",
+    fridgeVisionBuildBasket: "🛒 Amsa COMPOSE don gina kaya.",
+    fridgeVisionNoItemsFound: "😕 Ba mu gani abu ba. Sake gwadawa.",
+    budgetLockSet: "🔒 An saita budget: NGN {budget} kowane {period}.",
+    budgetLockWarning: "⚠️ Kai {pct}% na budget. Ragowa: NGN {remaining}.",
+    budgetLockBlocked: "🚫 Budget ya wuce da NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Mafi sauki: {suggestions}",
+    budgetLockCreditOffer: "💳 Biya baki ta hanyar kredi? Amsa CREDIT.",
+    budgetLockPaused: "⏸️ An tsayar da budget.",
+    budgetLockCancelled: "❌ An soke budget.",
+    budgetLockStatus: "📊 Budget: NGN {budget} | Kudin da aka yi: NGN {spent} | Ragowa: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Manufar Mai Sayarwa — saita burin sayarwa.",
+    merchantGoalDraftReady: "📋 An shirya promo: {title} — burin {units}.",
+    merchantGoalConfirm: "✅ Amsa CONFIRM don kunna.",
+    merchantGoalNudgeSent: "📩 An aika saƙo zuwa {count} masu saye.",
+    merchantGoalProgress: "📈 Ci gaba: {sold}/{target} an sayar.",
+    merchantGoalCompleted: "🎉 An cika burin! An sayar duka {target}.",
+    merchantGoalExpired: "⏰ Lokacin ya kure.",
+    playbookWelcome: "📖 Litattafan abubuwa — zaɓi lamari.",
+    playbookList: "📋 Litattafan da ke nan: {list}",
+    playbookSelected: "✅ An zaɓi: {title} — abubuwa {itemCount}.",
+    playbookCustomized: "✏️ An daidaita. Amsa CONFIRM.",
+    playbookLearned: "🧠 Sabuwar koyo don {eventType}.",
+    playbookConfirm: "🛒 Amsa CONFIRM don siya.",
+    playbookConfirmed: "✅ An gaya oda daga littafi!",
+    // === END W71 photo-budget-merchant-lifeevent ===
     // === END W70 gift-mealplan-group ===
   },
   yo: {
@@ -606,6 +734,37 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     groupBasketExecuted: "✅ A ṣe ibere ẹgbẹ !",
     groupBasketDeadlinePassed: "⏰ Aaja ti kọja. A n pada awọn owo.",
     groupBasketRefunded: "💸 A ti pada owo : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — fa aṣẹ àwòrán friji wa yóò kọ ẹ̀bùn.",
+    fridgeVisionAnalyzed: "🔍 Wá nǹkan {count} nínú àwòrán náà.",
+    fridgeVisionLowStock: "⚠️ Ònpò kéré: {items}",
+    fridgeVisionEmptyStock: "🚫 Ó parun: {items}",
+    fridgeVisionBuildBasket: "🛒 Fèsì COMPOSE láti kọ ẹ̀bùn.",
+    fridgeVisionNoItemsFound: "😕 N kò rí nǹkan kan nínú àwòrán náà. Tún gbìyànjú.",
+    budgetLockSet: "🔒 Aṣẹ bajúmọ̀: NGN {budget} fún {period}.",
+    budgetLockWarning: "⚠️ O wà ní {pct}% ti bajúmọ̀ rẹ. Ó kù: NGN {remaining}.",
+    budgetLockBlocked: "🚫 O ti kọja bajúmọ̀ ní NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Àwọn àyànfé tó dára: {suggestions}",
+    budgetLockCreditOffer: "💳 San ìyàtọ̀ pẹ̀lú kirediti? Fèsì CREDIT.",
+    budgetLockPaused: "⏸️ A dá àṣẹ bajúmọ̀ dúró.",
+    budgetLockCancelled: "❌ A fagilé àṣẹ bajúmọ̀.",
+    budgetLockStatus: "📊 Bajúmọ̀: NGN {budget} | Ti lo: NGN {spent} | Ó kù: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Ìpò Àfikún Oníṣòwò — ṣe àfikún àfojúsùn títà.",
+    merchantGoalDraftReady: "📋 Ìpilẹ̀ṣẹ̀ promo ti ṣetán: {title} — àfojúsùn {units}.",
+    merchantGoalConfirm: "✅ Fèsì CONFIRM láti ṣiṣẹ́.",
+    merchantGoalNudgeSent: "📩 A ti rán ìfiránsẹ́ sí àwọn oníbàárà {count}.",
+    merchantGoalProgress: "📈 Ìlọsíwájú: {sold}/{target} ti tà.",
+    merchantGoalCompleted: "🎉 A parí àfojúsùn! {target} ti tà tan.",
+    merchantGoalExpired: "⏰ Ìpolongo parí.",
+    playbookWelcome: "📖 Àwọn Ìwé Ìròyìn — yàn ìròyìn kan.",
+    playbookList: "📋 Àwọn ìwé tó wà: {list}",
+    playbookSelected: "✅ A yàn: {title} — {itemCount} nǹkan.",
+    playbookCustomized: "✏️ A ti ṣàtúnṣe. Fèsì CONFIRM.",
+    playbookLearned: "🧠 Ìmọ̀ tuntun fún {eventType}.",
+    playbookConfirm: "🛒 Fèsì CONFIRM láti ra.",
+    playbookConfirmed: "✅ A ti fi ìbẹ̀rẹ̀ ṣe!",
+    // === END W71 photo-budget-merchant-lifeevent ===
     // === END W70 gift-mealplan-group ===
   },
   ig: {
@@ -709,6 +868,37 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     groupBasketExecuted: "✅ E rụrụ ihe òtù !",
     groupBasketDeadlinePassed: "⏰ Oge gachara. Na-eweghachi ụgwọ.",
     groupBasketRefunded: "💸 E weghachila : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — se foto friji anyị ga-ewu ụbọ.",
+    fridgeVisionAnalyzed: "🔍 Hụrụ ihe {count} n'ime foto ahụ.",
+    fridgeVisionLowStock: "⚠️ Nke dị ntakịrị: {items}",
+    fridgeVisionEmptyStock: "🚫 Efuru: {items}",
+    fridgeVisionBuildBasket: "🛒 Zaghachi COMPOSE iji wu ụbọ.",
+    fridgeVisionNoItemsFound: "😕 Ahụghị ihe ọ bụla n'ime foto ahụ. Nwaa ọzọ.",
+    budgetLockSet: "🔒 E dere budjet: NGN {budget} kwa {period}.",
+    budgetLockWarning: "⚠️ Ị nọ na {pct}% nke budjet gị. Fọdụrụ: NGN {remaining}.",
+    budgetLockBlocked: "🚫 ị gafere budjet site na NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Nhọrọ dị ọnụ ala: {suggestions}",
+    budgetLockCreditOffer: "💳 Ịkwụ ụdị site na kredit? Zaghachi CREDIT.",
+    budgetLockPaused: "⏸️ E kwụsịtụrụ budjet.",
+    budgetLockCancelled: "❌ E kagburu budjet.",
+    budgetLockStatus: "📊 Budjet: NGN {budget} | E mefuru: NGN {spent} | Fọdụrụ: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Ọnọdụ Ọchịchị Onye Ahịa — dee ebumnuche ire ahịa.",
+    merchantGoalDraftReady: "📋 Draft promo ọma: {title} — ebumnuche {units}.",
+    merchantGoalConfirm: "✅ Zaghachi CONFIRM iji malite.",
+    merchantGoalNudgeSent: "📩 E zigara ozi {count} ndị ụlọ ahịa.",
+    merchantGoalProgress: "📍 Ọganihu: {sold}/{target} ereela.",
+    merchantGoalCompleted: "🎉 E mechaala ebumnuche! {target} ereela nile.",
+    merchantGoalExpired: "⏰ Promọchịn gwụchara.",
+    playbookWelcome: "📖 Akwụkwọ Mmemme — họrọ mmemme.",
+    playbookList: "📋 Akwụkwọ dị: {list}",
+    playbookSelected: "✅ Họrọ: {title} — ihe {itemCount}.",
+    playbookCustomized: "✏️ A rụzuru. Zaghachi CONFIRM.",
+    playbookLearned: "🧠 Ịmụtara ọhụrụ maka {eventType}.",
+    playbookConfirm: "🛒 Zaghachi CONFIRM iji zụta.",
+    playbookConfirmed: "✅ E kwụsịtụrụ akwụkwọ ozi!",
+    // === END W71 photo-budget-merchant-lifeevent ===
     // === END W70 gift-mealplan-group ===
   },
   // W27: Swahili + Amharic packs (locales extended from 5 → 7).
@@ -815,6 +1005,37 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     groupBasketExecuted: "✅ Oda ya kikundi imetekelezwa !",
     groupBasketDeadlinePassed: "⏰ Muda umepita. Kurudisha fedha.",
     groupBasketRefunded: "💸 Imerejeshwa : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — piga picha ya friji nami nita chakula.",
+    fridgeVisionAnalyzed: "🔍 Vipengele {count} vilivyoonekana.",
+    fridgeVisionLowStock: "⚠️ Stock kidogo: {items}",
+    fridgeVisionEmptyStock: "🚫 Hakuna: {items}",
+    fridgeVisionBuildBasket: "🛒 Jibu COMPOSE kuunda kikapu.",
+    fridgeVisionNoItemsFound: "😕 Sikuweza kutambua chochote. Jaribu tena.",
+    budgetLockSet: "🔒 Bajeti imewekwa: NGN {budget} kwa {period}.",
+    budgetLockWarning: "⚠️ Uko {pct}% ya bajeti yako. Iliyobaki: NGN {remaining}.",
+    budgetLockBlocked: "🚫 Umezidi bajeti kwa NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Mbadala rahisi: {suggestions}",
+    budgetLockCreditOffer: "💳 Lipa tofauti kwa mkopo? Jibu CREDIT.",
+    budgetLockPaused: "⏸️ Bajeti imesitishwa.",
+    budgetLockCancelled: "❌ Bajeti imeghairiwa.",
+    budgetLockStatus: "📊 Bajeti: NGN {budget} | Iliyotumika: NGN {spent} | Iliyobaki: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Lengo la Mwuzaji — weka lengo la mauzo.",
+    merchantGoalDraftReady: "📋 Rasimu ya promo tayari: {title} — lengo {units}.",
+    merchantGoalConfirm: "✅ Jibu CONFIRM kuwezesha.",
+    merchantGoalNudgeSent: "📩 Ujumbe umetumwa kwa wanunuzi {count}.",
+    merchantGoalProgress: "📈 Maendeleo: {sold}/{target} vimeuzwa.",
+    merchantGoalCompleted: "🎉 Lengo limekamilika! {target} vimeuzwa vyote.",
+    merchantGoalExpired: "⏰ Kampeni imekwisha.",
+    playbookWelcome: "📖 Vitabu vya Matukio — chagua tukio.",
+    playbookList: "📋 Vitabu vilivyopo: {list}",
+    playbookSelected: "✅ Umechagua: {title} — vipengele {itemCount}.",
+    playbookCustomized: "✏️ Umebadilisha. Jibu CONFIRM.",
+    playbookLearned: "🧠 Kiolezo kipya kimejifunza kwa {eventType}.",
+    playbookConfirm: "🛒 Jibu CONFIRM kuagiza.",
+    playbookConfirmed: "✅ Maagizo ya kitabu yamefanywa!",
+    // === END W71 photo-budget-merchant-lifeevent ===
     // === END W70 gift-mealplan-group ===
   },
   am: {
@@ -920,6 +1141,37 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     groupBasketExecuted: "✅ የቡድን ትዕዛዝ ተፈጽሟል !",
     groupBasketDeadlinePassed: "⏰ ጊዜው አልፏል። የከፈሉትን ገንዘብ በመመለስ ላይ።",
     groupBasketRefunded: "💸 ተመላሽ ተደርጓል : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — የፍሪጅዎን ፎቶ ይውሰዱ እና እኔ ቅሪተ ዕቃ እገነባለሁ.",
+    fridgeVisionAnalyzed: "🔍 በፎቶው ውስጥ {count} እቃዎች ተገኝተዋል.",
+    fridgeVisionLowStock: "⚠️ ዝቅተኛ ምርት: {items}",
+    fridgeVisionEmptyStock: "🚫 ባዶ: {items}",
+    fridgeVisionBuildBasket: "🛒 ቅሪተ ዕቃ ለመገንባት COMPOSE ይመልሱ.",
+    fridgeVisionNoItemsFound: "😕 በፎቶው ውስጥ ምንም አላገኘሁም. እንደገና ይሞክሩ.",
+    budgetLockSet: "🔒 በጀት ተቆልፏል: NGN {budget} በ{period}.",
+    budgetLockWarning: "⚠️ የእርስዎ በጀት {pct}% ጥቅም ላይ ውሏል. የቀረ: NGN {remaining}.",
+    budgetLockBlocked: "🚫 በ NGN {overspend} በጀቱን አልፈዋል.",
+    budgetLockSubstitutions: "💡 በቂ ዋጋ ያላቸው ምትክዎች: {suggestions}",
+    budgetLockCreditOffer: "💳 ልዩነቱን በብድር መክፈል ይፈልጋሉ? CREDIT ይመልሱ.",
+    budgetLockPaused: "⏸️ በጀቱ ተቆራርጧል.",
+    budgetLockCancelled: "❌ በጀቱ ተሰርዟል.",
+    budgetLockStatus: "📊 በጀት: NGN {budget} | የተጠቀሙት: NGN {spent} | የቀረ: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 የነጋዴ ግብ — የሽያጭ ግብ ያዘጋጁ.",
+    merchantGoalDraftReady: "📋 የማስተዋወቂያ ድርድር ተዘጋጅቷል: {title} — ግብ {units}.",
+    merchantGoalConfirm: "✅ ለማንቃት CONFIRM ይመልሱ.",
+    merchantGoalNudgeSent: "📩 ለ {count} ገበያተኞች መልእክት ተልኳል.",
+    merchantGoalProgress: "📈 እድገት: {sold}/{target} ተሸጧል.",
+    merchantGoalCompleted: "🎉 ግብ ተሳክቷል! {target} ሁሉ ተሸጧል.",
+    merchantGoalExpired: "⏰ ዘመቻው አልቋል.",
+    playbookWelcome: "📖 የኅልውና ዝርዝሮች — ክስተት ይምረጡ.",
+    playbookList: "📋 ያሉ ዝርዝሮች: {list}",
+    playbookSelected: "✅ ተመርጧል: {title} — {itemCount} እቃዎች.",
+    playbookCustomized: "✏️ ተስተካክሏል. CONFIRM ይመልሱ.",
+    playbookLearned: "🧠 ለ {eventType} አዲስ ካላቀረበ ትምህርት.",
+    playbookConfirm: "🛒 ለማዘዝ CONFIRM ይመልሱ.",
+    playbookConfirmed: "✅ የዝርዝር ትዕዛዞች ተሰርተዋል!",
+    // === END W71 photo-budget-merchant-lifeevent ===
     // === END W70 gift-mealplan-group ===
   },
   // === W49 I18N-PCM === Nigerian Pidgin pack. Tone follows the onboarding
@@ -1031,6 +1283,37 @@ export const LOCALE_PACKS: Record<Locale, LocalePack> = {
     groupBasketExecuted: "✅ Group order don execute !",
     groupBasketDeadlinePassed: "⏰ Time don pass. Dey refund people wey pay.",
     groupBasketRefunded: "💸 Refund don process : {amount}.",
+
+    // === W71 photo-budget-merchant-lifeevent ===
+    fridgeVisionWelcome: "📸 Fridge Vision — snap foto of your fridge make I build basket for you.",
+    fridgeVisionAnalyzed: "🔍 I see {count} items for the photo.",
+    fridgeVisionLowStock: "⚠️ Things don dey finish: {items}",
+    fridgeVisionEmptyStock: "🚫 Done finish: {items}",
+    fridgeVisionBuildBasket: "🛒 Reply COMPOSE make I build basket.",
+    fridgeVisionNoItemsFound: "😕 I no fit see anything for the photo. Try again with better light.",
+    budgetLockSet: "🔒 Budget don lock: NGN {budget} per {period}.",
+    budgetLockWarning: "⚠️ You don reach {pct}% of your budget. Remaining: NGN {remaining}.",
+    budgetLockBlocked: "🚫 You don pass budget by NGN {overspend}.",
+    budgetLockSubstitutions: "💡 Cheaper options: {suggestions}",
+    budgetLockCreditOffer: "💳 You wan pay the rest with credit? Reply CREDIT.",
+    budgetLockPaused: "⏸️ Budget don pause.",
+    budgetLockCancelled: "❌ Budget don cancel.",
+    budgetLockStatus: "📊 Budget: NGN {budget} | Spent: NGN {spent} | Remaining: NGN {remaining}.",
+    merchantGoalWelcome: "🎯 Merchant Goal Mode — set target make we run promo.",
+    merchantGoalDraftReady: "📋 Promo draft ready: {title} — target {units} units.",
+    merchantGoalConfirm: "✅ Reply CONFIRM to start the promo.",
+    merchantGoalNudgeSent: "📩 We don send message to {count} buyers.",
+    merchantGoalProgress: "📈 Progress: {sold}/{target} units sold.",
+    merchantGoalCompleted: "🎉 Goal don complete! All {target} units don sell.",
+    merchantGoalExpired: "⏰ Campaign don expire.",
+    playbookWelcome: "📖 Life Event Playbooks — pick event wey you dey plan.",
+    playbookList: "📋 Playbooks wey dey: {list}",
+    playbookSelected: "✅ You pick: {title} — {itemCount} items loaded.",
+    playbookCustomized: "✏️ You don customize am. Reply CONFIRM.",
+    playbookLearned: "🧠 New template don learn for {eventType}.",
+    playbookConfirm: "🛒 Reply CONFIRM to place order.",
+    playbookConfirmed: "✅ Playbook orders don place!",
+    // === END W71 photo-budget-merchant-lifeevent ===
     // === END W70 gift-mealplan-group ===
   },
 };

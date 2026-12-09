@@ -8002,3 +8002,118 @@ export type GroupBasketEscrow = typeof groupBasketEscrow.$inferSelect;
 export type NewGroupBasketEscrow = typeof groupBasketEscrow.$inferInsert;
 
 // === END W70 gift-mealplan-group ===
+
+// === W71 budget-lock ===
+export const buyerBudgetLocks = pgTable("buyer_budget_locks", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  customerPhone: varchar("customer_phone", { length: 64 }).notNull(),
+  budgetCents: bigint("budget_cents", { mode: "number" }).notNull(),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  categoryScope: jsonb("category_scope").default(["groceries","beverages","household"]).notNull(),
+  period: varchar("period", { length: 20 }).notNull().default("monthly"),
+  warningThreshold: integer("warning_threshold").notNull().default(80),
+  status: varchar("status", { length: 20 }).notNull().default("active"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("buyer_budget_locks_tenant_phone_period_idx").on(t.tenantId, t.customerPhone, t.period),
+  index("buyer_budget_locks_tenant_phone_idx").on(t.tenantId, t.customerPhone),
+]);
+export type BuyerBudgetLock = typeof buyerBudgetLocks.$inferSelect;
+export type NewBuyerBudgetLock = typeof buyerBudgetLocks.$inferInsert;
+
+export const buyerBudgetSpend = pgTable("buyer_budget_spend", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  customerPhone: varchar("customer_phone", { length: 64 }).notNull(),
+  periodStart: date("period_start").notNull(),
+  periodEnd: date("period_end").notNull(),
+  spentCents: bigint("spent_cents", { mode: "number" }).notNull().default(0),
+  currency: varchar("currency", { length: 3 }).notNull().default("NGN"),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("buyer_budget_spend_tenant_phone_period_idx").on(t.tenantId, t.customerPhone, t.periodStart),
+  index("buyer_budget_spend_tenant_phone_period_idx2").on(t.tenantId, t.customerPhone, t.periodStart),
+]);
+export type BuyerBudgetSpend = typeof buyerBudgetSpend.$inferSelect;
+export type NewBuyerBudgetSpend = typeof buyerBudgetSpend.$inferInsert;
+// === END W71 budget-lock ===
+
+// === W71 merchant-goal-mode ===
+export const promoCampaigns = pgTable("promo_campaigns", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  merchantId: varchar("merchant_id", { length: 36 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  productId: varchar("product_id", { length: 36 }).notNull(),
+  targetUnits: integer("target_units").notNull(),
+  remainingUnits: integer("remaining_units").notNull(),
+  discountBps: integer("discount_bps").notNull().default(0),
+  bundleProductId: varchar("bundle_product_id", { length: 36 }),
+  bundleDiscountBps: integer("bundle_discount_bps").default(0),
+  deadlineAt: timestamp("deadline_at"),
+  status: varchar("status", { length: 20 }).notNull().default("draft"),
+  nudgeMessageTemplate: text("nudge_message_template"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  index("promo_campaigns_merchant_idx").on(t.merchantId, t.status),
+  index("promo_campaigns_product_idx").on(t.productId, t.status),
+]);
+export type PromoCampaign = typeof promoCampaigns.$inferSelect;
+export type NewPromoCampaign = typeof promoCampaigns.$inferInsert;
+
+export const promoCampaignTargets = pgTable("promo_campaign_targets", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  campaignId: uuid("campaign_id").notNull().references(() => promoCampaigns.id),
+  customerPhone: varchar("customer_phone", { length: 64 }).notNull(),
+  nudgeSentAt: timestamp("nudge_sent_at"),
+  orderPlacedAt: timestamp("order_placed_at"),
+  unitsBought: integer("units_bought").default(0),
+}, (t) => [
+  uniqueIndex("promo_targets_campaign_phone_idx").on(t.campaignId, t.customerPhone),
+  index("promo_targets_campaign_idx").on(t.campaignId),
+]);
+export type PromoCampaignTarget = typeof promoCampaignTargets.$inferSelect;
+export type NewPromoCampaignTarget = typeof promoCampaignTargets.$inferInsert;
+// === END W71 merchant-goal-mode ===
+
+// === W71 life-event-playbooks ===
+export const lifeEventPlaybooks = pgTable("life_event_playbooks", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }),
+  eventType: varchar("event_type", { length: 32 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  templateNeeds: jsonb("template_needs").default([]).notNull(),
+  serviceTypes: jsonb("service_types").default([]),
+  source: varchar("source", { length: 20 }).notNull().default("platform"),
+  confidenceScore: real("confidence_score").default(0),
+  usageCount: integer("usage_count").notNull().default(0),
+  status: varchar("status", { length: 20 }).notNull().default("active"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+}, (t) => [
+  uniqueIndex("life_event_playbooks_tenant_type_source_idx").on(t.tenantId, t.eventType, t.source),
+  index("life_event_playbooks_tenant_type_idx").on(t.tenantId, t.eventType, t.status),
+]);
+export type LifeEventPlaybook = typeof lifeEventPlaybooks.$inferSelect;
+export type NewLifeEventPlaybook = typeof lifeEventPlaybooks.$inferInsert;
+
+export const confirmedPlaybookLearnings = pgTable("confirmed_playbook_learnings", {
+  id: uuid("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  tenantId: varchar("tenant_id", { length: 36 }).notNull(),
+  eventType: varchar("event_type", { length: 32 }).notNull(),
+  goalBasketSessionId: uuid("goal_basket_session_id").references(() => goalBasketSessions.id),
+  basketSnapshot: jsonb("basket_snapshot").notNull(),
+  totalCents: bigint("total_cents", { mode: "number" }).notNull(),
+  headcount: integer("headcount"),
+  location: varchar("location", { length: 255 }),
+  timing: varchar("timing", { length: 255 }),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+}, (t) => [
+  index("confirmed_playbook_learnings_event_idx").on(t.eventType, t.tenantId),
+]);
+export type ConfirmedPlaybookLearning = typeof confirmedPlaybookLearnings.$inferSelect;
+export type NewConfirmedPlaybookLearning = typeof confirmedPlaybookLearnings.$inferInsert;
+// === END W71 life-event-playbooks ===
