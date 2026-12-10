@@ -24,7 +24,11 @@ export interface FridgeVisionResult {
 }
 
 const FRIDGE_VISION_PROMPT = `You are a home-inventory assistant for West African households.
-Identify household staples in this fridge/pantry photo.
+Look at this fridge/pantry photo and work out what the household needs to buy.
+1. For each food staple you can see, give its stock level: "empty", "low" or "plenty".
+2. Also list everyday staples that are NOT in the photo at all, with stock_level "empty" — for example eggs, milk,
+   tomatoes, onions, pepper, chicken, bread, rice, vegetable oil, tomato paste. Only list what a typical home would restock.
+Use short, generic product names ("Eggs", "Tomatoes", "Orange juice"), not brand names.
 Return JSON only:
 {
   "items": [

@@ -26,7 +26,7 @@ Categories: food_hamper, personal_care, fashion_accessory, electronics, flowers.
 Each item: {name, quantity, unit, category}
 Stay within the budget. Respond ONLY as valid JSON array.`;
 
-export async function decomposeGiftNeeds(parsed: GiftParsedGoal): Promise<NeedItem[]> {
+export async function decomposeGiftNeeds(parsed: GiftParsedGoal, shopProducts: string[] = [], goalText = ""): Promise<NeedItem[]> {
   const fallback: NeedItem[] = [
     { name: "Fruit basket", quantity: 1, unit: "set", category: "food_hamper" },
     { name: "Wine", quantity: 1, unit: "bottle", category: "beverage" },
@@ -38,7 +38,8 @@ export async function decomposeGiftNeeds(parsed: GiftParsedGoal): Promise<NeedIt
     const res = await invokeLLM({
       messages: [
         { role: "system", content: GIFT_DECOMPOSE_PROMPT },
-        { role: "user", content: `Occasion: ${parsed.occasion ?? "gift"}\nBudget: ₦${(parsed.budgetCap ?? 0) / 100}\nRecipient: ${parsed.recipient ?? "unknown"}\nLocation: ${parsed.location ?? "unknown"}` },
+        { role: "user", content: `Request: ${goalText || parsed.goal || "a gift"}\nOccasion: ${parsed.occasion ?? parsed.eventType ?? "gift"}\nBudget: ${parsed.budgetCap ? `₦${parsed.budgetCap}` : "not given"}\nRecipient: ${parsed.recipient ?? "unknown"}\nLocation: ${parsed.location ?? "unknown"}` +
+          (shopProducts.length ? `\n\nChoose ONLY from this shop's products (use their exact names), each within the budget:\n${shopProducts.slice(0, 150).map((n) => `- ${n}`).join("\n")}` : "") },
       ],
     });
     const raw = typeof res.choices[0].message.content === "string"
@@ -147,6 +148,36 @@ export async function recommendGiftAddons(
   return addons;
 }
 
+const GIFT_WORDS = /\b(gift|perfume|fragrance|chocolate|wine|hamper|flower|card|watch|bag|scarf|candle|cake|biscuit|cookie|tea|mug|jewel|bracelet|necklace|lotion|cream|soap|set)\b/i;
+
+/** When the model gives nothing usable: up to three gift-like products that fit the budget together. */
+function fallbackGiftPicks(
+  affordable: { id: string; name: string; price: unknown; currency: string | null; tenantId: string }[],
+  budgetCents: number | null,
+): MatchedItem[] {
+  const pool = affordable.filter((p) => GIFT_WORDS.test(p.name));
+  const sorted = (pool.length ? pool : affordable).slice().sort((a, b) => Number(b.price) - Number(a.price));
+  const picks: MatchedItem[] = [];
+  let left = budgetCents ?? Number.POSITIVE_INFINITY;
+  for (const p of sorted) {
+    const cents = Math.round(Number(p.price) * 100);
+    if (cents > left || picks.length >= 3) continue;
+    picks.push({ needName: p.name, productId: p.id, productName: p.name, unitPriceCents: cents, currency: p.currency ?? "NGN", quantity: 1, merchantId: p.tenantId });
+    left -= cents;
+  }
+  return picks;
+}
+
+function giftRecipient(text: string): string | undefined {
+  const m = text.match(/\bfor (?:my |our |a |the )?(mum|mom|mother|mama|dad|father|papa|wife|husband|sister|brother|friend|boss|girlfriend|boyfriend|son|daughter|aunty|auntie|uncle|grandma|grandmother|grandpa|grandfather|teacher|colleague)\b/i);
+  return m ? `your ${m[1].toLowerCase()}` : undefined;
+}
+
+function giftOccasion(text: string): string | undefined {
+  const m = text.match(/\b(birthday|anniversary|wedding|graduation|christmas|valentine|mother'?s day|father'?s day|thank you|get well)\b/i);
+  return m ? m[1].toLowerCase() : undefined;
+}
+
 export interface ComposeGiftResult {
   reply: string;
   matched: MatchedItem[];
@@ -168,15 +199,35 @@ export async function composeGiftBasket(
     .limit(1);
   if (!row) return { reply: "Session not found.", matched: [], unmatched: [], addons: [], totalCents: 0, overBudget: false };
 
-  const parsed = row.parsedGoal as GiftParsedGoal;
-  const needs = await decomposeGiftNeeds(parsed);
-  const { matched, unmatched } = await matchGiftProducts(db, row.tenantId, needs);
+  const parsed = { ...(row.parsedGoal as GiftParsedGoal) };
+  parsed.recipient ??= giftRecipient(row.goalText ?? "");
+  parsed.occasion ??= parsed.eventType ?? giftOccasion(row.goalText ?? "");
+  // parseGoal reads the budget in naira ("5000 naira" -> 5000); everything below works in kobo.
+  const budgetCents = typeof parsed.budgetCap === "number" && parsed.budgetCap > 0 ? Math.round(parsed.budgetCap * 100) : null;
+  const catalogue = await db
+    .select({ id: products.id, name: products.name, price: products.price, currency: products.currency, tenantId: products.tenantId })
+    .from(products)
+    .where(and(eq(products.tenantId, row.tenantId), eq(products.status, "active")))
+    .limit(2000);
+  const affordable = catalogue.filter((p) => budgetCents == null || Math.round(Number(p.price) * 100) <= budgetCents);
+  // The model picks from this shop's own products; matching is the goal basket's word-scored matcher.
+  const needs = await decomposeGiftNeeds(parsed, affordable.map((p) => p.name), row.goalText ?? "");
+  const { matchProducts } = await import("./goalBasket");
+  const found = await matchProducts(db, row.tenantId, needs);
+  let matched: MatchedItem[] = found.matched.map((m) => ({ ...m, quantity: 1 }));
+  const unmatched = found.unmatched;
+  if (!matched.length) matched = fallbackGiftPicks(affordable, budgetCents);
+  if (budgetCents != null) {
+    // A gift must fit the budget: keep the cheaper items and drop the dearest until it does.
+    matched.sort((a, b) => a.unitPriceCents - b.unitPriceCents);
+    while (matched.length > 1 && matched.reduce((t, m) => t + m.unitPriceCents * m.quantity, 0) > budgetCents) matched.pop();
+  }
   const spentCents = matched.reduce((s, m) => s + m.unitPriceCents * m.quantity, 0);
-  const addons = await recommendGiftAddons(db, row.tenantId, matched, parsed.budgetCap ?? 0, spentCents);
+  const addons = budgetCents != null ? await recommendGiftAddons(db, row.tenantId, matched, budgetCents, spentCents) : [];
 
   const addonCents = addons.reduce((s, a) => s + a.unitPriceCents, 0);
   const totalCents = spentCents + addonCents;
-  const overBudget = parsed.budgetCap != null && totalCents > parsed.budgetCap;
+  const overBudget = budgetCents != null && totalCents > budgetCents;
 
   await db
     .update(goalBasketSessions)
@@ -206,9 +257,9 @@ export async function composeGiftBasket(
     lines.push("", tr(locale, "giftBasketUnmatched").replace("{items}", unmatched.join(", ")));
   }
   if (overBudget) {
-    lines.push("", tr(locale, "giftBasketOverBudget").replace("{budget}", fmtMoney(parsed.budgetCap ?? 0)).replace("{total}", fmtMoney(totalCents)));
-  } else if (parsed.budgetCap != null) {
-    lines.push("", tr(locale, "giftBasketUnderBudget").replace("{remaining}", fmtMoney(parsed.budgetCap - totalCents)));
+    lines.push("", tr(locale, "giftBasketOverBudget").replace("{budget}", fmtMoney(budgetCents ?? 0)).replace("{total}", fmtMoney(totalCents - (budgetCents ?? 0))));
+  } else if (budgetCents != null) {
+    lines.push("", tr(locale, "giftBasketUnderBudget").replace("{remaining}", fmtMoney(budgetCents - totalCents)));
   }
   if (parsed.includeCard) {
     lines.push("", tr(locale, "giftBasketCardPrompt"));

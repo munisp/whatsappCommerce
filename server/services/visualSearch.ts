@@ -50,7 +50,19 @@ export async function isVisualSearchEnabled(db: Db, tenantId: string): Promise<b
 }
 
 /** Download a WhatsApp media object base64 (same Graph pattern as receipts). */
-async function downloadWaMedia(tenantId: string, mediaId: string): Promise<{ base64: string; mimeType: string } | null> {
+export async function downloadWaMedia(tenantId: string, mediaId: string): Promise<{ base64: string; mimeType: string } | null> {
+  // Dev/test only: WA_TEST_MEDIA_DIR serves "test-media-<file>" ids from a local folder, so replayed buyer webhooks
+  // (demo films, QA) can carry a photo without Meta. Unset in production, where every id goes to Meta as before.
+  const testDir = process.env.WA_TEST_MEDIA_DIR;
+  if (testDir && mediaId.startsWith("test-media-")) {
+    const { readFile } = await import("node:fs/promises");
+    const { basename, join } = await import("node:path");
+    const file = basename(mediaId.slice("test-media-".length));
+    const bytes = await readFile(join(testDir, file)).catch(() => null);
+    if (!bytes) return null;
+    const mimeType = /\.png$/i.test(file) ? "image/png" : /\.webp$/i.test(file) ? "image/webp" : "image/jpeg";
+    return { base64: bytes.toString("base64"), mimeType };
+  }
   const creds = await resolveTenantWaCredentials(tenantId);
   if (!creds) return null;
   const meta = await fetch(`https://graph.facebook.com/v21.0/${mediaId}`, {

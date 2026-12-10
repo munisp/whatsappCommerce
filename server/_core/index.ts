@@ -1132,6 +1132,20 @@ async function processWaWebhookValue(
           } catch (e: any) {
             console.error("[whatsapp-webhook] menu engine error — falling back to NLP:", e?.message);
           }
+          // Group baskets in the chat: JOIN <code>, "add 2 rice", "group basket" (only for members of a collecting group).
+          if (!handledByMenu) {
+            try {
+              const { handleGroupChat } = await import("../services/groupBasketChat");
+              const groupReply = await handleGroupChat(db, { tenantId, phone: waPhoneNumber, text: textBody });
+              if (groupReply) {
+                await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, groupReply)
+                  .catch((e: any) => console.error("[whatsapp-webhook] group basket reply send error:", e?.message));
+                handledByMenu = true;
+              }
+            } catch (e: any) {
+              console.error("[whatsapp-webhook] group basket chat error:", e?.message);
+            }
+          }
           // === W68/W69 goal-basket ===
           // Free-text goal intent: "I want to make/cook/buy for…" → goalBasket.start
           // Exclude dispute/support/cart language to avoid intercepting other flows.
@@ -1163,10 +1177,12 @@ async function processWaWebhookValue(
                   goalText: textBody,
                 });
               } else if (isMealPlan) {
+                const { parseNairaBudgetCents } = await import("../services/budgetText");
                 gbResult = await caller.goalBasket.startMealPlan({
                   tenantId,
                   customerPhone: waPhoneNumber,
                   goalText: textBody,
+                  budgetCents: parseNairaBudgetCents(textBody),
                 });
               } else if (isGroup) {
                 const groupResult = await caller.groupBasket.create({
@@ -1363,7 +1379,32 @@ async function processWaWebhookValue(
           // If this sender has a recent order awaiting payment, scan the
           // image, match the amount, and confirm via the shared payment path.
           // Fully async — must NEVER delay the webhook 200 ack.
-          if (msg.type === "image" && mediaId) {
+          // A photo of the fridge or pantry with a caption like "what do I need to restock?" -> a restock basket
+          // (Fridge Vision), answered in the chat. Other photos take the receipt / product chain below unchanged.
+          const isFridgePhoto = msg.type === "image" && !!mediaId &&
+            /\b(fridge|freezer|pantry|kitchen|restock|re-stock|running low|what do i need|refill|top up)\b/i.test(caption);
+          if (isFridgePhoto) {
+            void (async () => {
+              try {
+                const { downloadWaMedia } = await import("../services/visualSearch");
+                const media = await downloadWaMedia(tenantId, mediaId);
+                if (!media) {
+                  await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, "Sorry, I couldn't open that photo. Please send it again.");
+                  return;
+                }
+                await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, "📸 Got your photo! Checking what's running low…");
+                const { startFridgeBasket } = await import("../services/fridgeVision");
+                const mime = (["image/jpeg", "image/png", "image/webp"].includes(media.mimeType) ? media.mimeType : "image/jpeg") as "image/jpeg" | "image/png" | "image/webp";
+                const result = await startFridgeBasket(db, { tenantId, waPhoneNumber, imageBase64: media.base64, mimeType: mime });
+                await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, result.reply);
+              } catch (e: any) {
+                console.error("[whatsapp-webhook] fridge photo error:", e?.message);
+                await sendWhatsAppTextMetered(db, tenantId, waPhoneNumber, "Sorry, I couldn't read that photo. Please try again, or tell me what you need.")
+                  .catch(() => undefined);
+              }
+            })();
+          }
+          if (msg.type === "image" && mediaId && !isFridgePhoto) {
             handleInboundReceiptImage({ tenantId, waPhoneNumber, mediaId })
               .then(async (outcome) => {
                 // ── Visual product search ────────────────────────────────

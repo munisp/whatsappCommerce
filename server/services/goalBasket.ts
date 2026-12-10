@@ -464,6 +464,8 @@ export async function startGoalBasket(
     mimeType?: "image/jpeg" | "image/png" | "image/webp";
     /** Photo path only: read the photo after returning (see startFridgeBasket). */
     background?: boolean;
+    /** Only parse and save the session; the caller composes it its own way (gift builder). */
+    parseOnly?: boolean;
   },
 ): Promise<StartResult> {
   // Photo-of-fridge path: skip parse/decompose, use vision
@@ -488,7 +490,7 @@ export async function startGoalBasket(
   const parsed = await parseGoal(opts.goalText);
 
   // Event-in-a-Box: infer missing fields for events
-  if (parsed.eventType) {
+  if (parsed.eventType && !opts.parseOnly) {
     const missing: string[] = [];
     if (!parsed.headcount) missing.push("guestCount");
     if (!parsed.location) missing.push("location");
@@ -501,7 +503,7 @@ export async function startGoalBasket(
     .values({
       tenantId: opts.tenantId,
       waPhoneNumber: opts.waPhoneNumber,
-      state: (parsed.missing?.length ?? 0) > 0 ? "clarifying" : "draft",
+      state: !opts.parseOnly && (parsed.missing?.length ?? 0) > 0 ? "clarifying" : "draft",
       goalText: opts.goalText,
       parsedGoal: parsed,
       needs: [],
@@ -512,6 +514,8 @@ export async function startGoalBasket(
     })
     .returning();
   const row = session[0];
+
+  if (opts.parseOnly) return { sessionId: row.id, reply: "", needsClarification: false };
 
   if ((parsed.missing?.length ?? 0) > 0) {
     return {

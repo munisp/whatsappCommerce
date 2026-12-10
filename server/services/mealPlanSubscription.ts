@@ -71,33 +71,26 @@ export async function matchMealProducts(
   tenantId: string,
   needs: { name: string; quantity: number; unit: string; category: string }[],
 ): Promise<MatchedItem[]> {
-  const matched: MatchedItem[] = [];
-  for (const need of needs) {
-    const rows = await db
-      .select()
-      .from(products)
-      .where(
-        and(
-          eq(products.tenantId, tenantId),
-          eq(products.status, "active"),
-          sql`LOWER(${products.name}) LIKE ${"%" + need.name.toLowerCase() + "%"}`,
-        ),
-      )
-      .orderBy(products.price)
-      .limit(1);
-    if (rows[0]) {
-      matched.push({
-        needName: need.name,
-        productId: rows[0].id,
-        productName: rows[0].name,
-        unitPriceCents: Math.round(Number(rows[0].price) * 100),
-        currency: rows[0].currency ?? "NGN",
-        quantity: need.quantity,
-        merchantId: rows[0].tenantId,
-      });
-    }
+  // The goal basket's matcher: word-scored against the whole catalogue, with pack sizes ("2 kg rice" vs "Rice 5kg" = 1 bag).
+  const { matchProducts } = await import("./goalBasket");
+  return (await matchProducts(db, tenantId, needs)).matched;
+}
+
+/**
+ * Keep a weekly basket inside the budget: take one off the dearest line (or drop it once it is down to one) until the
+ * total fits. Staples stay longest because the dearest lines go first.
+ */
+export function fitMealToBudget(matched: MatchedItem[], budgetCents?: number | null): MatchedItem[] {
+  const items = matched.map((m) => ({ ...m }));
+  if (!budgetCents || budgetCents <= 0) return items;
+  const total = () => items.reduce((s, m) => s + m.unitPriceCents * m.quantity, 0);
+  while (items.length && total() > budgetCents) {
+    let i = 0;
+    for (let j = 1; j < items.length; j++) if (items[j].unitPriceCents * items[j].quantity > items[i].unitPriceCents * items[i].quantity) i = j;
+    if (items[i].quantity > 1) items[i].quantity -= 1;
+    else items.splice(i, 1);
   }
-  return matched;
+  return items;
 }
 
 export interface StartMealPlanResult {
@@ -137,7 +130,7 @@ export async function startMealPlan(
 
   // Compose the initial basket
   const needs = await decomposeMealNeeds({ goal: opts.goalText, budgetCap: opts.budgetCents });
-  const matched = await matchMealProducts(db, opts.tenantId, needs);
+  const matched = fitMealToBudget(await matchMealProducts(db, opts.tenantId, needs), opts.budgetCents);
 
   await db
     .update(goalBasketSessions)
@@ -171,7 +164,14 @@ export async function startMealPlan(
   return {
     planId: plan.id,
     sessionId: session.id,
-    reply: tr(opts.locale, "mealPlanWelcome").replace("{planName}", plan.planName).replace("{total}", fmtMoney(totalCents)),
+    reply: [
+      tr(opts.locale, "mealPlanWelcome").replace("{planName}", plan.planName.length > 48 ? "your weekly groceries" : plan.planName).replace("{total}", fmtMoney(totalCents)),
+      "",
+      tr(opts.locale, "mealPlanComposed").replace("{items}", matched.length ? matched.map((m) => `• ${m.quantity}x ${m.productName} @ ${fmtMoney(m.unitPriceCents, m.currency)}`).join("\n") : "—"),
+      ...(opts.budgetCents ? ["", `💰 Weekly budget: ${fmtMoney(opts.budgetCents)}`] : []),
+      "",
+      `📅 Your basket is made up again every ${WEEKDAYS[nextRun.getDay()]} at ${opts.timeOfDay ?? "09:00"}.`,
+    ].join("\n"),
   };
 }
 
@@ -222,7 +222,7 @@ export async function runMealPlanSweep(
 
       // Re-compose basket
       const needs = await decomposeMealNeeds({ goal: plan.planName, budgetCap: Number(plan.budgetCents) });
-      const matched = await matchMealProducts(db, tenantId, needs);
+      const matched = fitMealToBudget(await matchMealProducts(db, tenantId, needs), plan.budgetCents == null ? null : Number(plan.budgetCents));
       const totalCents = matched.reduce((s, m) => s + m.unitPriceCents * m.quantity, 0);
 
       // Budget check
@@ -315,6 +315,8 @@ export async function runMealPlanSweep(
 
   return { processed, errors };
 }
+
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 function fmtMoney(cents: number, currency = "NGN"): string {
   return `${currency} ${(cents / 100).toFixed(2)}`;

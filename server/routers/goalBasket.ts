@@ -256,8 +256,9 @@ export const goalBasketRouter = router({
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
       const { composeGiftBasket } = await import("../services/giftBuilder");
       const { startGoalBasket } = await import("../services/goalBasket");
-      const startResult = await startGoalBasket(db, input);
-      if (!startResult.needsClarification && startResult.sessionId) {
+      const startResult = await startGoalBasket(db, { ...input, parseOnly: true });
+      // A gift needs no headcount or date, so a "how many guests?" clarification from the goal parser is skipped.
+      if (startResult.sessionId) {
         const composed = await composeGiftBasket(db, startResult.sessionId, input.locale);
         return { sessionId: startResult.sessionId, reply: composed.reply, totalCents: composed.totalCents, overBudget: composed.overBudget };
       }

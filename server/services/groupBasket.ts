@@ -94,7 +94,11 @@ export async function createGroupBasket(
 
   return {
     groupBasketId: basket.id,
-    reply: tr(opts.locale, "groupBasketWelcome").replace("{groupName}", opts.groupName).replace("{deadline}", deadlineAt.toLocaleString()),
+    reply: [
+      tr(opts.locale, "groupBasketWelcome").replace("{groupName}", opts.groupName).replace("{deadline}", deadlineAt.toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Lagos" })),
+      "",
+      (await import("./groupBasketChat")).groupHowTo(basket.id),
+    ].join("\n"),
   };
 }
 
