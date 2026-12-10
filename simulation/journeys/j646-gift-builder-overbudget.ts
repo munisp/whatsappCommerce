@@ -22,7 +22,14 @@ export const journey: Journey = {
       { id: "p-j646-tv", tenantId: TENANT_ID, name: "Big TV", sku: "J646-TV", price: "100000.00", currency: "NGN", stockQuantity: 5, status: "active", category: "electronics", giftCategories: ["electronics"] },
     ]).onConflictDoNothing();
 
-    // Mock parseGoal with low budget
+    // The gift assistant (matched on its system prompt, so it wins over the parse rule below) only offers the TV.
+    world.llm.when((_text: string, body: any) => JSON.stringify(body?.messages ?? []).includes("Nigerian gift assistant"), {
+      needs: [
+        { name: "Big TV", quantity: 1, unit: "pcs", category: "electronics" },
+      ],
+    });
+
+    // parseGoal: a 5,000 naira budget (parseGoal reads budgets in naira).
     world.llm.when(/gift|present/i, {
       goal: "Gift for dad",
       headcount: null,
@@ -33,17 +40,12 @@ export const journey: Journey = {
       missing: [],
     });
 
-    world.llm.when((text: string) => text.includes("Nigerian gift assistant"), {
-      needs: [
-        { name: "Big TV", quantity: 1, unit: "pcs", category: "electronics" },
-      ],
-    });
-
     const start = await caller.goalBasket.startGift({
       tenantId: TENANT_ID, waPhoneNumber: phone,
-      goalText: "Send a 50 naira gift to my dad",
+      goalText: "Send a 5000 naira gift to my dad",
     });
     assert(start.overBudget === true, "J646-1: overBudget flagged");
-    assert(start.totalCents > 5000, "J646-1: total exceeds budget");
+    // The only product the assistant picked (NGN 100,000) cannot be trimmed to fit NGN 5,000, so it is flagged.
+    assert(start.totalCents > 500_000, "J646-1: total exceeds the NGN 5,000 budget");
   },
 };
