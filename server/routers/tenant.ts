@@ -2,7 +2,7 @@ import { z } from "zod";
 import { nanoid } from "nanoid";
 import { router, protectedProcedure, publicProcedure, operatorProcedure, assertTenantAccess } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
-import { and, eq, ne } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import * as db from "../db";
 import { tenants } from "../../drizzle/schema";
 import { DEFAULT_TENANT_ID, getTenantByIdForTheme } from "../_core/tenantDomain";
@@ -438,5 +438,40 @@ export const tenantRouter = router({
         after: data,
       });
       return { success: true };
+    }),
+
+  /**
+   * Turn agent banking (cash-in / cash-out, W59) on or off for one shop. Platform admins only: agent banking is a
+   * licensed activity, so a shop can never switch it on for itself. Writes settings.agentBanking.enabled with a
+   * jsonb merge (other agentBanking keys and the rest of settings are kept) and leaves an audit row.
+   */
+  setAgentBanking: adminProcedure
+    .input(z.object({ id: z.string().min(1), enabled: z.boolean() }))
+    .mutation(async ({ input, ctx }) => {
+      const database = await db.getDb();
+      if (!database) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "DB unavailable" });
+      const before = await db.getTenantById(input.id);
+      if (!before) throw new TRPCError({ code: "NOT_FOUND", message: "Shop not found" });
+      const wasEnabled = (before.settings as any)?.agentBanking?.enabled === true;
+      await database
+        .update(tenants)
+        .set({
+          settings: sql`jsonb_set(coalesce(${tenants.settings}, '{}'::jsonb), '{agentBanking}',
+            coalesce(${tenants.settings} -> 'agentBanking', '{}'::jsonb) || jsonb_build_object('enabled', ${input.enabled}::boolean), true)`,
+          updatedAt: new Date(),
+        })
+        .where(eq(tenants.id, input.id));
+      await writeAuditLog({
+        actorId: String(ctx.user.id),
+        actorRole: ctx.user.role,
+        action: "tenant.agent_banking",
+        entityType: "tenant",
+        entityId: input.id,
+        tenantId: input.id,
+        summary: `Agent banking ${input.enabled ? "turned on" : "turned off"} for ${before.name}`,
+        before: { agentBankingEnabled: wasEnabled },
+        after: { agentBankingEnabled: input.enabled },
+      });
+      return { enabled: input.enabled };
     }),
 });

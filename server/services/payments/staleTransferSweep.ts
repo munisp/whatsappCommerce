@@ -28,7 +28,8 @@ import { getDb } from "../../db";
 import { walletTransactions } from "../../../drizzle/schema";
 import { ENV } from "../../_core/env";
 import { captureException } from "../observability";
-import { verifyTransfer, PaystackTransferError } from "./paystackTransfer";
+import { PaystackTransferError } from "./paystackTransfer";
+import { payoutRail, withdrawalProvider } from "./payoutRail";
 import { finalizeWalletWithdrawal } from "../../routers/escrow";
 
 type Db = NonNullable<Awaited<ReturnType<typeof getDb>>>;
@@ -68,8 +69,8 @@ export async function runStaleTransferSweep(opts: {
     result.errors.push("db-unavailable");
     return result;
   }
-  if (!ENV.paystackSecretKey) {
-    result.errors.push("paystack-secret-unavailable");
+  if (!ENV.paystackSecretKey && !ENV.flwSecretKey) {
+    result.errors.push("payout-provider-unavailable");
     return result;
   }
 
@@ -135,9 +136,18 @@ export async function runStaleTransferSweep(opts: {
     }
 
     // ── Stale pending/processing/uncertain: verify against the provider ──
-    let verified: Awaited<ReturnType<typeof verifyTransfer>> | null = null;
+    // Ask the provider that made this payout (metadata.provider; none = Paystack, before the cutover). Without that
+    // provider's key the row stays as it is: the other provider would answer "not found", and refunding on that
+    // could pay a merchant twice.
+    const rail = payoutRail(withdrawalProvider(meta));
+    if (!rail) {
+      result.verifyInconclusive += 1;
+      console.warn(`[transfer-sweep] ${reference}: no key for ${withdrawalProvider(meta)} — left for manual review`);
+      continue;
+    }
+    let verified: Awaited<ReturnType<typeof rail.api.verifyTransfer>> | null = null;
     try {
-      verified = await verifyTransfer(ENV.paystackSecretKey, reference);
+      verified = await rail.api.verifyTransfer(rail.secretKey, reference);
     } catch (err: unknown) {
       // Inconclusive — NEVER compensate on an unknown provider state.
       result.verifyInconclusive += 1;

@@ -1196,7 +1196,7 @@ export function parseOrderActionReplyId(id: string): { action: OrderCardAction; 
  * The interactive button card sent right after a confirm_order payment
  * summary: [Track Order] [Pay Now] [Cancel Order].
  */
-export function buildOrderActionCard(opts: { orderId: string; orderNumber: string }): SendInteractiveInput {
+export function buildOrderActionCard(opts: { orderId: string; orderNumber: string; cod?: boolean }): SendInteractiveInput {
   return {
     bodyText: `Order ${opts.orderNumber} — manage it here:`,
     footerText: "Or just reply with what you need.",
@@ -1205,7 +1205,8 @@ export function buildOrderActionCard(opts: { orderId: string; orderNumber: strin
       buttons: [
         // === W49 RICHMEDIA (RICH-10): emoji icons on card buttons ===
         { id: orderActionReplyId("track", opts.orderId), title: "📦 Track Order" },
-        { id: orderActionReplyId("pay", opts.orderId), title: "💳 Pay Now" },
+        // Cash on delivery has nothing to pay online: "Pay Now" there answered "I couldn't find a payment link".
+        ...(opts.cod ? [] : [{ id: orderActionReplyId("pay", opts.orderId), title: "💳 Pay Now" }]),
         { id: orderActionReplyId("cancel", opts.orderId), title: "❌ Cancel" },
       ],
     },
@@ -1528,6 +1529,12 @@ export async function handleUssdRequest(opts: {
     return ussdWrap(outcome.reply ?? "OK.", !continues);
   }
 
+  // === W70 gift-mealplan-group === USSD redirects (limited support)
+  if (/\b(gift|meal plan|group order|co-op|shared basket|buy together)\b/i.test(lastInput)) {
+    return ussdWrap("Gift Builder, Meal Plans, and Group Orders are available on WhatsApp or web. Please use those channels.", true);
+  }
+  // === END W70 gift-mealplan-group ===
+
   // === W51 PROMOS === USSD "popular items": localized numbered text list
   // ranked featured-pins → 90-day sales (same ranking as the WA/TG cards).
   if (/^(popular|popular items|most ordered|top items)$/i.test(lastInput)) {
@@ -1536,6 +1543,56 @@ export async function handleUssdRequest(opts: {
     return ussdWrap(popular.reply, true);
   }
   // === END W51 PROMOS ===
+
+  // === W59 banking-pos === USSD "pay by pos …" short-code flow:
+  //   "pay by pos <code6>"   → payer settles the merchant's awaiting POS
+  //                            session (6-digit short code): claim-first debit
+  //                            of the payer's customer wallet (idempotent ref
+  //                            `posussd:<ref>`) then claim-first session
+  //                            confirm settling the merchant wallet.
+  //   "pay by pos <amount>"  → merchant-side session creation (admin phone):
+  //                            replies with the 6-digit code to show the payer.
+  {
+    const posMatch = lastInput.match(/^pay\s+by\s+pos\s+(\d+(?:\.\d{1,2})?)$/i);
+    if (posMatch) {
+      const { t27 } = await import("./i18n");
+      const raw = posMatch[1]!;
+      if (/^\d{6}$/.test(raw)) {
+        // Payer leg: settle the session behind this short code.
+        const { findSessionByUssdCode, confirmSession } = await import("./posPayments");
+        const posSession = await findSessionByUssdCode(db, tenantId, raw).catch(() => null);
+        if (!posSession) return ussdWrap(t27(ussdLocale, "posUssdNotFound"), true);
+        const { debitWallet } = await import("./customerWallet");
+        const debit = await debitWallet(tenantId, phone, posSession.amountCents, "checkout_spend", `posussd:${posSession.reference}`);
+        if (!debit.ok) return ussdWrap(t27(ussdLocale, "posUssdInsufficient"), true);
+        const conf = await confirmSession(db, posSession.reference, true).catch((e: any) => {
+          console.warn("[ussd-pos] confirm failed (retryable):", e?.message);
+          return null;
+        });
+        if (!conf) return ussdWrap(t27(ussdLocale, "posUssdRetry"), true);
+        return ussdWrap(t27(ussdLocale, "posUssdPaid", {
+          amount: `NGN ${(posSession.amountCents / 100).toLocaleString("en-NG", { minimumFractionDigits: 2 })}`,
+          ref: posSession.reference,
+        }), true);
+      }
+      // Merchant leg: create a session for the typed amount (naira).
+      const { resolveAdminPhone } = await import("./creditWhatsApp");
+      const adminPhone = resolveAdminPhone(ussdTenantSettings);
+      if (!adminPhone || adminPhone.replace(/[^\d]/g, "") !== phone.replace(/[^\d]/g, "")) {
+        return ussdWrap(t27(ussdLocale, "posUssdMerchantOnly"), true);
+      }
+      const amountCents = Math.round(parseFloat(raw) * 100);
+      if (!Number.isInteger(amountCents) || amountCents <= 0) return ussdWrap(t27(ussdLocale, "posUsage"), true);
+      const { createSession } = await import("./posPayments");
+      const created = await createSession(db, { tenantId, amountCents, channel: "ussd_ref" });
+      return ussdWrap(t27(ussdLocale, "posSessionReady", {
+        code: created.ussdCode,
+        amount: `NGN ${(amountCents / 100).toLocaleString("en-NG", { minimumFractionDigits: 2 })}`,
+        ref: created.reference,
+      }), true);
+    }
+  }
+  // === END W59 banking-pos ===
 
   // === W50 CHANNELS (B6) === USSD discovery-by-text: USSD has no GPS pin,
   // so "…near me" intents (or an open awaitingDiscoveryArea prompt) resolve
@@ -1676,6 +1733,113 @@ export async function handleUssdRequest(opts: {
     }
   }
   // === END W53 EVENTS ===
+
+  // === W68 goal-basket === USSD simple numbered flow: 1=confirm 2=cancel
+  // Must run BEFORE generic numeric menu selection so "1"/"2" are interpreted
+  // as basket actions when a composed session is active.
+  {
+    const [gbSession] = await db
+      .select()
+      .from((await import("../../drizzle/schema")).goalBasketSessions)
+      .where(
+        (await import("drizzle-orm")).and(
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.tenantId, tenantId),
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.waPhoneNumber, phone),
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.state, "composed"),
+        ),
+      )
+      .orderBy((await import("drizzle-orm")).desc((await import("../../drizzle/schema")).goalBasketSessions.updatedAt))
+      .limit(1)
+      .catch(() => [] as any[]);
+
+    if (gbSession) {
+      if (/^\s*1\s*$/i.test(lastInput)) {
+        try {
+          const { appRouter } = await import("../routers");
+          const caller = appRouter.createCaller({ user: null } as any);
+          const result = await caller.goalBasket.confirm({ sessionId: gbSession.id, locale: ussdLocale });
+          return ussdWrap(result?.reply ?? "Confirmed.", true);
+        } catch (e: any) {
+          return ussdWrap("Confirm failed. Try again.", true);
+        }
+      }
+      if (/^\s*2\s*$/i.test(lastInput)) {
+        try {
+          const { appRouter } = await import("../routers");
+          const caller = appRouter.createCaller({ user: null } as any);
+          await caller.goalBasket.cancel({ sessionId: gbSession.id, locale: ussdLocale });
+          return ussdWrap("Cancelled.", true);
+        } catch (e: any) {
+          return ussdWrap("Cancel failed.", true);
+        }
+      }
+      const matched = (gbSession.matchedItems ?? []) as any[];
+      const totalCents = matched.reduce((s: number, m: any) => s + (m.unitPriceCents ?? 0) * (m.quantity ?? 1), 0);
+      const lines = [
+        "Goal Basket",
+        ...matched.map((m: any) => `${m.quantity}x ${m.productName}`),
+        `Total: NGN ${(totalCents / 100).toFixed(2)}`,
+        "1. Confirm basket",
+        "2. Cancel",
+      ];
+      return ussdWrap(lines.join("\n"), false);
+    }
+
+    // W69: restock composed session
+    const [restockSession] = await db
+      .select()
+      .from((await import("../../drizzle/schema")).goalBasketSessions)
+      .where(
+        (await import("drizzle-orm")).and(
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.tenantId, tenantId),
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.waPhoneNumber, phone),
+          (await import("drizzle-orm")).eq((await import("../../drizzle/schema")).goalBasketSessions.state, "restock_composed"),
+        ),
+      )
+      .orderBy((await import("drizzle-orm")).desc((await import("../../drizzle/schema")).goalBasketSessions.updatedAt))
+      .limit(1)
+      .catch(() => [] as any[]);
+    if (restockSession) {
+      if (/^\s*1\s*$/i.test(lastInput)) {
+        try {
+          const { appRouter } = await import("../routers");
+          const caller = appRouter.createCaller({ user: null } as any);
+          const result = await caller.goalBasket.confirm({ sessionId: restockSession.id, locale: ussdLocale });
+          return ussdWrap(result?.reply ?? "Restock confirmed.", true);
+        } catch (e: any) {
+          return ussdWrap("Confirm failed. Try again.", true);
+        }
+      }
+      if (/^\s*2\s*$/i.test(lastInput)) {
+        try {
+          const { appRouter } = await import("../routers");
+          const caller = appRouter.createCaller({ user: null } as any);
+          await caller.goalBasket.cancel({ sessionId: restockSession.id, locale: ussdLocale });
+          return ussdWrap("Cancelled.", true);
+        } catch (e: any) {
+          return ussdWrap("Cancel failed.", true);
+        }
+      }
+      const matched = (restockSession.matchedItems ?? []) as any[];
+      const totalCents = matched.reduce((s: number, m: any) => s + (m.unitPriceCents ?? 0) * (m.quantity ?? 1), 0);
+      const lines = [
+        "Restock Basket",
+        ...matched.map((m: any) => `${m.quantity}x ${m.productName}`),
+        `Total: NGN ${(totalCents / 100).toFixed(2)}`,
+        "1. Confirm",
+        "2. Cancel",
+      ];
+      return ussdWrap(lines.join("\n"), false);
+    }
+
+    if (/^(goal basket|goal|basket)$/i.test(lastInput)) {
+      return ussdWrap("Start via WhatsApp or web for full setup.\nDial back to confirm.", true);
+    }
+    if (/^(restock|restock my shop)$/i.test(lastInput)) {
+      return ussdWrap("Start via WhatsApp or web for full setup.\nDial back to confirm.", true);
+    }
+  }
+  // === END W68/W69 goal-basket ===
 
   // Numeric menu selection.
   if (!session || session.mode === "menu") {

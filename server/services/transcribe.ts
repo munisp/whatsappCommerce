@@ -37,7 +37,9 @@ export function extForMime(mimeType: string | null | undefined): string {
 /** True when a real OpenAI key is configured (the platform LLM default key
  * "ollama" for local dev does NOT count as a Whisper-capable key). */
 export function isTranscriptionConfigured(apiKey?: string | null): boolean {
-  const key = apiKey ?? process.env.OPENAI_API_KEY ?? "";
+  // A self-hosted Whisper server (TRANSCRIBE_BASE_URL, e.g. faster-whisper) needs no key.
+  if (apiKey === undefined && process.env.TRANSCRIBE_BASE_URL) return true;
+  const key = apiKey ?? process.env.TRANSCRIBE_API_KEY ?? process.env.OPENAI_API_KEY ?? "";
   return key.trim().length > 0 && key !== "ollama";
 }
 
@@ -54,8 +56,9 @@ export async function transcribeAudio(opts: {
   baseUrl?: string;
   fetchImpl?: typeof fetch;
 }): Promise<TranscribeResult> {
-  const apiKey = opts.apiKey ?? process.env.OPENAI_API_KEY ?? "";
-  if (!isTranscriptionConfigured(apiKey)) {
+  const selfHosted = opts.apiKey === undefined && opts.baseUrl === undefined && !!process.env.TRANSCRIBE_BASE_URL;
+  const apiKey = opts.apiKey ?? process.env.TRANSCRIBE_API_KEY ?? process.env.OPENAI_API_KEY ?? "";
+  if (!selfHosted && !isTranscriptionConfigured(apiKey)) {
     return { text: null, error: "not_configured" };
   }
   if (!opts.audio || opts.audio.length === 0) {
@@ -63,19 +66,19 @@ export async function transcribeAudio(opts: {
   }
 
   const doFetch = opts.fetchImpl ?? fetch;
-  const baseUrl = (opts.baseUrl ?? process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1").replace(/\/+$/, "");
+  const baseUrl = (opts.baseUrl ?? process.env.TRANSCRIBE_BASE_URL ?? process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1").replace(/\/+$/, "");
 
   try {
     const form = new FormData();
     const ext = extForMime(opts.mimeType);
     const blob = new Blob([new Uint8Array(opts.audio)], { type: opts.mimeType ?? "audio/ogg" });
     form.append("file", blob, `voice-note.${ext}`);
-    form.append("model", "whisper-1");
+    form.append("model", process.env.TRANSCRIBE_MODEL || "whisper-1");
     if (opts.languageHint) form.append("language", opts.languageHint);
 
     const resp = await doFetch(`${baseUrl}/audio/transcriptions`, {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}` },
+      headers: apiKey && apiKey !== "ollama" ? { Authorization: `Bearer ${apiKey}` } : {},
       body: form,
       signal: AbortSignal.timeout(30000),
     });
@@ -170,9 +173,33 @@ export async function handleInboundVoiceNote(opts: {
     return failSoft("transcribe_failed");
   }
 
-  // Feed the SAME text pipeline as typed messages.
+  // === W69 event-restock-voice ===
+  // Feed transcript into goalBasket first (voice ordering), then NLP fallback.
   const { appRouter } = await import("../routers");
   const caller = appRouter.createCaller({ user: null } as any);
+
+  const hasGoalIntent = /\b(i want to (make|cook|buy for|prepare|need for)|make|cook|buy for|prepare|need for|goal basket|restock|event|wedding|birthday|funeral|naming ceremony)\b/i.test(result.text);
+  const hasDisputeOrCart = /\b(dispute|support|cart|refund|complaint|cancel order)\b/i.test(result.text);
+
+  if (hasGoalIntent && !hasDisputeOrCart) {
+    try {
+      const gbResult = await caller.goalBasket.start({
+        tenantId,
+        waPhoneNumber,
+        goalText: result.text,
+        locale: locale ?? undefined,
+      });
+      const reply = tr(locale, "voiceOrderTranscribed").replace("{transcript}", result.text) +
+        "\n" + (gbResult?.reply ?? "");
+      await sendWhatsAppText(tenantId, waPhoneNumber, reply)
+        .catch((e: any) => console.warn("[transcribe] goal-basket reply send failed:", e?.message));
+      return { handled: true, outcome: "transcribed", transcript: result.text };
+    } catch (e: any) {
+      console.warn("[transcribe] goal-basket voice fallback:", e?.message);
+    }
+  }
+
+  // Fallback to NLP text pipeline
   const nlpResult = await caller.nlp.processMessage({
     tenantId,
     waPhoneNumber,
@@ -184,4 +211,5 @@ export async function handleInboundVoiceNote(opts: {
       .catch((e: any) => console.warn("[transcribe] reply send failed:", e?.message));
   }
   return { handled: true, outcome: "transcribed", transcript: result.text };
+  // === END W69 event-restock-voice ===
 }

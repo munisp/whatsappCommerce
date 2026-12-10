@@ -10,7 +10,6 @@
 import crypto from "crypto";
 import type { Express, Request, Response } from "express";
 import * as db from "../db";
-import { sendWelcomeEmail } from "../services/email/resend";
 import { getSessionCookieOptions } from "./cookies";
 import { ENV } from "./env";
 import {
@@ -27,6 +26,7 @@ import {
 } from "./auth";
 
 const SESSION_COOKIE = "wa_session";
+const ID_HINT_COOKIE = "oak_idt";
 const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 function readCookie(req: Request, name: string): string | undefined {
   for (const part of (req.headers.cookie ?? "").split(";")) {
@@ -65,7 +65,7 @@ function rejectLoginSession(res: Response) {
 
 export function registerOAuthRoutes(app: Express) {
   // 1. Initiate Keycloak login
-  app.get("/api/auth/login", (req: Request, res: Response) => {
+  app.get("/api/auth/login", async (req: Request, res: Response) => {
     const state = crypto.randomBytes(16).toString("hex");
     const nonce = crypto.randomBytes(16).toString("hex");
     const { codeVerifier, codeChallenge } = generatePkcePair();
@@ -90,7 +90,31 @@ export function registerOAuthRoutes(app: Express) {
     const code = getQueryParam(req, "code");
     const stateParam = getQueryParam(req, "state") ?? "";
     const [state, encodedRedirect] = stateParam.split(":");
-    if (!code || !state) { res.status(400).json({ error: "code and state required" }); return; }
+    if (!code || !state) {
+      // 2026-12-08 (seen on oak.upi.dev): Keycloak sends people back without a code when the sign-in page sat too
+      // long (error=temporarily_unavailable, authentication_expired), when sign-in was cancelled, or from an e-mail's
+      // "Back to application" link. Start a fresh sign-in (they are usually signed in at Keycloak already, so it goes
+      // straight through). A second miss within two minutes shows a page with a button instead, so it never loops.
+      let back = "/";
+      if (encodedRedirect) { try { back = safeReturnTo(decodeURIComponent(encodedRedirect)); } catch { back = "/"; } }
+      const kcError = getQueryParam(req, "error") ?? "";
+      const tried = readCookie(req, "oak_auth_retry") === "1";
+      const again = `/api/auth/login?redirect=${encodeURIComponent(back)}`;
+      res.setHeader("Cache-Control", "no-store");
+      if (!tried && kcError !== "access_denied") {
+        res.cookie("oak_auth_retry", "1", { ...getSessionCookieOptions(req), maxAge: 120_000 });
+        res.redirect(302, again);
+        return;
+      }
+      res.clearCookie("oak_auth_retry", { path: "/" });
+      res.status(400).format({
+        json: () => res.json({ error: "sign_in_not_completed", message: "Sign-in was not completed.", login: again }),
+        html: () => res.send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in to OAK</title><body style="font-family:system-ui,sans-serif;max-width:420px;margin:15vh auto;padding:0 20px;text-align:center"><h1 style="font-size:22px">Let's try that again</h1><p>Your sign-in didn't finish. This can happen if the page was left open for a while.</p><p><a href="${again}" style="display:inline-block;background:#0b3d2e;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none">Sign in</a></p></body>`),
+        default: () => res.json({ error: "sign_in_not_completed", login: again }),
+      });
+      return;
+    }
+    res.clearCookie("oak_auth_retry", { path: "/" });
 
     // QA-020 (login CSRF): this callback may only complete a login THIS browser started. The proof is the signed
     // transaction cookie set by /api/auth/login, bound to `state`. Without it, anyone who completes a login at
@@ -125,11 +149,20 @@ export function registerOAuthRoutes(app: Express) {
       const sessionToken = signSessionToken({ id: String(user?.id ?? 0), openId: claims.sub, email: claims.email ?? null, name: claims.name ?? null, role: (user?.role as "admin" | "user") ?? "user", tenantId: user?.tenantId ?? null, loginMethod: "keycloak" });
       const cookieOptions = getSessionCookieOptions(req);
       res.cookie(SESSION_COOKIE, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
-      // Fire-and-forget — a failed welcome email must never block login.
+      // Kept only for sign-out: Keycloak ends its session without a "Do you want to log out?" prompt only when the
+      // logout carries id_token_hint (see /api/auth/signout). httpOnly and scoped to /api/auth.
+      res.cookie(ID_HINT_COOKIE, tokens.idToken, { ...cookieOptions, path: "/api/auth", maxAge: ONE_YEAR_MS });
       if (isNewUser && claims.email) {
-        sendWelcomeEmail(claims.email, claims.name ?? claims.preferred_username ?? null).catch(err =>
-          console.warn("[Auth] Welcome email failed", err)
-        );
+        // Durable enqueue (W62 F9) — persisted + retried, never blocks login. OAK-branded content (welcomeEmailContent).
+        const { enqueueEmail } = await import("../services/emailOutbox");
+        const { welcomeEmailContent } = await import("../services/email/resend");
+        enqueueEmail({
+          tenantId: user?.tenantId ?? null,
+          idempotencyKey: `welcome:${claims.email}`,
+          kind: "welcome",
+          to: claims.email,
+          ...welcomeEmailContent(claims.name ?? claims.preferred_username ?? null),
+        }).catch(err => console.warn("[Auth] Welcome email enqueue failed", err));
       }
       res.redirect(302, redirectTo);
     } catch (error) { console.error("[Auth] Callback failed", error); res.status(500).json({ error: "Auth callback failed" }); }
@@ -203,6 +236,24 @@ export function registerOAuthRoutes(app: Express) {
     }
     res.clearCookie(SESSION_COOKIE, { path: "/" });
     res.json({ ok: true });
+  });
+
+  // 6. Sign-out hop (2026-12-08 prod fix). Without id_token_hint Keycloak stops on "Do you want to log out?" and most
+  // people never press it, so its SSO session lived on and the next sign-in went straight back in. The browser POSTs
+  // here (same-origin form, CSRF-checked like any mutation) after auth.logout; this clears both cookies and sends it to
+  // Keycloak's logout with the hint. `redirect` is limited to the three app roots.
+  app.post("/api/auth/signout", (req: Request, res: Response) => {
+    const asked = getQueryParam(req, "redirect") ?? "/";
+    const back = ["/", "/tenant-portal/", "/platform-admin/"].includes(asked) ? asked : "/";
+    const idToken = readCookie(req, ID_HINT_COOKIE);
+    res.clearCookie(SESSION_COOKIE, { path: "/" });
+    res.clearCookie(ID_HINT_COOKIE, { path: "/api/auth" });
+    const url = new URL(`${ENV.keycloakUrl}/realms/${ENV.keycloakRealm}/protocol/openid-connect/logout`);
+    url.searchParams.set("client_id", ENV.keycloakClientId);
+    url.searchParams.set("post_logout_redirect_uri", `${ENV.appUrl}${back}`);
+    if (idToken) url.searchParams.set("id_token_hint", idToken);
+    res.setHeader("Cache-Control", "no-store");
+    res.redirect(303, url.toString());
   });
 
   // Legacy Manus OAuth callback redirect

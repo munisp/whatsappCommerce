@@ -144,6 +144,36 @@ export const internalProcedure = publicProcedure.use( // W34: telemetry-wrapped 
 );
 
 /**
+ * For features used both by OAK's own services (WhatsApp/Telegram/USSD handlers, in-process or with the internal key)
+ * and by a signed-in shop in the dashboard. ctx.serviceCall says which; a shop user must then pass
+ * assertCallerTenant for the shop it acts on. Anyone else is refused.
+ */
+export const serviceOrUserProcedure = publicProcedure.use(
+  t.middleware(async opts => {
+    const ctx = opts.ctx as TrpcContext;
+    let serviceCall = !ctx.req;
+    if (!serviceCall) {
+      const configured = process.env.INTERNAL_API_KEY ?? "";
+      const headers = ctx.req.headers ?? {};
+      const presented =
+        (headers["x-internal-api-key"] as string | undefined) ??
+        (headers["x-internal-token"] as string | undefined) ??
+        "";
+      serviceCall = configured.length > 0 && safeEqualSecret(presented, configured);
+    }
+    if (!serviceCall && !ctx.user) throw new TRPCError({ code: "UNAUTHORIZED", message: "Please sign in." });
+    return opts.next({ ctx: { ...ctx, serviceCall } });
+  }),
+);
+
+/** No-op for OAK's own services; a signed-in user must belong to the shop (platform admins pass). */
+export function assertCallerTenant(ctx: { serviceCall?: boolean; user?: Parameters<typeof assertTenantAccess>[0] | null }, tenantId: string): void {
+  if (ctx.serviceCall) return;
+  if (!ctx.user) throw new TRPCError({ code: "UNAUTHORIZED", message: "Please sign in." });
+  assertTenantAccess(ctx.user, tenantId);
+}
+
+/**
  * Multi-tenant isolation guard: non-admin callers may only touch resources
  * belonging to their OWN tenant (ctx.user.tenantId). Platform admins bypass.
  * Throws FORBIDDEN otherwise. Use in every procedure that takes a tenantId

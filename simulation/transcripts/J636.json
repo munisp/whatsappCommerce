@@ -1,0 +1,8 @@
+{
+  "id": "J636",
+  "title": "Goal-to-basket full jollof e2e with LLM-down fallback",
+  "feature": "W68 goal-basket engine",
+  "pass": true,
+  "businessName": "Simply Green (simulated tenant)",
+  "messages": []
+}

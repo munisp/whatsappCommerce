@@ -12,7 +12,7 @@
  * Run directly with:  npm run simulate
  * Or a subset:        npx tsx simulation/runner.ts j03 j18
  */
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { bootWorld, CREDIT_ACCOUNT_ID, TENANT_ID, type World } from "./world";
 import { loadJourneys, runOneJourney, writeTranscripts } from "./runner";
 
@@ -20,30 +20,22 @@ import { loadJourneys, runOneJourney, writeTranscripts } from "./runner";
 // approval — disable the first-draw tenure gate (default 7d) for the sim.
 process.env.CREDIT_TENURE_GATE_DAYS = "0";
 
-// Journey modules are cheap dynamic imports (no world boot) — safe at
-// module top level so every journey gets a statically-defined test block.
+// Boot the world BEFORE loading the journeys, the same order as `npm run simulate` (runAll). bootWorld sets the
+// sim's env (PAYSTACK_SECRET_KEY, cron/JWT secrets, ...) and server/_core/env.ts reads those once, when it is
+// first imported; the journey modules import server code, so loading them first froze an empty config — every
+// payment-link, cron and escrow journey then failed here (107 of 697) while passing under the CLI runner.
+const world: World = await bootWorld();
+// Journey modules are cheap dynamic imports — every journey gets a statically-defined test block.
 const journeys = await loadJourneys();
 
-describe("WhatsApp feature simulation (605 journeys)", () => {
-  let world: World;
-
-  beforeAll(async () => {
-    world = await bootWorld();
-  }, 20 * 60 * 1000); // boots PGlite + server once
+describe("WhatsApp feature simulation (all journeys)", () => {
 
   afterAll(() => {
     writeTranscripts();
   });
 
   it("loads the full journey registry", () => {
-    // 558 (W54 merger) + J560-J578 (W55: TG parity, credit bureau, wallet) + J579-J586
-    // (W57 risk-shield: identity graph ×2, registry, insurance ×2, provision, parity, i18n)
-    // + J587-J605 (development: Temporal worker, Telegram parity, deterministic shop,
-    // AF-01..06 fixes — independently claimed J560-J578 before merging with W55, so
-    // renumbered to J587-J605 on merge to avoid colliding with W55's own J560-J578) = 604,
-    // + J606-J607 (driver pool, discovery; were J556/J557), − J455 (rider onboarding, retired with the riders
-    // table; J606 replaces it) = 605.
-    expect(journeys.length).toBe(605);
+    expect(journeys.length).toBe(695); // J01–J697 (J662–J697 = the storefront line renumbered off J587–J622, which development owns).
     const ids = journeys.map((j) => j.id);
     expect(new Set(ids).size).toBe(ids.length);
   });

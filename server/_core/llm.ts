@@ -364,9 +364,9 @@ export async function invokeLLM(params: InvokeParams): Promise<InvokeResult> {
     messages: messages.map(normalizeMessage),
   };
 
-  if (model) {
-    payload.model = model;
-  }
+  // A call that names no model uses LLM_MODEL. Ollama (and most OpenAI-compatible servers) reject a request with
+  // no model at all, which made every such call fail and fall back silently.
+  payload.model = model || ENV.llmModel;
 
   if (tools && tools.length > 0) {
     payload.tools = tools;

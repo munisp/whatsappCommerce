@@ -38,6 +38,17 @@ import { heartbeatRouter } from "./routers/heartbeat";
 import { nlpRouter } from "./routers/nlp";
 import { catalogBootstrapRouter } from "./routers/catalogBootstrap";
 import { orderCrudRouter } from "./routers/orderCrud";
+// === W68 goal-basket ===
+import { goalBasketRouter } from "./routers/goalBasket";
+// === END W68 goal-basket ===
+// === W70 gift-mealplan-group ===
+import { groupBasketRouter } from "./routers/groupBasket";
+// === END W70 gift-mealplan-group ===
+// === W71 photo-budget-merchant-lifeevent ===
+import { budgetLockRouter } from "./routers/budgetLock";
+import { merchantGoalRouter } from "./routers/merchantGoal";
+import { lifeEventPlaybookRouter } from "./routers/lifeEventPlaybooks";
+// === END W71 photo-budget-merchant-lifeevent ===
 // === W46 uc-money (Coder C) ===
 import { ucMoneyRouter } from "./routers/ucMoney";
 // === END W46 uc-money ===
@@ -106,6 +117,7 @@ import { webhookDlqRouter } from "./routers/webhookDlq";
 import { provisioningRouter } from "./routers/provisioning";
 import { fineTuneRouter } from "./routers/fineTune";
 import { tenantAnalyticsRouter } from "./routers/tenantAnalytics";
+import { platformOverviewRouter } from "./routers/platformOverview";
 import { deliveryReceiptsRouter } from "./routers/deliveryReceipts";
 import { hermesRouter } from "./routers/hermes";
 import { aiRouter } from "./routers/ai";
@@ -122,6 +134,7 @@ import { creditRepayRouter } from "./routers/creditRepay";
 import { onboardingCopilotRouter } from "./routers/onboardingCopilot";
 import { membershipRouter } from "./routers/membership";
 import { driversRouter } from "./routers/drivers"; // replaces the retired per-tenant riders.ts (2026-09-26)
+import { riderRouter } from "./routers/rider"; // per-order rider links + the handover (PIN + photo)
 // === W31 approvals (Coder C) ===
 import { approvalsRouter } from "./routers/approvals";
 // === END W31 approvals ===
@@ -132,6 +145,14 @@ import { embeddedRouter } from "./routers/embedded";
 import { telemetryRouter } from "./routers/telemetry";
 // === W46 uc-docs (Coder D) ===
 import { ucDocsRouter } from "./routers/ucDocs";
+// === W58 statements ===
+import { walletStatementsRouter } from "./routers/walletStatements";
+// === END W58 statements ===
+// === W59 banking-pos ===
+import { payoutAccountsRouter } from "./routers/payoutAccounts";
+import { agentBankingRouter } from "./routers/agentBanking";
+import { posPaymentsRouter } from "./routers/posPayments";
+// === END W59 banking-pos ===
 // === END W46 uc-docs ===
 // === END W34 otel-sidecars ===
 import { erpProvisionRouter } from "./routers/erpProvision";
@@ -188,6 +209,7 @@ export const appRouter = router({
   }),
   membership: membershipRouter,
   drivers: driversRouter,
+  rider: riderRouter,
   // === W31 approvals (Coder C) ===
   approvals: approvalsRouter,
   // === END W31 approvals ===
@@ -226,6 +248,17 @@ export const appRouter = router({
   nlp: nlpRouter,
   catalogBootstrap: catalogBootstrapRouter,
   orderCrud: orderCrudRouter,
+  // === W68 goal-basket ===
+  goalBasket: goalBasketRouter,
+  // === W70 gift-mealplan-group ===
+  groupBasket: groupBasketRouter,
+  // === END W70 gift-mealplan-group ===
+  // === W71 photo-budget-merchant-lifeevent ===
+  budgetLock: budgetLockRouter,
+  merchantGoal: merchantGoalRouter,
+  lifeEventPlaybooks: lifeEventPlaybookRouter,
+  // === END W71 photo-budget-merchant-lifeevent ===
+  // === END W68 goal-basket ===
   // === W46 uc-money (Coder C): auctions + tips + donations + amendments ===
   ucMoney: ucMoneyRouter,
   // === END W46 uc-money ===
@@ -305,6 +338,7 @@ export const appRouter = router({
   productImages: productImagesRouter,
   fineTune: fineTuneRouter,
   tenantAnalytics: tenantAnalyticsRouter,
+  platformOverview: platformOverviewRouter,
   deliveryReceipts: deliveryReceiptsRouter,
   hermes: hermesRouter,
   infra: infraRouter,
@@ -380,16 +414,48 @@ export const appRouter = router({
   // === W46 uc-docs (Coder D): statements/proformas/agents/tier-pricing ===
   ucDocs: ucDocsRouter,
   // === END W46 uc-docs ===
+  // === W58 statements === merchant wallet statements ===
+  walletStatements: walletStatementsRouter,
+  // === END W58 statements ===
+  // === W59 banking-pos === payout accounts / agent CICO / POS sessions ===
+  payoutAccounts: payoutAccountsRouter,
+  agentBanking: agentBankingRouter,
+  posPayments: posPaymentsRouter,
+  // === END W59 banking-pos ===
   // === W53 EVENTS === merchant event/ticket mgmt + public storefront ===
   events: eventsRouter,
   // === END W53 EVENTS ===
   // === W54 capabilities (CAP-1) === consumer membership tiers admin ===
   membershipPlans: membershipPlansRouter,
   // === END W54 capabilities ===
+  // === W64 intelligence (R1/R4) ===
+  recs: recsRouter,
+  prefill: prefillRouter,
+  // === END W64 intelligence ===
+  // === W65 conversational ===
+  onboardingChat: onboardingChatRouter,
+  commandBar: commandBarRouter,
+  smartDefaults: smartDefaultsRouter,
+  // === END W65 conversational ===
+  // === W66 learning ===
+  learning: learningRouter,
+  // === END W66 learning ===
 });
 export type AppRouter = typeof appRouter;
 import { infraRouter } from "./routers/infra";
 import { searchRouter } from "./routers/search";
+// === W64 intelligence (R1/R4) ===
+import { recsRouter } from "./routers/recs";
+import { prefillRouter } from "./routers/prefill";
+// === END W64 intelligence ===
+// === W65 conversational ===
+import { onboardingChatRouter } from "./routers/onboardingChat";
+import { commandBarRouter } from "./routers/commandBar";
+import { smartDefaultsRouter } from "./routers/smartDefaults";
+// === END W65 conversational ===
+// === W66 learning ===
+import { learningRouter } from "./routers/learning";
+// === END W66 learning ===
 import { temporalRouter } from "./routers/temporal";
 import { temporalInternalRouter } from "./routers/temporalInternal";
 import { orchestratorRouter } from "./routers/orchestrator";

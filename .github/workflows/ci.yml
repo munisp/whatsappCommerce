@@ -26,7 +26,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -35,8 +35,10 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+      # The ~700-journey WhatsApp simulation runs in its own job (`simulation`, below): inside this
+      # 20-minute job it timed out once simulation.test.ts loaded again.
       - name: Unit tests
-        run: npx vitest run
+        run: npx vitest run --exclude simulation/simulation.test.ts
 
       - name: Production dependency audit (blocking at high)
         run: npm audit --omit=dev --audit-level=high
@@ -65,6 +67,25 @@ jobs:
             echo "- drizzle-orm pinned ≥0.45.2 (A4-01 SQLi fix)"
           } >> "$GITHUB_STEP_SUMMARY"
 
+  # WhatsApp simulation (simulation/simulation.test.ts): every journey against PGlite + the real
+  # Express server with Meta mocked. Long-running, so it is its own job with a longer limit.
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+
+      - name: Simulation journeys
+        run: npx vitest run simulation/simulation.test.ts
+
   # CV stack gate: visual-inventory python tests (incl. accuracy benchmark),
   # Go orchestrator build, Rust bbox post-processor check.
   # Heavy ML deps (ultralytics/torch/transformers) stay lazy/optional — the
@@ -74,12 +95,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the change check below diffs against the PR base, which needs their common ancestor.
+          fetch-depth: 0
 
       - name: Detect visual-inventory changes
         id: cv_changed
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            git fetch origin "${{ github.base_ref }}" --depth=1
+            git fetch origin "${{ github.base_ref }}"
             CHANGED=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
           else
             CHANGED=$(git diff --name-only HEAD~1 HEAD || echo "")

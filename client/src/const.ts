@@ -62,18 +62,13 @@ export const isLoggingOut = () => loggingOut;
  * simply not working.
  */
 export const startLogout = () => {
-  const keycloakUrl = import.meta.env.VITE_KEYCLOAK_URL ?? "http://localhost:8080";
-  const keycloakRealm = import.meta.env.VITE_KEYCLOAK_REALM ?? "wacommerce";
-  const clientId = import.meta.env.VITE_KEYCLOAK_CLIENT_ID ?? "wacommerce-app";
-  // Land back in whichever app (legacy "/", tenant-portal, platform-admin)
-  // the user was actually signing out of, not always the bare origin.
-  const postLogoutUri = `${window.location.origin}${import.meta.env.BASE_URL}`;
-
-  const logoutUrl = new URL(
-    `${keycloakUrl}/realms/${keycloakRealm}/protocol/openid-connect/logout`
-  );
-  logoutUrl.searchParams.set("client_id", clientId);
-  logoutUrl.searchParams.set("post_logout_redirect_uri", postLogoutUri);
-
-  window.location.href = logoutUrl.toString();
+  // The server ends the Keycloak session (it holds the ID token Keycloak needs to skip its "Do you want to log out?"
+  // prompt) and redirects to Keycloak's logout, which comes back to this app's root. A same-origin form POST, so the
+  // CSRF origin check applies and a link alone cannot sign someone out.
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = `/api/auth/signout?redirect=${encodeURIComponent(import.meta.env.BASE_URL || "/")}`;
+  document.body.appendChild(form);
+  form.submit();
 };
+

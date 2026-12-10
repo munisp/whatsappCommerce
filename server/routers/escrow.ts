@@ -1874,6 +1874,30 @@ export const escrowDisputeRouter = router({
       }
       // === END W54 disputes ===
 
+      // === W66 learning (R8b) === dispute outcome → additive risk feature
+      // row (idempotent on dispute_id; fail-open — never touches the money
+      // outcome computed above). Integer cents only.
+      {
+        const { recordDisputeOutcome } = await import("../services/disputeOutcomeFeatures");
+        const refundCents = moneyOutcome.kind === "refund" && typeof moneyOutcome.amount === "number"
+          ? Math.round(moneyOutcome.amount * 100) : null;
+        await recordDisputeOutcome(db, {
+          tenantId: dispute.tenantId,
+          disputeId: dispute.id,
+          orderId: dispute.orderId,
+          escrowTxId: dispute.escrowTxId,
+          raisedBy: dispute.raisedBy,
+          reason: dispute.reason,
+          resolution: input.resolution,
+          outcome: input.resolution.includes("merchant") ? "resolved_merchant" : "resolved_buyer",
+          escrowAmountCents: escrowRow?.amount != null ? Math.round(Number(escrowRow.amount) * 100) : null,
+          refundAmountCents: refundCents,
+          disputeCreatedAt: dispute.createdAt,
+          resolvedAt: new Date(),
+        }).catch((e: any) => console.warn("[escrow.review] dispute outcome feature failed (fail-open):", e?.message));
+      }
+      // === END W66 learning ===
+
       const [updated] = await db.select().from(escrowDisputes).where(eq(escrowDisputes.id, input.disputeId));
       // Fire-and-forget: notify merchant of dispute resolution
       emitNotification({
@@ -2015,17 +2039,22 @@ export const walletRouter = router({
 
   /** NGN bank list for the withdrawal form's bank picker — not tenant-scoped. */
   listBanks: protectedProcedure.query(async () => {
-    const { listBanks: fetchBanks } = await import("../services/payments/paystackTransfer");
-    return fetchBanks(ENV.paystackSecretKey);
+    const { payoutRail } = await import("../services/payments/payoutRail");
+    const rail = payoutRail();
+    if (!rail) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Payouts aren't set up yet." });
+    return rail.api.listBanks(rail.secretKey);
   }),
 
   /** Resolves an account number + bank code to the name on file, for the withdrawal form. */
   resolveAccount: protectedProcedure
     .input(z.object({ accountNumber: z.string().length(10), bankCode: z.string().min(1) }))
     .query(async ({ input }) => {
-      const { resolveAccount: resolve, PaystackTransferError } = await import("../services/payments/paystackTransfer");
+      const { PaystackTransferError } = await import("../services/payments/paystackTransfer");
+      const { payoutRail } = await import("../services/payments/payoutRail");
+      const rail = payoutRail();
+      if (!rail) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Payouts aren't set up yet." });
       try {
-        return await resolve(ENV.paystackSecretKey, input.accountNumber, input.bankCode);
+        return await rail.api.resolveAccount(rail.secretKey, input.accountNumber, input.bankCode);
       } catch (err) {
         throw new TRPCError({
           code: "BAD_REQUEST",
@@ -2119,6 +2148,11 @@ export const walletRouter = router({
       // satisfied exactly once at decision time.
       approvalId: z.string().uuid().optional(),
       // === END W31 approvals ===
+      // === W59 banking-pos === optional explicit payout account; defaults to
+      // the active primary merchant_payout_accounts row (legacy wallet
+      // columns backfilled), provider column drives the transfer rail.
+      payoutAccountId: z.string().uuid().optional(),
+      // === END W59 banking-pos ===
     }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
@@ -2208,21 +2242,26 @@ export const walletRouter = router({
       // W30 (V2#2b): the payout destination on file is used as-is. Changing
       // it is a separate step-up-gated audited procedure
       // (updatePayoutBankDetails) — never an inline side effect of a debit.
-      const payoutAccountName = wallet.bankAccountName;
-      const payoutAccountNumber = wallet.bankAccountNumber;
-      const payoutBankCode = wallet.bankCode;
-      if (!payoutAccountNumber || !payoutBankCode || !payoutAccountName) {
-        throw new TRPCError({
-          code: "BAD_REQUEST",
-          message: "No payout bank details on file — set them via escrow.updatePayoutBankDetails (requires step-up OTP) first",
-        });
-      }
-      if (!ENV.paystackSecretKey) {
+      // === W59 banking-pos === destination now resolves through the verified
+      // merchant_payout_accounts registry: explicit payoutAccountId, else the
+      // active primary (legacy wallet columns backfilled idempotently), else
+      // the legacy columns themselves (provider 'paystack'). The account's
+      // provider column drives rail selection below.
+      const { resolveWithdrawalAccount } = await import("../services/payoutAccounts");
+      const payoutAccount = await resolveWithdrawalAccount(db, input.tenantId, wallet, input.payoutAccountId);
+      const payoutProvider = payoutAccount.provider;
+      const payoutAccountName = payoutAccount.accountName;
+      const payoutAccountNumber = payoutAccount.accountNumber;
+      const payoutBankCode = payoutAccount.bankCode;
+      const { payoutRail } = await import("../services/payments/payoutRail");
+      const rail = payoutRail();
+      if (!rail) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",
-          message: "No payment provider configured (set PAYSTACK_SECRET_KEY). Withdrawals cannot be paid out without a real provider.",
+          message: "No payment provider configured (set FLW_SECRET_KEY). Withdrawals cannot be paid out without a real provider.",
         });
       }
+      // === END W59 banking-pos ===
 
       // A1-03: the reference-existence check above runs OUTSIDE the debit
       // transaction, so two concurrent same-reference calls can both pass it.
@@ -2271,9 +2310,16 @@ export const walletRouter = router({
             reference: ref,
             metadata: {
               status: "processing",
+              // Which provider this payout goes through: later checks of this row must ask the same one.
+              provider: rail.provider,
               bankAccountName: payoutAccountName,
               bankAccountNumber: payoutAccountNumber,
               bankCode: payoutBankCode,
+              // === W59 banking-pos === account provenance. `provider` above stays the rail that really pays
+              // (payoutRail — key-based since the Flutterwave cutover); the account's own registry provider is kept
+              // separately so a later status check never asks the wrong provider.
+              accountProvider: payoutProvider,
+              payoutAccountId: payoutAccount.accountId,
             },
             createdAt: new Date(),
           });
@@ -2302,12 +2348,13 @@ export const walletRouter = router({
       // and the real payout are two separate operations (can't share one DB
       // transaction with an external HTTP call), so this is a compensating
       // action, not a rollback.
-      const { createTransferRecipient, initiateTransfer, verifyTransfer, PaystackTransferError } = await import("../services/payments/paystackTransfer");
+      const { PaystackTransferError } = await import("../services/payments/paystackTransfer");
+      const { createTransferRecipient, initiateTransfer, verifyTransfer } = rail.api;
       let outcome: { status: "success" | "pending" | "processing" | "otp"; transferCode: string | null; recipientCode: string } | { status: "failed"; error: string };
       let createdRecipientCode: string | null = null;
       try {
         const recipientCode = await createTransferRecipient({
-          secretKey: ENV.paystackSecretKey,
+          secretKey: rail.secretKey,
           accountName: payoutAccountName,
           accountNumber: payoutAccountNumber,
           bankCode: payoutBankCode,
@@ -2315,7 +2362,7 @@ export const walletRouter = router({
         });
         createdRecipientCode = recipientCode;
         const transfer = await initiateTransfer({
-          secretKey: ENV.paystackSecretKey,
+          secretKey: rail.secretKey,
           recipientCode,
           amountMajor: input.amount,
           reason: `Wallet withdrawal — ${input.tenantId}`,
@@ -2340,20 +2387,22 @@ export const walletRouter = router({
         for (let attempt = 0; attempt < 3 && verified === null; attempt++) {
           if (attempt > 0) await new Promise((r) => setTimeout(r, 500 * attempt));
           try {
-            verified = await verifyTransfer(ENV.paystackSecretKey, ref);
+            verified = await verifyTransfer(rail.secretKey, ref);
           } catch (err: unknown) {
             verifyError = err instanceof Error ? err.message : String(err);
           }
         }
 
-        if (verified && verified.found && verified.status && verified.status !== "failed" && verified.status !== "reversed") {
+        if (verified && verified.found && verified.status && verified.status !== "failed" && verified.status !== "reversed" && verified.status.toUpperCase() !== "FAILED") {
           // The transfer EXISTS and may still pay out — do NOT refund. Treat
           // it as in-flight; the transfer.success/failed webhook finalizes it.
+          const rawLive = verified.status.toUpperCase();
           const liveStatus = (verified.status === "success" || verified.status === "pending"
-            || verified.status === "processing" || verified.status === "otp" ? verified.status : "pending") as
+            || verified.status === "processing" || verified.status === "otp" ? verified.status
+            : rawLive === "SUCCESSFUL" ? "success" : "pending") as
             "success" | "pending" | "processing" | "otp";
           outcome = { status: liveStatus, transferCode: verified.transferCode, recipientCode: createdRecipientCode ?? "" };
-          console.warn(`[withdrawal] initiateTransfer errored but transfer ${ref} exists at Paystack (status ${liveStatus}) — NOT refunding; webhook will finalize`);
+          console.warn(`[withdrawal] initiateTransfer errored but transfer ${ref} exists at ${rail.provider} (status ${liveStatus}) — NOT refunding; webhook will finalize`);
         } else if (verified === null) {
           // Could not confirm either way — do NOT refund. Leave the debit in
           // place and flag the row for reconciliation; the webhook (or an
@@ -2614,10 +2663,10 @@ export const walletRouter = router({
       const wallet = await getOrCreateWallet(db, input.tenantId, "psp");
 
       // A real top-up requires a configured payment provider — never fake success.
-      const provider: "paystack" | "flutterwave" | null = ENV.paystackSecretKey
-        ? "paystack"
-        : ENV.flwSecretKey
-          ? "flutterwave"
+      const provider: "paystack" | "flutterwave" | null = ENV.flwSecretKey
+        ? "flutterwave"
+        : ENV.paystackSecretKey
+          ? "paystack"
           : null;
       if (!provider) {
         throw new TRPCError({

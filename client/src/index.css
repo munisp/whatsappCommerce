@@ -12,6 +12,8 @@
  * this file, so this is a no-op for the main app and the fix for the rest.
  */
 @source "./";
+/* Streamdown (AI chat markdown) styles its output with Tailwind classes from its own dist. */
+@source "../../node_modules/streamdown/dist/*.js";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -128,8 +128,9 @@ export const journey: Journey = {
     assert(ab.includes('"ml.ab.evaluate"'), "ml.ab.evaluate span");
 
     const reqs = read("services/ml-stack/requirements.txt");
-    assert(reqs.includes("opentelemetry-sdk==1.37.0"), "ml-stack requirements pins opentelemetry-sdk");
-    assert(reqs.includes("opentelemetry-exporter-otlp-proto-http==1.37.0"),
+    // Pinned at 1.37.0 in W35; the 2026-11-13 dependency audit moved both to a >=1.45.2,<2 range.
+    assert(/^opentelemetry-sdk[=><]/m.test(reqs), "ml-stack requirements pins opentelemetry-sdk");
+    assert(/^opentelemetry-exporter-otlp-proto-http[=><]/m.test(reqs),
       "ml-stack requirements pins the OTLP HTTP exporter");
   },
 };

@@ -1,0 +1,35 @@
+{
+  "id": "J642",
+  "title": "Restock-my-Shop WA keyword + TG parity",
+  "feature": "W69 Restock-my-Shop chat channels",
+  "pass": true,
+  "businessName": "Simply Green (simulated tenant)",
+  "messages": [
+    {
+      "dir": "in",
+      "phone": "2348000000642",
+      "profileName": "Sim User 0642",
+      "inboundId": "wamid.sim.in.text.00002",
+      "at": 1796759870589,
+      "kind": "text",
+      "text": "restock my shop for the week"
+    },
+    {
+      "dir": "out",
+      "kind": "read_receipt",
+      "wamid": "wamid.sim.in.text.00002",
+      "at": 1796759870595
+    },
+    {
+      "dir": "out",
+      "phone": "2348000000642",
+      "wamid": "wamid.sim.000002",
+      "statuses": [
+        "sent"
+      ],
+      "at": 1796759870632,
+      "kind": "text",
+      "body": "📋 Restock suggestions:\n• Vegetable Oil ×18 @ 0.00 NGN — Low stock\n• Rice ×16 @ 0.00 NGN — Low stock\n\nTotal: NGN 0.00\n\nReply CONFIRM to draft purchase orders."
+    }
+  ]
+}

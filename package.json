@@ -33,16 +33,16 @@
     "@fontsource/newsreader": "^5.3.0",
     "@hookform/resolvers": "^5.2.2",
     "@opensearch-project/opensearch": "^3.6.0",
-    "@opentelemetry/api": "1.9.1",
-    "@opentelemetry/auto-instrumentations-node": "0.79.0",
-    "@opentelemetry/exporter-metrics-otlp-http": "0.221.0",
-    "@opentelemetry/exporter-trace-otlp-http": "0.221.0",
-    "@opentelemetry/instrumentation-ioredis": "0.57.0",
-    "@opentelemetry/instrumentation-kafkajs": "0.18.0",
-    "@opentelemetry/instrumentation-pg": "0.60.0",
-    "@opentelemetry/resources": "2.10.0",
-    "@opentelemetry/sdk-node": "0.221.0",
-    "@opentelemetry/semantic-conventions": "1.43.0",
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/auto-instrumentations-node": "0.84.1",
+    "@opentelemetry/exporter-metrics-otlp-http": "0.302.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.302.0",
+    "@opentelemetry/instrumentation-ioredis": "0.74.1",
+    "@opentelemetry/instrumentation-kafkajs": "0.35.1",
+    "@opentelemetry/instrumentation-pg": "0.79.1",
+    "@opentelemetry/resources": "3.1.2",
+    "@opentelemetry/sdk-node": "0.302.0",
+    "@opentelemetry/semantic-conventions": "1.45.0",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-aspect-ratio": "^1.1.7",
@@ -102,10 +102,10 @@
     "kafkajs": "^2.2.4",
     "lucide-react": "^0.453.0",
     "maplibre-gl": "^6.2.0",
-    "minio": "^8.0.7",
     "nanoid": "^5.1.5",
     "next-themes": "^0.4.6",
     "node-cron": "^4.6.0",
+    "opendal": "^0.47.8",
     "openid-client": "^6.8.4",
     "postgres": "^3.4.9",
     "prom-client": "15.1.3",
@@ -117,14 +117,14 @@
     "react-resizable-panels": "^3.0.6",
     "recharts": "^2.15.4",
     "sonner": "^2.0.7",
-    "streamdown": "^1.4.0",
+    "streamdown": "^2.8.2",
     "superjson": "^1.13.3",
     "tailwind-merge": "^3.3.1",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^1.1.2",
-    "vite": "^7.1.7",
+    "vite": "7.3.8",
     "vite-plugin-manus-runtime": "0.0.59",
-    "vite-plugin-pwa": "^1.3.0",
+    "vite-plugin-pwa": "^2.0.0",
     "wouter": "^3.3.5",
     "ws": "^8.21.0",
     "zod": "^4.1.12"
@@ -155,7 +155,7 @@
     "tsx": "^4.19.1",
     "tw-animate-css": "^1.4.0",
     "typescript": "5.9.3",
-    "vitest": "^2.1.4",
+    "vitest": "^5.1.2",
     "workbox-window": "^7.4.1"
   },
   "packageManager": "pnpm@10.4.1+sha512.c753b6c3ad7afa13af388fa6d808035a008e30ea9993f58c6663e2bc5ff21679aa834db094987129aa4d488b86df57f7b634981b2f827cdcacc698cc0cfb88af",
@@ -163,6 +163,26 @@
     "patchedDependencies": {},
     "overrides": {
       "tailwindcss>nanoid": "3.3.7"
+    }
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
+    },
+    "archiver": {
+      "readdir-glob": "4.0.0"
+    },
+    "workbox-build": {
+      "glob": "15.0.3"
+    },
+    "gaxios": {
+      "rimraf": "6.1.4"
+    },
+    "rimraf": {
+      "glob": "15.0.3"
+    },
+    "@esbuild-kit/core-utils": {
+      "esbuild": "0.25.12"
     }
   }
 }

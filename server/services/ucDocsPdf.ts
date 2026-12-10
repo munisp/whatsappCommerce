@@ -13,8 +13,6 @@
  * path (sendWhatsAppMedia type 'document') as the fallback — byte-identical
  * to the existing annual-statement send for WA customers.
  */
-import { mkdirSync, writeFileSync, existsSync, readFileSync } from "fs";
-import { join } from "path";
 
 /** Directory W46 document PDFs are written to (honest local persistence). */
 export function ucDocsDir(): string {
@@ -42,6 +40,10 @@ export function linesToPdf(input: SimplePdfInput): Buffer {
   const objects: string[] = [];
   const pageIds = pages.map((_, i) => 3 + i);
   const contentIds = pages.map((_, i) => 3 + pages.length + i);
+  // Font id comes AFTER the content ids — for a single-page PDF content id 4
+  // would otherwise collide with the hardcoded font id 4 and clobber the
+  // content stream (rendering "undefined" in place of the page text).
+  const fontId = 3 + pages.length * 2;
   objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
   objects[2] = `<< /Type /Pages /Kids [${pageIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pages.length} >>`;
   pages.forEach((pageLines, i) => {
@@ -49,12 +51,12 @@ export function linesToPdf(input: SimplePdfInput): Buffer {
     for (const line of pageLines) content += `(${esc(line)}) Tj T*\n`;
     content += "ET\n";
     objects[pageIds[i]!] =
-      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents ${contentIds[i]} 0 R >>`;
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ${fontId} 0 R >> >> /Contents ${contentIds[i]} 0 R >>`;
     objects[contentIds[i]!] = `<< /Length ${Buffer.byteLength(content)} >>\nstream\n${content}endstream`;
   });
-  objects[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>";
+  objects[fontId] = "<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>";
 
-  const count = 3 + pages.length * 2;
+  const count = fontId;
   let pdf = "%PDF-1.4\n";
   const offsets: number[] = [];
   for (let i = 1; i <= count; i++) {
@@ -68,12 +70,13 @@ export function linesToPdf(input: SimplePdfInput): Buffer {
   return Buffer.from(pdf, "binary");
 }
 
-/** Write a document PDF deterministically; throws honestly on failure. */
-export function writeDocPdf(rel: string, pdf: Buffer): string {
-  const abs = join(ucDocsDir(), rel);
-  mkdirSync(join(abs, ".."), { recursive: true });
-  writeFileSync(abs, pdf);
-  if (!existsSync(abs)) throw new Error(`document PDF write failed for ${abs}`);
+/** Write a document PDF deterministically; throws honestly on failure.
+ *  W67: persisted through the OpenDAL facade (docs namespace "uc-docs") —
+ *  the fs scheme keeps the byte-identical UC_DOCS_DIR layout. */
+export async function writeDocPdf(rel: string, pdf: Buffer): Promise<string> {
+  const { docsPut, docsExists } = await import("./opendalStorage");
+  await docsPut("uc-docs", rel, pdf);
+  if (!(await docsExists("uc-docs", rel))) throw new Error(`document PDF write failed for ${rel}`);
   return rel;
 }
 
@@ -107,7 +110,9 @@ export async function sendChatDocument(
   // Telegram route first (channelParity resolves the linked identity).
   try {
     const { notifyCustomer } = await import("./channelParity");
-    const buffer = readFileSync(join(ucDocsDir(), opts.relPath));
+    const { docsGet } = await import("./opendalStorage");
+    const buffer = await docsGet("uc-docs", opts.relPath);
+    if (!buffer) throw new Error(`document PDF missing: ${opts.relPath}`);
     const routed = await notifyCustomer(tenantId, { phone }, opts.category, {
       text: opts.caption,
       notifType: opts.notifType,

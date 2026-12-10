@@ -17,14 +17,20 @@ export default function TenantDetail() {
   const [, navigate] = useLocation();
   const { data: tenant, refetch } = trpc.tenant.get.useQuery({ id: id! });
   const { data: dash } = trpc.analytics.tenantDashboard.useQuery({ tenantId: id! });
-  const [form, setForm] = useState({ name: "", plan: "starter" as any, status: "trial" as any, aiEnabled: true, aiModel: "gpt-4o-mini", whatsappPhoneNumberId: "", chatwootAccountId: "", cogsRate: 0.40 });
+  const [form, setForm] = useState({ name: "", plan: "starter" as any, status: "trial" as any, aiEnabled: true, smsFailoverEnabled: false, aiModel: "gpt-4o-mini", whatsappPhoneNumberId: "", chatwootAccountId: "", cogsRate: 0.40 });
 
   useEffect(() => {
-    if (tenant) setForm({ name: tenant.name, plan: tenant.plan, status: tenant.status, aiEnabled: tenant.aiEnabled, aiModel: tenant.aiModel ?? "gpt-4o-mini", whatsappPhoneNumberId: tenant.whatsappPhoneNumberId ?? "", chatwootAccountId: tenant.chatwootAccountId ?? "", cogsRate: (tenant as any).cogsRate ?? 0.40 });
+    if (tenant) setForm({ name: tenant.name, plan: tenant.plan, status: tenant.status, aiEnabled: tenant.aiEnabled, smsFailoverEnabled: !!(tenant as any).smsFailoverEnabled, aiModel: tenant.aiModel ?? "gpt-4o-mini", whatsappPhoneNumberId: tenant.whatsappPhoneNumberId ?? "", chatwootAccountId: tenant.chatwootAccountId ?? "", cogsRate: (tenant as any).cogsRate ?? 0.40 });
   }, [tenant]);
 
   const updateMutation = trpc.tenant.update.useMutation({
     onSuccess: () => { toast.success("Tenant updated"); refetch(); },
+    onError: (e) => toast.error(e.message),
+  });
+
+  const agentBankingOn = (tenant as any)?.settings?.agentBanking?.enabled === true;
+  const agentBankingMutation = trpc.tenant.setAgentBanking.useMutation({
+    onSuccess: (r) => { toast.success(r.enabled ? "Agent banking is on for this shop" : "Agent banking is off for this shop"); refetch(); },
     onError: (e) => toast.error(e.message),
   });
 
@@ -149,9 +155,33 @@ export default function TenantDetail() {
               <Switch checked={form.aiEnabled} onCheckedChange={(v) => setForm({ ...form, aiEnabled: v })} />
               <Label>AI Agent Enabled</Label>
             </div>
+            <div className="flex items-center gap-3">
+              <Switch checked={form.smsFailoverEnabled} onCheckedChange={(v) => setForm({ ...form, smsFailoverEnabled: v })} />
+              <Label>SMS failover — send by SMS when a WhatsApp message can't be delivered</Label>
+            </div>
             <Button className="bg-primary text-primary-foreground" onClick={() => updateMutation.mutate({ id: id!, ...form })} disabled={updateMutation.isPending}>
               {updateMutation.isPending ? "Saving..." : "Save Changes"}
             </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-card border-border">
+          <CardHeader><CardTitle className="text-sm font-medium">Agent banking</CardTitle></CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex items-center gap-3">
+              <Switch
+                id="agent-banking-switch"
+                checked={agentBankingOn}
+                disabled={agentBankingMutation.isPending}
+                onCheckedChange={(v) => agentBankingMutation.mutate({ id: id!, enabled: v })}
+              />
+              <Label htmlFor="agent-banking-switch">Let this shop do cash-in and cash-out for customers</Label>
+              <Badge variant={agentBankingOn ? "default" : "outline"}>{agentBankingOn ? "On" : "Off"}</Badge>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              Turn this on only for shops approved as banking agents. Cash-out pays the customer from the shop's float, and
+              the shop earns a commission on each transaction. The change applies at once and is recorded in the audit log.
+            </p>
           </CardContent>
         </Card>
       </div>

@@ -43,10 +43,14 @@ import {
   PiggyBank, Umbrella, Ticket, Repeat, Crown,
   // === W55 ui-b === (Landmark already imported above — deduped by W56 F3 gate fix)
   Receipt, ArrowRightLeft, FileSpreadsheet,
+  Banknote, TabletSmartphone,
   // === END W55 ui-b ===
   // === W55 ui-c ===
   CalendarClock, HandMetal, ArrowLeftRight,
   // === END W55 ui-c ===
+  // === W71 photo-budget-merchant-lifeevent ===
+  Camera, Target, BookOpen,
+  // === END W71 photo-budget-merchant-lifeevent ===
 } from "lucide-react";
 import { CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "wouter";
@@ -177,6 +181,20 @@ export const TENANT_NAV_GROUPS: NavGroup[] = [
     requiresCapability: "orders",
     items: [
       { icon: BarChart3,       label: "Orders",          path: "/orders" },
+      // === W68 goal-basket ===
+      { icon: ShoppingCart,    label: "Goal Basket",     path: "/goal-basket" },
+      // === W70 gift-mealplan-group ===
+      { icon: ShoppingCart,    label: "Gift Builder",    path: "/gift-builder" },
+      { icon: ShoppingCart,    label: "Meal Plan",       path: "/meal-plan" },
+      { icon: ShoppingCart,    label: "Group Basket",    path: "/group-basket" },
+      // === END W70 gift-mealplan-group ===
+      // === W71 photo-budget-merchant-lifeevent ===
+      { icon: Camera,          label: "Fridge Vision",   path: "/fridge-vision" },
+      { icon: Target,          label: "Budget Lock",     path: "/budget-lock" },
+      { icon: Target,          label: "Merchant Goal",   path: "/merchant-goal" },
+      { icon: BookOpen,        label: "Life Events",     path: "/life-events" },
+      // === END W71 photo-budget-merchant-lifeevent ===
+      // === END W68 goal-basket ===
       { icon: AlertTriangle,   label: "Disputes",        path: "/disputes" },
       { icon: Truck,           label: "COD & Offline",   path: "/cod" },
       { icon: Truck,           label: "Delivery",        path: "/delivery" },
@@ -199,6 +217,9 @@ export const TENANT_NAV_GROUPS: NavGroup[] = [
       { icon: FileText,        label: "Invoices",        path: "/invoices" },
       { icon: Smartphone,      label: "Mobile Money",    path: "/mobile-money" },
       { icon: Wallet,          label: "Wallet",          path: "/portal/wallet" },
+      // W59 banking-pos: both pages existed but had no menu entry (reachable only by URL)
+      { icon: Banknote,        label: "Agent Banking",   path: "/portal/agent-banking" },
+      { icon: TabletSmartphone, label: "POS Terminals",  path: "/portal/pos-terminals" },
       { icon: Landmark,        label: "Credit & Loans",  path: "/credit" },
       { icon: Calculator,      label: "Bookkeeping",     path: "/portal/bookkeeping" },
       // W55 ui-c
@@ -265,7 +286,7 @@ export const TENANT_NAV_GROUPS: NavGroup[] = [
     icon: SlidersHorizontal,
     requiresRoles: ["owner", "operator"],
     items: [
-      { icon: Rocket,          label: "Onboarding Wizard", path: "/onboarding-wizard" },
+      { icon: Rocket,          label: "Set up your business", path: "/onboarding-wizard" },
       { icon: Rocket,          label: "Store Setup",      path: "/portal/setup" },
       { icon: Bot,             label: "Copilot",          path: "/onboarding-copilot" },
       { icon: Plug,            label: "Integration Settings", path: "/integration-settings" },
@@ -296,7 +317,8 @@ const PLATFORM_NAV_GROUPS: NavGroup[] = [
     label: "Overview",
     icon: LayoutDashboard,
     items: [
-      { icon: LayoutDashboard, label: "Admin Home",       path: "/" },
+      { icon: LayoutDashboard, label: "Overview",         path: "/" },
+      { icon: Plug,            label: "Integrations",     path: "/integrations" },
     ],
   },
   {
@@ -308,7 +330,6 @@ const PLATFORM_NAV_GROUPS: NavGroup[] = [
       { icon: SlidersHorizontal, label: "Feature Rollout", path: "/feature-rollout" },
       { icon: BarChart2,       label: "Tenant Analytics", path: "/tenant-analytics" },
       { icon: UserPlus,        label: "Onboard Tenant",   path: "/onboarding" },
-      { icon: Link2,           label: "Menu Assignment",  path: "/tenant-menus" },
     ],
   },
   {

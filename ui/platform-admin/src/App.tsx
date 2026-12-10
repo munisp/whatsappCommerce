@@ -1,6 +1,9 @@
 import { lazy, Suspense, useEffect } from "react";
 import { Loader2 } from "lucide-react";
 import { Toaster } from "@/components/ui/sonner";
+// === W65 conversational ===
+import CommandBar from "@/components/CommandBar";
+// === END W65 conversational ===
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { Route, Router as WouterRouter, Switch, useLocation } from "wouter";
@@ -18,6 +21,7 @@ const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
 // ui/tenant-portal. See ui/platform-admin/ROUTES.md for the full triage
 // and known ambiguous/duplicate items.
 const AdminPortal = lazy(() => import("@/pages/AdminPortal"));
+const PlatformOverview = lazy(() => import("@/pages/PlatformOverview"));
 const AgentConsole = lazy(() => import("@/pages/AgentConsole"));
 const AgentArchitecture = lazy(() => import("@/pages/AgentArchitecture"));
 const NLPSimulator = lazy(() => import("@/pages/NLPSimulator"));
@@ -83,7 +87,8 @@ function Router() {
   return (
     <Suspense fallback={<RouteFallback />}>
       <Switch>
-        <Route path="/" component={AdminPortal} />
+        <Route path="/" component={PlatformOverview} />
+        <Route path="/integrations" component={AdminPortal} />
         <Route path="/tenants" component={Tenants} />
         <Route path="/feature-rollout" component={FeatureRollout} />
         <Route path="/tenant-analytics" component={TenantAnalytics} />
@@ -138,6 +143,8 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
+          {/* === W65 conversational === Cmd+K universal NL command bar */}
+          <CommandBar />
           <AuthGate
             allow={user => user.role === "admin"}
             deniedTitle="Platform admins only"

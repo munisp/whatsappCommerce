@@ -87,6 +87,14 @@ export function serveStatic(app: Express) {
     );
   }
 
+  // A browser must always be able to learn there's a new version. A cached worker keeps serving old pages.
+  for (const file of ["sw.js", "registerSW.js"]) {
+    app.get(`/${file}`, (_req, res) => {
+      res.set("Cache-Control", "no-store");
+      res.sendFile(path.resolve(distPath, file));
+    });
+  }
+
   // Public, crawlable pages (scripts/public-pages/build.mjs): served at their own address, no trailing-slash redirect. Registered before the
   // pre-compressed static middleware, which would otherwise serve /<slug>/ as a second copy of each page.
   for (const slug of PUBLIC_PAGES) {

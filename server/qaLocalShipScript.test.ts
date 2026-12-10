@@ -110,7 +110,8 @@ describe("check-spread — fails when every replica shares a node", () => {
 
 // The REAL flow, with docker/ssh/kubectl/gzip replaced by stubs that log every invocation. This is what catches the things a
 // dry-run's printed text cannot: what is actually executed, and in what order.
-describe("ship — the executed flow (stubbed docker/ssh/kubectl)", () => {
+// Each case runs the real ship script against stub binaries; under full-suite load that can pass the 5 s default.
+describe("ship — the executed flow (stubbed docker/ssh/kubectl)", { timeout: 30_000 }, () => {
   function rig(verifyHits: number, extraArgs: string[] = []) {
     const dir = mkdtempSync(join(tmpdir(), "shiprig-"));
     const log = join(dir, "calls.log");

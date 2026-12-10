@@ -180,8 +180,8 @@ export const invoiceRouter = router({
     }),
 
   /**
-   * Generate a real Paystack checkout link for an invoice, charged to the
-   * PLATFORM's own Paystack account (ENV.paystackSecretKey) — this is the
+   * Generate a real checkout link for an invoice, charged to the PLATFORM's own
+   * provider account (Flutterwave; Paystack only where that is the sole key) — this is the
    * platform collecting from the tenant, never the tenant's own gateway keys.
    * Mirrors wallet.topUp's pattern exactly: a payment_intents row tagged
    * metadata.type = "invoice_payment" is picked up by the same webhook →
@@ -198,10 +198,12 @@ export const invoiceRouter = router({
       if (inv.status === "paid") {
         throw new TRPCError({ code: "CONFLICT", message: "This invoice is already paid" });
       }
-      if (!ENV.paystackSecretKey) {
+      // The platform's own account: Flutterwave (2026-11-19 cutover), or Paystack where only that key is set.
+      const provider: "flutterwave" | "paystack" | null = ENV.flwSecretKey ? "flutterwave" : ENV.paystackSecretKey ? "paystack" : null;
+      if (!provider) {
         throw new TRPCError({
           code: "PRECONDITION_FAILED",
-          message: "No platform payment provider configured (set PAYSTACK_SECRET_KEY). Invoice payment cannot be initiated.",
+          message: "No platform payment provider configured (set FLW_SECRET_KEY). Invoice payment cannot be initiated.",
         });
       }
       const amount = parseFloat(inv.totalAmount);
@@ -223,7 +225,7 @@ export const invoiceRouter = router({
         customerId: inv.tenantId,
         amount: amount.toFixed(2),
         currency: inv.currency,
-        provider: "paystack",
+        provider,
         status: "pending",
         providerPaymentId: ref,
         idempotencyKey: `invoice-payment:${ref}`,
@@ -232,11 +234,35 @@ export const invoiceRouter = router({
         updatedAt: new Date(),
       });
 
+      const billingEmail = `billing-${inv.tenantId.replace(/[^a-zA-Z0-9]/g, "")}@wa-app.newfire.app`;
+      if (provider === "flutterwave") {
+        const fwRes = await fetch("https://api.flutterwave.com/v3/payments", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${ENV.flwSecretKey}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            tx_ref: ref,
+            amount,
+            currency: inv.currency,
+            redirect_url: `${ENV.appUrl}/tenant-portal/invoices`,
+            customer: { email: billingEmail, name: tenant?.name ?? undefined },
+            meta: { payment_intent_id: paymentIntentId, tenant_id: inv.tenantId, type: "invoice_payment", invoice_id: inv.id },
+          }),
+          signal: AbortSignal.timeout(10000),
+        }).catch((err: unknown) => {
+          throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: `Flutterwave request failed: ${(err as Error)?.message ?? "network error"}` });
+        });
+        const fwData = await fwRes.json().catch(() => ({})) as { status?: string; message?: string; data?: { link?: string } };
+        if (!fwRes.ok || fwData.status !== "success" || !fwData.data?.link) {
+          throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: `Flutterwave initialization failed: ${fwData.message ?? fwRes.status}` });
+        }
+        return { paymentUrl: fwData.data.link, reference: ref, amount, currency: inv.currency, tenantName: tenant?.name ?? null };
+      }
+
       const psRes = await fetch("https://api.paystack.co/transaction/initialize", {
         method: "POST",
         headers: { Authorization: `Bearer ${ENV.paystackSecretKey}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: `billing-${inv.tenantId.replace(/[^a-zA-Z0-9]/g, "")}@wa-app.newfire.app`,
+          email: billingEmail,
           amount: Math.round(amount * 100),
           currency: inv.currency,
           reference: ref,
