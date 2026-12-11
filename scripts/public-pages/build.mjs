@@ -14,7 +14,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 const ORG = { "@context": "https://schema.org", "@type": "Organization", name: "OAK", alternateName: "Oja · Ahia · Kasuwa", url: SITE + "/",
   logo: SITE + "/images/oak/brand/oak-app-icon.svg", slogan: "African roots. Global standards.",
-  description: "OAK is a commerce platform for African businesses: customers browse, order and pay inside WhatsApp and Telegram, payments are held until delivery, and every verified shop can publish its own storefront." };
+  description: "OAK is a social commerce platform for African businesses: customers browse, order and pay on WhatsApp and Telegram today, with more platforms to come, payments are held until delivery, and every verified shop can publish its own storefront website." };
 const FAQ = [
   ["Do my customers need an app?", "No. They shop inside WhatsApp or Telegram, or on your storefront. Nothing to download."],
   ["How do payments work?", "You send a payment link in the chat. Payments are processed by Flutterwave and held until the order is delivered, then released to you."],
@@ -62,24 +62,35 @@ function page({ slug, title, description, eyebrow, h1, lede, ctas = [], body, sc
 ${ld}
 </head><body>
 <header><div class="wrap"><a class="brand" href="/"><img src="/images/oak/brand/oak-mark-light.svg" alt="">OAK</a>
-<nav><a href="/merchants">Merchants</a><a href="/whatsapp">WhatsApp</a><a href="/storefronts">Storefronts</a><a href="/shopping">Shoppers</a><a href="/faq">FAQ</a><a class="cta" href="/">Open your shop</a></nav></div></header>
+<nav><a href="/merchants">Merchants</a><a href="/social-commerce">Sell on social</a><a href="/storefronts">Storefronts</a><a href="/shopping">Shoppers</a><a href="/faq">FAQ</a><a class="cta" href="/">Open your shop</a></nav></div></header>
 <main><section class="hero"><div class="wrap"><p class="eyebrow">${esc(eyebrow)}</p><h1>${h1}</h1><p class="lede">${lede}</p>
 ${ctas.map((c, i) => `<a class="btn${i ? " ghost" : ""}" href="${c[1]}">${esc(c[0])}</a>`).join("")}</div></section><div class="weave"></div>
 <div class="wrap">${photo ? `<img class="photo" src="${PHOTO(photo[0])}" alt="${esc(photo[1])}" loading="lazy" width="1200" height="320">` : ""}${body}</div>
-<section class="band"><div class="wrap"><h2>The market, <em class="serif" style="color:var(--gold)">in the chat.</em></h2><p>Open your shop where your customers already talk.</p><a class="btn" href="/">Open your shop</a></div></section></main>
-<footer><div class="wrap"><a href="/merchants">Merchants</a><a href="/whatsapp">WhatsApp</a><a href="/storefronts">Storefronts</a><a href="/shopping">Shoppers</a><a href="/discover">Discover</a><a href="/faq">FAQ</a><a href="/about">About</a>
+<section class="band"><div class="wrap"><h2>The market, <em class="serif" style="color:var(--gold)">in the chat.</em></h2><p>Sell where your customers already are: WhatsApp, Telegram and your own website.</p><a class="btn" href="/">Open your shop</a></div></section></main>
+<footer><div class="wrap"><a href="/merchants">Merchants</a><a href="/social-commerce">Sell on social</a><a href="/whatsapp">WhatsApp</a><a href="/storefronts">Storefronts</a><a href="/shopping">Shoppers</a><a href="/discover">Discover</a><a href="/faq">FAQ</a><a href="/about">About</a>
 <p>OAK · Oja · Ahia · Kasuwa — African roots. Global standards.<br>WhatsApp and Telegram are trademarks of their respective owners. Payments processed by Flutterwave.</p></div></footer>
 </body></html>
 `;
 }
 
 const PAGES = [
+  { slug: "social-commerce", title: "Social commerce for African businesses · OAK", description: "Sell where your customers already are: WhatsApp and Telegram today, more platforms to come, and a storefront website of your own. One dashboard for every order.",
+    eyebrow: "Social commerce", h1: "Sell where your <em>customers already are.</em>",
+    lede: "OAK runs your shop on the platforms your customers use every day, WhatsApp and Telegram today with more platforms to come, and on a storefront website of your own. One catalogue, one dashboard, every order in one place.",
+    ctas: [["Open your shop", "/"], ["Shop now", "/shopping"]], photo: ["market-traders", "Two traders exchanging produce at an outdoor market"],
+    body: `<h2>Your channels</h2><div class="grid"><div class="card"><h3>WhatsApp</h3><p>Your own WhatsApp Business number, or OAK's while you start. <a href="/whatsapp">How it works</a></p></div>
+<div class="card"><h3>Telegram</h3><p>The same shop and the same orders, on Telegram.</p></div><div class="card"><h3>Your website</h3><p>A storefront with your name on the door. <a href="/storefronts">Storefronts</a></p></div>
+<div class="card" style="background:#22304A;color:#F7F2E7;border-color:#22304A"><h3 style="color:#F7F2E7">More platforms</h3><p>On the way.</p></div></div>
+<h2>Every channel comes with</h2><div class="grid"><div class="card"><h3>Payment held until delivery</h3><p>A payment link in the conversation; the money waits until the order arrives.</p></div>
+<div class="card"><h3>Delivery you can prove</h3><p>The rider confirms with the customer's PIN, and a photo if you require one.</p></div><div class="card"><h3>One dashboard</h3><p>Orders, products, invoices, payments, conversations and broadcasts. Withdraw to your bank.</p></div>
+<div class="card"><h3>Get found nearby</h3><p>Shoppers find verified shops near them with OAK Discover.</p></div></div>
+<p class="small">WhatsApp and Telegram are trademarks of their respective owners.</p>` },
   { slug: "merchants", title: "Sell on WhatsApp and online in Nigeria · OAK", description: "Take orders and payments inside WhatsApp and Telegram, hold payments until delivery, and publish your own storefront.",
-    eyebrow: "For merchants", h1: "Your customers are already in the chat. <em>Your shop should be too.</em>",
-    lede: "Open your shop on the web, by WhatsApp or on Telegram. Get verified, add your products, and take orders in the chat.",
-    ctas: [["Open your shop", "/"], ["See how it works", "/whatsapp"]], photo: ["merchant-shop", "A shop owner smiling behind her counter"],
+    eyebrow: "For merchants", h1: "Sell where your <em>customers already are.</em>",
+    lede: "WhatsApp and Telegram today, more platforms to come, and a storefront website of your own. Get verified, add your products, and take orders where your customers are.",
+    ctas: [["Open your shop", "/"], ["Sell on social", "/social-commerce"]], photo: ["merchant-shop", "A shop owner smiling behind her counter"],
     body: `<h2>Everything your shop needs, and nothing it doesn't.</h2><div class="grid">
-<div class="card"><h3>Orders in the chat</h3><p>Customers browse your catalogue and order inside WhatsApp or Telegram, with nothing to download.</p></div>
+<div class="card"><h3>Sell on social</h3><p>Customers browse your catalogue and order on WhatsApp or Telegram, with more platforms to come. Nothing to download.</p></div>
 <div class="card"><h3>Payment held until delivery</h3><p>A payment link in the same conversation; the money waits until the order arrives, then it's yours.</p></div>
 <div class="card"><h3>Delivery you can prove</h3><p>A tracking link for the customer; the rider confirms handover with their PIN, and a photo if you require one.</p></div>
 <div class="card"><h3>A storefront of your own</h3><p>A web shop under your name, built from templates.</p></div>
@@ -100,7 +111,7 @@ const PAGES = [
     body: `<h2>What your storefront includes</h2><div class="grid"><div class="card"><h3>Your products</h3><p>Photos, prices and stock from your OAK catalogue.</p></div><div class="card"><h3>Cart and secure payment</h3><p>Payments processed by Flutterwave and held until delivery.</p></div>
 <div class="card"><h3>Order tracking</h3><p>Customers follow their order with a tracking link.</p></div><div class="card"><h3>Templates</h3><p>Choose a template and make it yours.</p></div></div>` },
   { slug: "shopping", title: "Shop local businesses safely · OAK", description: "Order from verified local shops in the chat or online. Your money is held until your order arrives.",
-    eyebrow: "For shoppers", h1: "Shop local. <em>Pay safely.</em>",
+    eyebrow: "For shoppers", h1: "Shop now. <em>Pay safely.</em>",
     lede: "Order from verified shops in the chat or on their storefront. Your payment is held until your order is delivered.",
     ctas: [["Find shops near you", "/discover"]], photo: ["boutique-customer", "A florist smiling at a customer in her shop"],
     body: `<h2>Why it's safe</h2><div class="grid"><div class="card"><h3>Money held until delivery</h3><p>Your payment waits until your order arrives.</p></div><div class="card"><h3>A PIN at the door</h3><p>The rider confirms handover with your PIN.</p></div>
@@ -124,8 +135,8 @@ fs.writeFileSync(path.join(PUB, "robots.txt"), `User-agent: *\nAllow: /\n${["/po
 // homepage head + static fallback text in #root (hidden for JavaScript users; React replaces it)
 const idxPath = path.join(ROOT, "client", "index.html");
 let idx = fs.readFileSync(idxPath, "utf8");
-const T = "OAK — Sell in WhatsApp and Telegram. Get paid safely.";
-const D = "Open your shop where your customers already chat. Orders and payment links in WhatsApp and Telegram, money held until delivery, and a storefront of your own.";
+const T = "OAK — Social commerce for African businesses";
+const D = "Sell where your customers already are: WhatsApp and Telegram today, more platforms to come, plus a storefront website of your own. Payment held until delivery.";
 const head = `<!-- seo:start -->
     <link rel="canonical" href="${SITE}/" />
     <meta property="og:type" content="website" /><meta property="og:site_name" content="OAK" /><meta property="og:url" content="${SITE}/" />
@@ -140,7 +151,7 @@ idx = idx.includes("<!-- seo:start -->") ? idx.replace(/<!-- seo:start -->[\s\S]
 const fallback = `<div id="root"><main style="font-family:Georgia,serif;max-width:760px;margin:0 auto;padding:32px 20px;color:#1F3A2D">
       <h1>African commerce has deep roots. Now it has a home.</h1>
       <p>OAK puts your whole sale inside the chat: your catalogue, the order, a payment link, and money held safely until the order arrives. Every shop is verified and can publish its own storefront.</p>
-      <p><a href="/merchants">For merchants</a> · <a href="/whatsapp">WhatsApp commerce</a> · <a href="/storefronts">Storefronts</a> · <a href="/shopping">For shoppers</a> · <a href="/faq">FAQ</a> · <a href="/about">About OAK</a></p>
+      <p><a href="/merchants">For merchants</a> · <a href="/social-commerce">Sell on social</a> · <a href="/whatsapp">WhatsApp commerce</a> · <a href="/storefronts">Storefronts</a> · <a href="/shopping">For shoppers</a> · <a href="/faq">FAQ</a> · <a href="/about">About OAK</a></p>
     </main></div>`;
 idx = idx.replace(/<div id="root">[\s\S]*?<\/div>(?=\s*<script type="module")/, fallback);
 fs.writeFileSync(idxPath, idx);
