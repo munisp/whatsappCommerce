@@ -44,7 +44,7 @@ if (import.meta.env.PROD && servedInWrongApp && "serviceWorker" in navigator && 
 }
 
 // === W48 perf (PERF-FE-1): register the PWA service worker (autoUpdate). ===
-if (import.meta.env.PROD && !servedInWrongApp && "serviceWorker" in navigator) {
+if (import.meta.env.VITE_OFFLINE_CACHE === "on" && !servedInWrongApp && "serviceWorker" in navigator) {
   import("virtual:pwa-register")
     .then(({ registerSW }) => registerSW({ immediate: true }))
     .catch(() => {

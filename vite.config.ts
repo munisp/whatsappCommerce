@@ -218,7 +218,7 @@ export default defineConfig(({ command }) => ({
   plugins: [
     react(),
     tailwindcss(),
-    jsxLocPlugin(),
+    ...(command === "build" ? [] : [jsxLocPlugin()]),
     // vitePluginManusRuntime is dev-only tooling — never shipped to a production build.
     ...(command === "build" ? [] : [vitePluginManusRuntime()]),
     vitePluginManusDebugCollector(),
