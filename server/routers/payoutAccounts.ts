@@ -26,6 +26,15 @@ async function requireDb() {
 
 const providerSchema = z.enum(["paystack", "flutterwave"]);
 
+/** Merchants don't choose a provider: unless one is named, the account is checked with the one that pays withdrawals. */
+async function providerOrDefault(provider?: "paystack" | "flutterwave") {
+  if (provider) return provider;
+  const { payoutRail } = await import("../services/payments/payoutRail");
+  const rail = payoutRail();
+  if (!rail) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Payouts aren't set up yet." });
+  return rail.provider;
+}
+
 export const payoutAccountsRouter = router({
   listBanks: moneyProcedure
     .input(z.object({ tenantId: z.string(), provider: providerSchema.default("paystack") }))
@@ -54,14 +63,14 @@ export const payoutAccountsRouter = router({
       tenantId: z.string(),
       bankCode: z.string().min(1),
       accountNumber: z.string().length(10),
-      provider: providerSchema.default("paystack"),
+      provider: providerSchema.optional(),
       label: z.string().max(64).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
       const db = await requireDb();
       assertTenantAccess(ctx.user, input.tenantId);
       const { addPayoutAccount } = await import("../services/payoutAccounts");
-      return addPayoutAccount(db, input);
+      return addPayoutAccount(db, { ...input, provider: await providerOrDefault(input.provider) });
     }),
 
   setPrimary: moneyProcedure
@@ -89,13 +98,13 @@ export const payoutAccountsRouter = router({
       tenantId: z.string(),
       bankCode: z.string().min(1),
       accountNumber: z.string().length(10),
-      provider: providerSchema.default("paystack"),
+      provider: providerSchema.optional(),
     }))
     .mutation(async ({ input, ctx }) => {
       const db = await requireDb();
       assertTenantAccess(ctx.user, input.tenantId);
       const { addPayoutAccount } = await import("../services/payoutAccounts");
-      const result = await addPayoutAccount(db, { ...input, label: "Onboarding" });
+      const result = await addPayoutAccount(db, { ...input, provider: await providerOrDefault(input.provider), label: "Onboarding" });
       return { ...result, step: "bank" as const };
     }),
 });
