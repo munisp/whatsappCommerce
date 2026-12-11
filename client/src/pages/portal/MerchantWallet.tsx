@@ -82,6 +82,55 @@ function showStepUpError(e: any) {
   }
 }
 
+type Bank = { code: string; name: string };
+
+/** Search-and-pick a bank by name; the code it is paid through stays out of sight. */
+function BankPicker({ id, banks, loading, code, label, onSelect }: {
+  id?: string;
+  banks: Bank[] | undefined;
+  loading: boolean;
+  code: string;
+  label?: string;
+  onSelect: (bank: Bank) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const shown = label || banks?.find((b) => b.code === code)?.name;
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <Button
+          id={id}
+          type="button"
+          variant="outline"
+          role="combobox"
+          aria-expanded={open}
+          disabled={loading}
+          className="w-full justify-between font-normal"
+        >
+          <span className="truncate">{shown || (loading ? "Loading banks…" : "Select bank…")}</span>
+          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+        <Command>
+          <CommandInput placeholder="Search bank…" />
+          <CommandList>
+            <CommandEmpty>No match found.</CommandEmpty>
+            <CommandGroup>
+              {(banks ?? []).map((b) => (
+                <CommandItem key={b.code} value={b.name} onSelect={() => { onSelect(b); setOpen(false); }}>
+                  <Check className={cn("mr-2 h-4 w-4", code === b.code ? "opacity-100" : "opacity-0")} />
+                  {b.name}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 function MerchantWalletInner() {
   // Sourced from the session-derived tenant record (not the localStorage-backed
   // TenantContext switcher) — this page moves real money, so tenantId must
@@ -113,7 +162,6 @@ function MerchantWalletInner() {
   }, [payoutDefault, withdrawOpen]);
   // === END W65 conversational ===
   const [selectedBankLabel, setSelectedBankLabel] = useState("");
-  const [bankPickerOpen, setBankPickerOpen] = useState(false);
   const [csvLoading, setCsvLoading] = useState(false);
   // Date range picker state
   const [dateRangeOpen, setDateRangeOpen] = useState(false);
@@ -142,7 +190,7 @@ function MerchantWalletInner() {
   const { data: config } = trpc.escrow.getConfig.useQuery();
   // Bank list barely ever changes — cache it for the whole session rather
   // than refetching every time the withdrawal dialog opens.
-  const { data: banks, isLoading: banksLoading } = trpc.wallet.listBanks.useQuery(undefined, { staleTime: Infinity });
+  const { data: banks, isLoading: banksLoading, error: banksError } = trpc.wallet.listBanks.useQuery(undefined, { staleTime: Infinity });
   // The account holder's name is resolved from the bank (NIBSS lookup via
   // Paystack) once both fields are complete, rather than trusted as free
   // text — a typo or mismatch here would send real money to the wrong name.
@@ -174,11 +222,17 @@ function MerchantWalletInner() {
   );
   const [newAccountNumber, setNewAccountNumber] = useState("");
   const [newBankCode, setNewBankCode] = useState("");
-  const [newProvider, setNewProvider] = useState<"paystack" | "flutterwave">("paystack");
+  const newAccountReady = newAccountNumber.length === 10 && !!newBankCode;
+  // Show whose account it is before it is saved.
+  const newAccountName = trpc.wallet.resolveAccount.useQuery(
+    { accountNumber: newAccountNumber, bankCode: newBankCode },
+    { enabled: newAccountReady, retry: false },
+  );
   const addPayoutAccount = trpc.payoutAccounts.add.useMutation({
     onSuccess: (r) => {
-      toast.success(r.duplicate ? "Account already saved." : `Verified + saved: ${r.account.accountName}`);
+      toast.success(r.duplicate ? "That account is already saved." : `${r.account.accountName}'s account is saved.`);
       setNewAccountNumber("");
+      setNewBankCode("");
       refetchPayoutAccounts();
     },
     onError: (e) => toast.error(e.message),
@@ -556,44 +610,13 @@ function MerchantWalletInner() {
             </div>
             <div className="space-y-1">
               <Label>Bank</Label>
-              <Popover open={bankPickerOpen} onOpenChange={setBankPickerOpen}>
-                <PopoverTrigger asChild>
-                  <Button
-                    variant="outline"
-                    role="combobox"
-                    aria-expanded={bankPickerOpen}
-                    disabled={banksLoading}
-                    className="w-full justify-between font-normal"
-                  >
-                    {selectedBankLabel || (banksLoading ? "Loading banks…" : "Select bank…")}
-                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
-                  <Command>
-                    <CommandInput placeholder="Search bank…" />
-                    <CommandList>
-                      <CommandEmpty>No match found.</CommandEmpty>
-                      <CommandGroup>
-                        {(banks ?? []).map((b) => (
-                          <CommandItem
-                            key={b.code}
-                            value={b.name}
-                            onSelect={() => {
-                              setBankCode(b.code);
-                              setSelectedBankLabel(b.name);
-                              setBankPickerOpen(false);
-                            }}
-                          >
-                            <Check className={cn("mr-2 h-4 w-4", bankCode === b.code ? "opacity-100" : "opacity-0")} />
-                            {b.name}
-                          </CommandItem>
-                        ))}
-                      </CommandGroup>
-                    </CommandList>
-                  </Command>
-                </PopoverContent>
-              </Popover>
+              <BankPicker
+                banks={banks}
+                loading={banksLoading}
+                code={bankCode}
+                label={selectedBankLabel}
+                onSelect={(b) => { setBankCode(b.code); setSelectedBankLabel(b.name); }}
+              />
             </div>
             <div className="space-y-1">
               <Label>Account Name</Label>
@@ -658,13 +681,13 @@ function MerchantWalletInner() {
       </Dialog>
       {/* === W59 banking-pos === Payout Accounts card === */}
       <Card className="mt-4">
-        <CardHeader><CardTitle>Payout Accounts</CardTitle></CardHeader>
+        <CardHeader><CardTitle>Bank account</CardTitle></CardHeader>
         <CardContent className="space-y-3">
           {(payoutAccounts ?? []).map((a: any) => (
             <div key={a.id} className="flex items-center justify-between gap-2 border-b pb-2">
               <div>
                 <span className="font-medium">{a.accountName}</span>{" "}
-                <span className="text-muted-foreground">…{a.accountNumber.slice(-4)} ({a.provider})</span>
+                <span className="text-muted-foreground">{[banks?.find((b) => b.code === a.bankCode)?.name, `…${a.accountNumber.slice(-4)}`].filter(Boolean).join(" · ")}</span>
                 {a.isPrimary && <Badge className="ml-2">Primary</Badge>}
                 {a.status !== "active" && <Badge variant="outline" className="ml-2">{a.status}</Badge>}
               </div>
@@ -678,28 +701,38 @@ function MerchantWalletInner() {
               </div>
             </div>
           ))}
-          <div className="flex flex-wrap items-end gap-2 pt-2">
-            <div>
-              <Label htmlFor="w59-acct">Account number</Label>
-              <Input id="w59-acct" value={newAccountNumber} onChange={(e) => setNewAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 10))} placeholder="10-digit NUBAN" />
+          <div className="max-w-md space-y-4 pt-2">
+            <div className="space-y-1">
+              <Label htmlFor="payout-bank">Bank</Label>
+              <BankPicker id="payout-bank" banks={banks} loading={banksLoading} code={newBankCode} onSelect={(b) => setNewBankCode(b.code)} />
+              {banksError && <p className="text-sm text-red-600">We couldn't load the list of banks. Please refresh the page.</p>}
             </div>
-            <div>
-              <Label htmlFor="w59-bank">Bank code</Label>
-              <Input id="w59-bank" value={newBankCode} onChange={(e) => setNewBankCode(e.target.value)} placeholder="e.g. 044" className="w-28" />
+            <div className="space-y-1">
+              <Label htmlFor="payout-account">Account number</Label>
+              <Input
+                id="payout-account"
+                inputMode="numeric"
+                autoComplete="off"
+                value={newAccountNumber}
+                onChange={(e) => setNewAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                placeholder="10-digit account number"
+              />
             </div>
-            <div>
-              <Label htmlFor="w59-rail">Rail</Label>
-              <select id="w59-rail" className="border rounded px-2 py-2 text-sm" value={newProvider} onChange={(e) => setNewProvider(e.target.value as "paystack" | "flutterwave")}>
-                <option value="paystack">Paystack</option>
-                <option value="flutterwave">Flutterwave</option>
-              </select>
+            <div aria-live="polite" className="min-h-5 text-sm">
+              {!newAccountReady ? null : newAccountName.isFetching ? (
+                <span className="text-muted-foreground">Checking account…</span>
+              ) : newAccountName.error ? (
+                <span className="text-red-600">We couldn't find that account. Check the number and the bank.</span>
+              ) : newAccountName.data ? (
+                <span className="font-medium">{newAccountName.data.accountName}</span>
+              ) : null}
             </div>
             <Button
-              disabled={newAccountNumber.length !== 10 || !newBankCode || addPayoutAccount.isPending}
-              onClick={() => addPayoutAccount.mutate({ tenantId, accountNumber: newAccountNumber, bankCode: newBankCode, provider: newProvider })}
-            >{addPayoutAccount.isPending ? "Verifying…" : "Add verified account"}</Button>
+              className="w-full"
+              disabled={!newAccountReady || !newAccountName.data || newAccountName.isFetching || addPayoutAccount.isPending}
+              onClick={() => addPayoutAccount.mutate({ tenantId, accountNumber: newAccountNumber, bankCode: newBankCode })}
+            >{addPayoutAccount.isPending ? "Saving…" : "Save account"}</Button>
           </div>
-          <p className="text-xs text-muted-foreground">Accounts are verified by bank name enquiry before saving; withdrawals pay the primary account.</p>
         </CardContent>
       </Card>
       {/* === END W59 banking-pos === */}
